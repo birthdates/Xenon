@@ -138,12 +138,11 @@ public static class AssemblyInspector
                 var canCancel = h.ReturnBehavior != 0;
                 var retType = canCancel ? "object?" : "void";
                 var body = canCancel ? "return null;" : "";
-                var inj = h.InjectionIndex is int idx ? $"@{idx}" : h.InjectionPoint;
                 var desc = DescribeHook(h.HookName, h.TypeName, h.MethodName, canCancel);
 
                 sb.AppendLine($"#### `{h.HookName}`");
-                sb.AppendLine($"{desc} (`{h.TypeName}.{h.MethodName}` · `{inj}`)");
-                sb.AppendLine("```csharp");
+                sb.AppendLine(desc);
+                sb.AppendLine("```c#");
                 sb.AppendLine($"private {retType} {h.HookName}({paramStr}) {{ {body} }}");
                 sb.AppendLine("```");
                 sb.AppendLine();
