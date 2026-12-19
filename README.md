@@ -75,6 +75,13 @@ Server TPS (past 5m, 300s sampled): Avg=30.0 TPS | Low=28 TPS | High=30 TPS
   <img src="./gui-preview.jpg" alt="Xenon Patcher GUI Preview" width="90%" />
 </p>
 
+#### Inline IL Hooking (Decompiler + Click-to-Hook)
+Click **Decompile** on any method to inspect its syntax-highlighted C# alongside indexed IL instructions, then click any `[Index]` line to inject a hook directly at that `InjectionIndex`:
+
+<p align="center">
+  <img src="./inline-hooking-preview.jpg" alt="Xenon Inline IL Hooking Preview" width="90%" />
+</p>
+
 ---
 
 ## Project Structure
