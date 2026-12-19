@@ -96,6 +96,55 @@ Server TPS (past 5m, 300s sampled): Avg=30.0 TPS | Low=28 TPS | High=30 TPS
 
 ---
 
+## Writing Your First Xenon Plugin
+
+Create a `.cs` file in `<server_root>/xenon/plugins/WelcomePlugin.cs` (Xenon compiles and hot-loads it automatically—no manual build step needed):
+
+```csharp
+public class WelcomePlugin : Plugin
+{
+    public override string Title => "Welcome Plugin";
+    public override string Author => "YourName";
+    public override string Version => "1.0.0";
+
+    public override void Init()
+    {
+        // Built-in Dictionary<string, object?> config (xenon/configs/WelcomePlugin.json)
+        Config["ShowOnStartup"] ??= true;
+        Config["MaxConnections"] ??= 100;
+        SaveConfig();
+
+        // Multi-language messages (xenon/lang/en/WelcomePlugin.json)
+        RegisterLang(new Dictionary<string, string>
+        {
+            ["Welcome"] = "Welcome to the server!",
+            ["Ready"] = "WelcomePlugin is ready!"
+        });
+    }
+
+    public void OnStartup()
+    {
+        if (GetConfig("ShowOnStartup", true))
+        {
+            Log(GetMessage("Ready"));
+        }
+    }
+
+    public void OnPlayerConnected(BasePlayer player)
+    {
+        Log($"{player.displayName} connected.");
+        player.ChatMessage(GetMessage("Welcome"));
+    }
+}
+```
+
+### Verify & Profile Your Plugin
+- Run `xen plugins` in the server console (or `Live RCON` tab in `xenon-gui`) to see load status, call counts, and max hook time.
+- Run `xen profiler on` followed by `xen profiler` to inspect per-hook `Avg / Low / High (ms)`, allocations, and server TPS.
+- Prefer Oxide syntax? Inherit from `RustPlugin` with `[Info("Title", "Author", "1.0.0")]` and use `Puts`, `permission`, `lang`, `timer`, `webrequest`, and `Interface.Oxide.DataFileSystem`—it works out of the box.
+
+---
+
 ## Quick Start (Building from Source)
 
 ### Build the .NET Runtime &amp; Patcher
