@@ -1,5 +1,7 @@
 using System.Reflection;
+#if NETCOREAPP
 using System.Runtime.Loader;
+#endif
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Xenon.Runtime.Security;
@@ -14,6 +16,7 @@ public sealed class CompilationResult
     public IReadOnlyList<string> Warnings { get; init; } = Array.Empty<string>();
 }
 
+#if NETCOREAPP
 internal sealed class PluginLoadContext : AssemblyLoadContext
 {
     private readonly string? _dependenciesDirectory;
@@ -31,7 +34,6 @@ internal sealed class PluginLoadContext : AssemblyLoadContext
             var candidate = Path.Combine(_dependenciesDirectory, $"{assemblyName.Name}.dll");
             if (File.Exists(candidate))
             {
-                // Load from memory stream so the DLL on disk is never file-locked and can be hot-replaced or deleted.
                 using var ms = new MemoryStream(File.ReadAllBytes(candidate));
                 return LoadFromStream(ms);
             }
@@ -39,6 +41,26 @@ internal sealed class PluginLoadContext : AssemblyLoadContext
         return null;
     }
 }
+#else
+internal sealed class PluginLoadContext
+{
+    private readonly string? _dependenciesDirectory;
+
+    public PluginLoadContext(string name, string? dependenciesDirectory = null)
+    {
+        _dependenciesDirectory = dependenciesDirectory;
+    }
+
+    public Assembly LoadFromStream(Stream stream)
+    {
+        using var ms = new MemoryStream();
+        stream.CopyTo(ms);
+        return Assembly.Load(ms.ToArray());
+    }
+
+    public void Unload() { }
+}
+#endif
 
 public static class RoslynCompiler
 {
@@ -114,18 +136,21 @@ public static class RoslynCompiler
             path: "__XenonGlobalUsings.g.cs");
         var syntaxTree = CSharpSyntaxTree.ParseText(source, path: filePath ?? string.Empty);
 
-        var references = AppDomain.CurrentDomain.GetAssemblies()
-            .Where(a => !a.IsDynamic && !string.IsNullOrWhiteSpace(a.Location))
-            .Where(a => !sandboxMode || !IsBlockedInSandbox(a.GetName().Name))
-            .Select(a => MetadataReference.CreateFromFile(a.Location))
-            .DistinctBy(r => r.FilePath)
-            .ToList();
+        var seenPaths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var references = new List<MetadataReference>();
+        foreach (var asm in AppDomain.CurrentDomain.GetAssemblies())
+        {
+            if (asm.IsDynamic || string.IsNullOrWhiteSpace(asm.Location)) continue;
+            if (sandboxMode && IsBlockedInSandbox(asm.GetName().Name)) continue;
+            if (seenPaths.Add(asm.Location))
+                references.Add(MetadataReference.CreateFromFile(asm.Location));
+        }
 
         if (!sandboxMode && !string.IsNullOrEmpty(dependenciesDirectory) && Directory.Exists(dependenciesDirectory))
         {
             foreach (var dll in Directory.GetFiles(dependenciesDirectory, "*.dll"))
             {
-                if (references.All(r => !string.Equals(r.FilePath, dll, StringComparison.OrdinalIgnoreCase)))
+                if (seenPaths.Add(dll))
                 {
                     references.Add(MetadataReference.CreateFromFile(dll));
                 }

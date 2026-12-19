@@ -139,7 +139,7 @@ public sealed class WebRequests
                 : new CancellationTokenSource(TimeSpan.FromSeconds(30));
 
             using var resp = await Http.SendAsync(req, cts.Token);
-            var text = await resp.Content.ReadAsStringAsync(cts.Token);
+            var text = await resp.Content.ReadAsStringAsync();
             var code = (int)resp.StatusCode;
             _dispatcher.Enqueue(() => callback(code, text));
         }

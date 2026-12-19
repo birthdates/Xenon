@@ -26,12 +26,12 @@ public sealed class RustAdapter
         _basePlayerType = gameAsm.GetType("BasePlayer");
         if (_basePlayerType is null) return;
 
-        _findByIdMethod = _basePlayerType.GetMethod("FindByID", BindingFlags.Public | BindingFlags.Static, new[] { typeof(ulong) });
+        _findByIdMethod = _basePlayerType.GetMethod("FindByID", BindingFlags.Public | BindingFlags.Static, null, new[] { typeof(ulong) }, null);
         var flagsType = _basePlayerType.GetNestedType("PlayerFlags", BindingFlags.Public | BindingFlags.NonPublic);
         if (flagsType is not null && flagsType.IsEnum)
         {
             _isAdminFlagValue = Enum.Parse(flagsType, "IsAdmin");
-            _setPlayerFlagMethod = _basePlayerType.GetMethod("SetPlayerFlag", BindingFlags.Public | BindingFlags.Instance, new[] { flagsType, typeof(bool) });
+            _setPlayerFlagMethod = _basePlayerType.GetMethod("SetPlayerFlag", BindingFlags.Public | BindingFlags.Instance, null, new[] { flagsType, typeof(bool) }, null);
         }
     }
 

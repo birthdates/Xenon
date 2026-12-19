@@ -135,7 +135,9 @@ public sealed class HookManager
         }
     }
 
+#if NETCOREAPP
     [MethodImpl(MethodImplOptions.AggressiveOptimization)]
+#endif
     public void CallHookFast(string hookName)
     {
         if (!_hooks.TryGetValue(hookName, out var subscribers) || subscribers.Length == 0)
@@ -148,7 +150,9 @@ public sealed class HookManager
                 continue;
 
             var profile = ProfilingEnabled;
+#if NETCOREAPP
             var startAlloc = profile ? GC.GetAllocatedBytesForCurrentThread() : 0;
+#endif
             var start = profile ? Stopwatch.GetTimestamp() : 0;
             try
             {
@@ -167,14 +171,20 @@ public sealed class HookManager
             {
                 if (profile)
                 {
+#if NETCOREAPP
                     var allocDelta = Math.Max(0, GC.GetAllocatedBytesForCurrentThread() - startAlloc);
+#else
+                    var allocDelta = 0L;
+#endif
                     RecordTiming(sub.Metrics, Stopwatch.GetTimestamp() - start, allocDelta);
                 }
             }
         }
     }
 
+#if NETCOREAPP
     [MethodImpl(MethodImplOptions.AggressiveOptimization)]
+#endif
     public object? CallHook(string hookName, params object?[] args)
     {
         if (!_hooks.TryGetValue(hookName, out var subscribers) || subscribers.Length == 0)
@@ -189,7 +199,9 @@ public sealed class HookManager
                 continue;
 
             var profile = ProfilingEnabled;
+#if NETCOREAPP
             var startAlloc = profile ? GC.GetAllocatedBytesForCurrentThread() : 0;
+#endif
             var start = profile ? Stopwatch.GetTimestamp() : 0;
             try
             {
@@ -217,7 +229,11 @@ public sealed class HookManager
             {
                 if (profile)
                 {
+#if NETCOREAPP
                     var allocDelta = Math.Max(0, GC.GetAllocatedBytesForCurrentThread() - startAlloc);
+#else
+                    var allocDelta = 0L;
+#endif
                     RecordTiming(sub.Metrics, Stopwatch.GetTimestamp() - start, allocDelta);
                 }
             }

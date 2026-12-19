@@ -23,19 +23,19 @@ public sealed class MainThreadDispatcher
 
     public void Enqueue(Action action)
     {
-        ArgumentNullException.ThrowIfNull(action);
+        if (action is null) throw new ArgumentNullException(nameof(action));
         _queue.Enqueue(action);
     }
 
     public Task RunAsync(Action action)
     {
-        var tcs = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var tcs = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
         Enqueue(() =>
         {
             try
             {
                 action();
-                tcs.SetResult();
+                tcs.SetResult(true);
             }
             catch (Exception ex)
             {

@@ -20,14 +20,13 @@ echo 'regex:RustDedicated_Data/Managed/.*\.dll$' > "$DD_DIR/filelist.txt"
 echo "[Xenon] Downloading Linux Rust Dedicated Server Managed DLLs (App 258550 / Depot 258552)..."
 "$DD_DIR/DepotDownloader" -app 258550 -depot 258552 -filelist "$DD_DIR/filelist.txt" -dir "$RUST_DIR"
 
-echo "[Xenon] Building Xenon.Runtime and Xenon.Patcher (Release)..."
+echo "[Xenon] Building Xenon.Runtime (netstandard2.1) and Xenon.Patcher (Release)..."
 cd "$ROOT_DIR"
-dotnet build src/Xenon.Runtime/Xenon.Runtime.csproj -c Release
+dotnet publish src/Xenon.Runtime/Xenon.Runtime.csproj -f netstandard2.1 -c Release -o "$WORK_DIR/runtime-pub"
 dotnet build src/Xenon.Patcher/Xenon.Patcher.csproj -c Release
 
-RUNTIME_DLL="$ROOT_DIR/src/Xenon.Runtime/bin/Release/net10.0/Xenon.Runtime.dll"
-cp "$RUNTIME_DLL" "$RUST_DIR/RustDedicated_Data/Managed/Xenon.Runtime.dll"
-cp "$RUNTIME_DLL" "$ROOT_DIR/Xenon.Runtime.dll"
+cp "$WORK_DIR/runtime-pub/"*.dll "$RUST_DIR/RustDedicated_Data/Managed/"
+cp "$WORK_DIR/runtime-pub/Xenon.Runtime.dll" "$ROOT_DIR/Xenon.Runtime.dll"
 
 PATCH_MANIFEST="$WORK_DIR/xenon.linux.patches.json"
 cp "$ROOT_DIR/xenon.patches.json" "$PATCH_MANIFEST"

@@ -53,7 +53,8 @@ public sealed class ScriptSecurityScanner
 
     public static SecurityScanResult ScanSource(string source)
     {
-        var hash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(source)));
+        using var sha = SHA256.Create();
+        var hash = BitConverter.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(source))).Replace("-", "");
         var findings = new List<string>();
 
         foreach (var (category, regex) in RiskyPatterns)

@@ -37,7 +37,7 @@ jobs:
         run: |
           mkdir -p "${{ runner.temp }}/artifacts"
           cp "${{ runner.temp }}/linux-rust/rust/RustDedicated_Data/Managed/Assembly-CSharp.patched.dll" "${{ runner.temp }}/artifacts/"
-          cp src/Xenon.Runtime/bin/Release/net10.0/Xenon.Runtime.dll "${{ runner.temp }}/artifacts/"
+          cp src/Xenon.Runtime/bin/Release/netstandard2.1/Xenon.Runtime.dll "${{ runner.temp }}/artifacts/"
           cp xenon.patches.json "${{ runner.temp }}/artifacts/"
 
       - name: Upload Linux Patched Assembly-CSharp.dll
@@ -45,3 +45,29 @@ jobs:
         with:
           name: xenon-linux-patched
           path: ${{ runner.temp }}/artifacts/
+
+  verify-server-boot:
+    needs: build-test-and-patch
+    if: github.ref == 'refs/heads/master' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Download, Patch & Boot Patched RustDedicated
+        run: |
+          chmod +x scripts/verify-linux-boot.sh
+          ./scripts/verify-linux-boot.sh "${{ runner.temp }}/linux-rust-boot"
+
+      - name: Upload Boot Log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xenon-boot-log
+          path: ${{ runner.temp }}/linux-rust-boot/rust_boot.log
