@@ -4,8 +4,9 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 WORK_DIR="${1:-$ROOT_DIR/.linux-rust}"
+TARGET_OS="${2:-linux}"
 DD_DIR="$WORK_DIR/depotdownloader"
-RUST_DIR="$WORK_DIR/rust"
+RUST_DIR="$WORK_DIR/rust-$TARGET_OS"
 
 mkdir -p "$DD_DIR" "$RUST_DIR"
 
@@ -17,8 +18,8 @@ if [ ! -x "$DD_DIR/DepotDownloader" ]; then
 fi
 
 echo 'regex:RustDedicated_Data/Managed/.*\.dll$' > "$DD_DIR/filelist.txt"
-echo "[Xenon] Downloading Linux Rust Dedicated Server Managed DLLs (App 258550 / Depot 258552)..."
-"$DD_DIR/DepotDownloader" -app 258550 -depot 258552 -filelist "$DD_DIR/filelist.txt" -dir "$RUST_DIR"
+echo "[Xenon] Downloading $TARGET_OS Rust Dedicated Server Managed DLLs (App 258550, -os $TARGET_OS)..."
+"$DD_DIR/DepotDownloader" -app 258550 -os "$TARGET_OS" -filelist "$DD_DIR/filelist.txt" -dir "$RUST_DIR"
 
 echo "[Xenon] Building Xenon.Runtime (netstandard2.1) and Xenon.Patcher (Release)..."
 cd "$ROOT_DIR"
