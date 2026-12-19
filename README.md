@@ -86,7 +86,17 @@ Server TPS (past 5m, 300s sampled): Avg=30.0 TPS | Low=28 TPS | High=30 TPS
 
 ---
 
-## Quick Start
+## Installation (Rust Dedicated Server)
+
+1. Download **`xenon-linux.zip`** *(Linux)* or **`xenon-windows.zip`** *(Windows)* from the [Releases](../../releases) page.
+2. *(Recommended)* Back up your existing `RustDedicated_Data/Managed/Assembly-CSharp.dll`.
+3. Extract the zip directly into your Rust Dedicated Server root directory (overwriting `RustDedicated_Data/Managed/Assembly-CSharp.dll` and adding `Xenon.Runtime.dll` + its dependencies).
+4. Drop your `.cs` plugins (Xenon or Oxide/uMod) into `<server_root>/xenon/plugins/`.
+5. Start `RustDedicated` — Xenon will automatically create `xenon/configs/`, `xenon/lang/`, `xenon/data/`, `xenon/logs/`, and `xenon/plugins/dependencies/`.
+
+---
+
+## Quick Start (Building from Source)
 
 ### Build the .NET Runtime &amp; Patcher
 ```bash
