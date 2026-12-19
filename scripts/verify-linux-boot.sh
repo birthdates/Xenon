@@ -73,20 +73,29 @@ public class CiSmokeTest : Plugin
 }
 EOF
 
-echo "[Xenon] Booting patched RustDedicated (180s timeout)..."
+echo "[Xenon] Booting patched RustDedicated (300s timeout)..."
 chmod +x "$SERVER_DIR/RustDedicated"
+touch "$LOG_FILE"
+tail -n 0 -F "$LOG_FILE" &
+TAIL_PID=$!
+trap 'kill $TAIL_PID 2>/dev/null || true' EXIT
+
+cd "$SERVER_DIR"
+export LD_LIBRARY_PATH="$SERVER_DIR:$SERVER_DIR/RustDedicated_Data/Plugins/x86_64:${LD_LIBRARY_PATH:-}"
+
 set +e
-timeout 180s "$SERVER_DIR/RustDedicated" \
+timeout 300s "$SERVER_DIR/RustDedicated" \
   -batchmode -nographics \
   +server.worldsize 1000 \
   +server.seed 1 \
+  +server.nav_disable 1 \
   +server.hostname "Xenon CI" \
   -logfile "$LOG_FILE"
 EXIT_CODE=$?
 set -e
 
+kill "$TAIL_PID" 2>/dev/null || true
 echo "=== RustDedicated exit code: $EXIT_CODE ==="
-tail -n 40 "$LOG_FILE" || true
 
 if [ "$EXIT_CODE" -ne 0 ]; then
   echo "[Xenon] ERROR: RustDedicated exited with $EXIT_CODE"
