@@ -42,6 +42,16 @@ switch (command)
         Console.WriteLine(AssemblyInspector.DecompileMethodJson(args[1], args[2], args[3]));
         return 0;
 
+    case "generate-docs":
+        if (args.Length < 3)
+        {
+            Console.Error.WriteLine("Usage: Xenon.Patcher generate-docs <manifestPath> <outMarkdownPath> [targetDllPath]");
+            return 1;
+        }
+        AssemblyInspector.GenerateDocsMarkdown(args[1], args[2], args.Length >= 4 ? args[3] : null);
+        Console.WriteLine($"Generated documentation at {args[2]}");
+        return 0;
+
     case "add-hook":
         if (args.Length < 5)
         {

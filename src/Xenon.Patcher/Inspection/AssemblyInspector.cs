@@ -100,4 +100,76 @@ public static class AssemblyInspector
             IL = ilSb.ToString().TrimEnd()
         }, new JsonSerializerOptions { WriteIndented = true });
     }
+
+    public static void GenerateDocsMarkdown(string manifestPath, string outPath, string? targetAssemblyOverride = null)
+    {
+        var manifest = Xenon.Patcher.Manifest.PatchManifest.Load(manifestPath);
+        var dllPath = targetAssemblyOverride ?? manifest.TargetAssembly;
+        using var asm = AssemblyDefinition.ReadAssembly(dllPath, new ReaderParameters { InMemory = true });
+
+        var sb = new StringBuilder();
+        sb.AppendLine("# Xenon Hooks & Visibility Modifiers Reference");
+        sb.AppendLine();
+        sb.AppendLine($"Auto-generated from `{Path.GetFileName(manifestPath)}` against `{Path.GetFileName(dllPath)}`.");
+        sb.AppendLine();
+        sb.AppendLine($"- **Total Hooks**: {manifest.HookPatches.Count}");
+        sb.AppendLine($"- **Total Visibility Modifiers**: {manifest.VisibilityPatches.Count}");
+        sb.AppendLine();
+
+        sb.AppendLine("## Hooks by Category");
+        sb.AppendLine();
+
+        foreach (var group in manifest.HookPatches.GroupBy(h => string.IsNullOrWhiteSpace(h.Category) ? "General" : h.Category).OrderBy(g => g.Key))
+        {
+            sb.AppendLine($"### {group.Key} ({group.Count()})");
+            sb.AppendLine();
+            sb.AppendLine("| Hook | Target | Parameters | Return / Behavior | Injection | Description |");
+            sb.AppendLine("| :--- | :--- | :--- | :--- | :--- | :--- |");
+
+            foreach (var h in group.OrderBy(x => x.HookName))
+            {
+                var type = asm.MainModule.Types.FirstOrDefault(t => t.FullName == h.TypeName || t.Name == h.TypeName);
+                var method = type?.Methods.FirstOrDefault(m =>
+                    m.Name == h.MethodName &&
+                    (h.Parameters is null || m.Parameters.Count == h.Parameters.Length));
+
+                var paramStr = method is not null
+                    ? string.Join(", ", method.Parameters.Select(p => $"{p.ParameterType.Name} {p.Name}"))
+                    : (h.Parameters is not null ? string.Join(", ", h.Parameters) : "");
+
+                var retStr = h.ReturnBehavior != 0
+                    ? "`object` (non-null overrides/cancels)"
+                    : (method is not null ? $"`{method.ReturnType.Name}` (void hook)" : "`void`");
+
+                var inj = h.InjectionIndex is int idx ? $"`@{idx}`" : $"`{h.InjectionPoint}`";
+                var desc = DescribeHook(h.HookName, h.TypeName, h.MethodName, h.ReturnBehavior != 0);
+
+                sb.AppendLine($"| `{h.HookName}` | `{h.TypeName}.{h.MethodName}` | `{EscapeMd(paramStr)}` | {retStr} | {inj} | {desc} |");
+            }
+            sb.AppendLine();
+        }
+
+        sb.AppendLine("## Visibility Modifiers");
+        sb.AppendLine();
+        sb.AppendLine("| Type | Kind | Member | Accessibility |");
+        sb.AppendLine("| :--- | :--- | :--- | :--- |");
+        foreach (var v in manifest.VisibilityPatches.OrderBy(x => x.TypeName).ThenBy(x => x.MemberName))
+        {
+            var member = string.IsNullOrEmpty(v.MemberName) ? "(type)" : v.MemberName;
+            sb.AppendLine($"| `{v.TypeName}` | {v.MemberKind} | `{member}` | `{v.Accessibility}` |");
+        }
+
+        var dir = Path.GetDirectoryName(outPath);
+        if (!string.IsNullOrEmpty(dir))
+            Directory.CreateDirectory(dir);
+        File.WriteAllText(outPath, sb.ToString());
+    }
+
+    private static string EscapeMd(string s) => string.IsNullOrEmpty(s) ? "*(none)*" : s.Replace("|", "\\|");
+
+    private static string DescribeHook(string hookName, string typeName, string methodName, bool canCancel)
+    {
+        var action = canCancel ? "Intercepts/can cancel" : "Notifies when";
+        return $"{action} `{typeName}.{methodName}` runs (`{hookName}`).";
+    }
 }
