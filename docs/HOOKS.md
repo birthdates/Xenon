@@ -11,157 +11,157 @@ Auto-generated from `xenon.patches.json` against `Assembly-CSharp.dll`.
 
 #### `AllowNpcNonAdminHeliUse`
 Notifies when `CH47HelicopterAIController.AttemptMount` runs (`AllowNpcNonAdminHeliUse`).
-```c#
+```csharp
 private void AllowNpcNonAdminHeliUse(BasePlayer player, Boolean doMountChecks) {  }
 ```
 
 #### `ConsumptionAmountField`
 Notifies when `AutoTurret.ConsumptionAmount` runs (`ConsumptionAmountField`).
-```c#
+```csharp
 private void ConsumptionAmountField() {  }
 ```
 
 #### `ConsumptionAmountField`
 Notifies when `AutoTurret..ctor` runs (`ConsumptionAmountField`).
-```c#
+```csharp
 private void ConsumptionAmountField() {  }
 ```
 
 #### `ContinueTargetScan`
 Notifies when `AutoTurret.TargetScan` runs (`ContinueTargetScan`).
-```c#
+```csharp
 private void ContinueTargetScan() {  }
 ```
 
 #### `FixItemKeyId`
 Notifies when `ItemCrafter.CraftItem` runs (`FixItemKeyId`).
-```c#
+```csharp
 private void FixItemKeyId(ItemBlueprint bp, BasePlayer owner, InstanceData instanceData, Int32 amount, Int32 skinID, Item fromTempBlueprint, Boolean free, Int32 attachmentID) {  }
 ```
 
 #### `ItemGiveMsg`
 Notifies when `ConVar.Inventory.give` runs (`ItemGiveMsg`).
-```c#
+```csharp
 private void ItemGiveMsg(Arg arg) {  }
 ```
 
 #### `ItemGiveMsg`
 Notifies when `ConVar.Inventory.giveall` runs (`ItemGiveMsg`).
-```c#
+```csharp
 private void ItemGiveMsg(Arg arg) {  }
 ```
 
 #### `ItemGiveMsg`
 Notifies when `ConVar.Inventory.giveto` runs (`ItemGiveMsg`).
-```c#
+```csharp
 private void ItemGiveMsg(Arg arg) {  }
 ```
 
 #### `ItemGiveMsg`
 Notifies when `ConVar.Inventory.giveid` runs (`ItemGiveMsg`).
-```c#
+```csharp
 private void ItemGiveMsg(Arg arg) {  }
 ```
 
 #### `ItemGiveMsg`
 Notifies when `ConVar.Inventory.givearm` runs (`ItemGiveMsg`).
-```c#
+```csharp
 private void ItemGiveMsg(Arg arg) {  }
 ```
 
 #### `ItemGiveMsg`
 Notifies when `ConVar.Inventory.copyTo` runs (`ItemGiveMsg`).
-```c#
+```csharp
 private void ItemGiveMsg(BasePlayer from, BasePlayer toply) {  }
 ```
 
 #### `ItemGiveMsg`
 Notifies when `ConVar.Inventory.giveBp` runs (`ItemGiveMsg`).
-```c#
+```csharp
 private void ItemGiveMsg(Arg arg) {  }
 ```
 
 #### `LimitNetworkingSignalBroadcast`
 Notifies when `BaseEntity.SignalBroadcast` runs (`LimitNetworkingSignalBroadcast`).
-```c#
+```csharp
 private void LimitNetworkingSignalBroadcast(Signal signal, String arg, Connection sourceConnection) {  }
 ```
 
 #### `NoLimboGroupForPlayers`
 Notifies when `BaseEntity.UpdateNetworkGroup` runs (`NoLimboGroupForPlayers`).
-```c#
+```csharp
 private void NoLimboGroupForPlayers() {  }
 ```
 
 #### `OnCargoPlaneSignaled`
 Notifies when `SupplySignal.Explode` runs (`OnCargoPlaneSignaled`).
-```c#
+```csharp
 private void OnCargoPlaneSignaled() {  }
 ```
 
 #### `OnFeedbackReported`
 Notifies when `BasePlayer/<OnFeedbackReport>d__829.MoveNext` runs (`OnFeedbackReported`).
-```c#
+```csharp
 private void OnFeedbackReported() {  }
 ```
 
 #### `OnLootEntity`
 Notifies when `PlayerLoot.StartLootingEntity` runs (`OnLootEntity`).
-```c#
+```csharp
 private void OnLootEntity(BaseEntity targetEntity, Boolean doPositionChecks) {  }
 ```
 
 #### `OnLootItem`
 Notifies when `PlayerLoot.StartLootingItem` runs (`OnLootItem`).
-```c#
+```csharp
 private void OnLootItem(Item item) {  }
 ```
 
 #### `OnPlayerAttack`
 Notifies when `BaseMelee.DoAttackShared` runs (`OnPlayerAttack`).
-```c#
+```csharp
 private void OnPlayerAttack(HitInfo info) {  }
 ```
 
 #### `OnPlayerAttack`
 Notifies when `BasePlayer.OnProjectileAttack` runs (`OnPlayerAttack`).
-```c#
+```csharp
 private void OnPlayerAttack(RPCMessage msg) {  }
 ```
 
 #### `OnRconConnection`
 Notifies when `Facepunch.RCon/RConListener.ProcessConnections` runs (`OnRconConnection`).
-```c#
+```csharp
 private void OnRconConnection() {  }
 ```
 
 #### `OnSupplyDropDropped`
 Notifies when `CargoPlane.Update` runs (`OnSupplyDropDropped`).
-```c#
+```csharp
 private void OnSupplyDropDropped() {  }
 ```
 
 #### `OnSupplyDropDropped`
 Notifies when `CargoPlane.Update` runs (`OnSupplyDropDropped`).
-```c#
+```csharp
 private void OnSupplyDropDropped() {  }
 ```
 
 #### `OnSupplyDropDropped`
 Notifies when `CargoPlane.Update` runs (`OnSupplyDropDropped`).
-```c#
+```csharp
 private void OnSupplyDropDropped() {  }
 ```
 
 #### `OnWireClear`
 Notifies when `WireTool.AttemptClearSlot` runs (`OnWireClear`).
-```c#
+```csharp
 private void OnWireClear(BaseNetworkable clearEnt, BasePlayer ply, Int32 clearIndex, Boolean isInput) {  }
 ```
 
 #### `SplashThresholdField`
 Notifies when `SprayCanSpray.WantsSplash` runs (`SplashThresholdField`).
-```c#
+```csharp
 private void SplashThresholdField(ItemDefinition splashType, Int32 amount) {  }
 ```
 
@@ -169,13 +169,13 @@ private void SplashThresholdField(ItemDefinition splashType, Int32 amount) {  }
 
 #### `OnAICaresAbout`
 Intercepts/can cancel `AIBrainSenses.AiCaresAbout` runs (`OnAICaresAbout`).
-```c#
+```csharp
 private object? OnAICaresAbout(BaseEntity entity) { return null; }
 ```
 
 #### `OnAIInitialize`
 Notifies when `BaseAIBrain.InitializeAI` runs (`OnAIInitialize`).
-```c#
+```csharp
 private void OnAIInitialize() {  }
 ```
 
@@ -183,217 +183,217 @@ private void OnAIInitialize() {  }
 
 #### `CanLivestockAnimalRefuseTarget`
 Intercepts/can cancel `Rust.Ai.Gen2.LivestockAnimal.RefusesToTarget` runs (`CanLivestockAnimalRefuseTarget`).
-```c#
+```csharp
 private object? CanLivestockAnimalRefuseTarget(BaseEntity entity) { return null; }
 ```
 
 #### `OnAnimalDungProduce`
 Intercepts/can cancel `RidableHorse.DoDung` runs (`OnAnimalDungProduce`).
-```c#
+```csharp
 private object? OnAnimalDungProduce() { return null; }
 ```
 
 #### `OnAnimalDungProduced`
 Notifies when `RidableHorse.DoDung` runs (`OnAnimalDungProduced`).
-```c#
+```csharp
 private void OnAnimalDungProduced() {  }
 ```
 
 #### `OnAnimalDungProduced`
 Notifies when `RidableHorse.DoDung` runs (`OnAnimalDungProduced`).
-```c#
+```csharp
 private void OnAnimalDungProduced() {  }
 ```
 
 #### `OnCowMilk`
 Notifies when `Rust.Ai.Gen2.Cow.TryMilk` runs (`OnCowMilk`).
-```c#
+```csharp
 private void OnCowMilk(BasePlayer player) {  }
 ```
 
 #### `OnCowMilk`
 Notifies when `Rust.Ai.Gen2.Cow.TryMilk` runs (`OnCowMilk`).
-```c#
+```csharp
 private void OnCowMilk(BasePlayer player) {  }
 ```
 
 #### `OnCowMilk`
 Notifies when `Rust.Ai.Gen2.Cow.TryMilk` runs (`OnCowMilk`).
-```c#
+```csharp
 private void OnCowMilk(BasePlayer player) {  }
 ```
 
 #### `OnCowMilked`
 Notifies when `Rust.Ai.Gen2.Cow.TryMilk` runs (`OnCowMilked`).
-```c#
+```csharp
 private void OnCowMilked(BasePlayer player) {  }
 ```
 
 #### `OnDungProduced`
 Notifies when `BaseRidableAnimal.DoDung` runs (`OnDungProduced`).
-```c#
+```csharp
 private void OnDungProduced() {  }
 ```
 
 #### `OnDungProduction`
 Intercepts/can cancel `BaseRidableAnimal.DoDung` runs (`OnDungProduction`).
-```c#
+```csharp
 private object? OnDungProduction() { return null; }
 ```
 
 #### `OnHorseDungUpdate`
 Notifies when `RidableHorse.UpdateDung` runs (`OnHorseDungUpdate`).
-```c#
+```csharp
 private void OnHorseDungUpdate(Single deltaTime) {  }
 ```
 
 #### `OnHorseHitch`
 Intercepts/can cancel `HitchTrough.AttemptToHitch` runs (`OnHorseHitch`).
-```c#
+```csharp
 private object? OnHorseHitch(IHitchable hitchable, HitchSpot spot) { return null; }
 ```
 
 #### `OnHorseLead`
 Intercepts/can cancel `RidableHorse.SERVER_Lead` runs (`OnHorseLead`).
-```c#
+```csharp
 private object? OnHorseLead(RPCMessage msg) { return null; }
 ```
 
 #### `OnHorseStaminaUpdate`
 Notifies when `RidableHorse.UpdateStamina` runs (`OnHorseStaminaUpdate`).
-```c#
+```csharp
 private void OnHorseStaminaUpdate(Single delta) {  }
 ```
 
 #### `OnHorseUnhitch`
 Intercepts/can cancel `HitchTrough.UnHitch` runs (`OnHorseUnhitch`).
-```c#
+```csharp
 private object? OnHorseUnhitch(IHitchable hitchable) { return null; }
 ```
 
 #### `OnLivestockAnimalClaim`
 Intercepts/can cancel `Rust.Ai.Gen2.LivestockAnimal.ClaimByTrough` runs (`OnLivestockAnimalClaim`).
-```c#
+```csharp
 private object? OnLivestockAnimalClaim(HitchTrough trough) { return null; }
 ```
 
 #### `OnLivestockAnimalFamiliarityAdd`
 Intercepts/can cancel `Rust.Ai.Gen2.LivestockAnimal.AddFamiliarity` runs (`OnLivestockAnimalFamiliarityAdd`).
-```c#
+```csharp
 private object? OnLivestockAnimalFamiliarityAdd(UInt64 userId, Single seconds) { return null; }
 ```
 
 #### `OnLivestockAnimalFamiliarityAdded`
 Notifies when `Rust.Ai.Gen2.LivestockAnimal.AddFamiliarity` runs (`OnLivestockAnimalFamiliarityAdded`).
-```c#
+```csharp
 private void OnLivestockAnimalFamiliarityAdded(UInt64 userId, Single seconds) {  }
 ```
 
 #### `OnLivestockAnimalFamiliarityAdded`
 Notifies when `Rust.Ai.Gen2.LivestockAnimal.AddFamiliarity` runs (`OnLivestockAnimalFamiliarityAdded`).
-```c#
+```csharp
 private void OnLivestockAnimalFamiliarityAdded(UInt64 userId, Single seconds) {  }
 ```
 
 #### `OnLivestockAnimalFamiliarityAdded`
 Notifies when `Rust.Ai.Gen2.LivestockAnimal.AddFamiliarity` runs (`OnLivestockAnimalFamiliarityAdded`).
-```c#
+```csharp
 private void OnLivestockAnimalFamiliarityAdded(UInt64 userId, Single seconds) {  }
 ```
 
 #### `OnLivestockAnimalGrown`
 Notifies when `Rust.Ai.Gen2.LivestockAnimal.GrowIntoAdult` runs (`OnLivestockAnimalGrown`).
-```c#
+```csharp
 private void OnLivestockAnimalGrown() {  }
 ```
 
 #### `OnRidableAnimalClaim`
 Intercepts/can cancel `RidableHorse.SERVER_Claim` runs (`OnRidableAnimalClaim`).
-```c#
+```csharp
 private object? OnRidableAnimalClaim(RPCMessage msg) { return null; }
 ```
 
 #### `OnRidableAnimalClaim`
 Intercepts/can cancel `RidableHorse2.SERVER_Claim` runs (`OnRidableAnimalClaim`).
-```c#
+```csharp
 private object? OnRidableAnimalClaim(BaseEntity/RPCMessage) { return null; }
 ```
 
 #### `OnRidableAnimalClaimed`
 Notifies when `RidableHorse.SERVER_Claim` runs (`OnRidableAnimalClaimed`).
-```c#
+```csharp
 private void OnRidableAnimalClaimed(RPCMessage msg) {  }
 ```
 
 #### `OnRidableAnimalClaimed`
 Notifies when `RidableHorse2.SERVER_Claim` runs (`OnRidableAnimalClaimed`).
-```c#
+```csharp
 private void OnRidableAnimalClaimed(BaseEntity/RPCMessage) {  }
 ```
 
 #### `OnRidableAnimalDetach`
 Intercepts/can cancel `RidableHorse2.SERVER_RequestDetach` runs (`OnRidableAnimalDetach`).
-```c#
+```csharp
 private object? OnRidableAnimalDetach(BaseEntity/RPCMessage) { return null; }
 ```
 
 #### `OnRidableAnimalLead`
 Intercepts/can cancel `RidableHorse2.SERVER_Lead` runs (`OnRidableAnimalLead`).
-```c#
+```csharp
 private object? OnRidableAnimalLead(BaseEntity/RPCMessage) { return null; }
 ```
 
 #### `OnRidableAnimalTow`
 Intercepts/can cancel `RidableHorse2.SERVER_RequestTow` runs (`OnRidableAnimalTow`).
-```c#
+```csharp
 private object? OnRidableAnimalTow(BaseEntity/RPCMessage) { return null; }
 ```
 
 #### `OnRidableHorseApplyBreed`
 Notifies when `RidableHorse.ApplyBreed` runs (`OnRidableHorseApplyBreed`).
-```c#
+```csharp
 private void OnRidableHorseApplyBreed(Int32 index) {  }
 ```
 
 #### `OnRidableHorseApplyBreedInternal`
 Notifies when `RidableHorse.ApplyBreedInternal` runs (`OnRidableHorseApplyBreedInternal`).
-```c#
+```csharp
 private void OnRidableHorseApplyBreedInternal(HorseBreed breed) {  }
 ```
 
 #### `OnRidableHorseGetBreed`
 Notifies when `RidableHorse.GetBreed` runs (`OnRidableHorseGetBreed`).
-```c#
+```csharp
 private void OnRidableHorseGetBreed() {  }
 ```
 
 #### `OnRidableHorseItemIsSaddle`
 Notifies when `RidableHorse.ItemIsSaddle` runs (`OnRidableHorseItemIsSaddle`).
-```c#
+```csharp
 private void OnRidableHorseItemIsSaddle(Item item) {  }
 ```
 
 #### `OnRidableHorseSetBreed`
 Notifies when `RidableHorse.SetBreed` runs (`OnRidableHorseSetBreed`).
-```c#
+```csharp
 private void OnRidableHorseSetBreed(Int32 index) {  }
 ```
 
 #### `OnSaddleSwap`
 Intercepts/can cancel `RidableHorse2.SERVER_RequestSaddleSwap` runs (`OnSaddleSwap`).
-```c#
+```csharp
 private object? OnSaddleSwap(BaseEntity/RPCMessage) { return null; }
 ```
 
 #### `OnSheepShear`
 Notifies when `Rust.Ai.Gen2.Sheep.GiveShearItems` runs (`OnSheepShear`).
-```c#
+```csharp
 private void OnSheepShear(BasePlayer player, Single woolYieldScale) {  }
 ```
 
 #### `OnSheepSheared`
 Notifies when `Rust.Ai.Gen2.Sheep.GiveShearItems` runs (`OnSheepSheared`).
-```c#
+```csharp
 private void OnSheepSheared(BasePlayer player, Single woolYieldScale) {  }
 ```
 
@@ -401,109 +401,109 @@ private void OnSheepSheared(BasePlayer player, Single woolYieldScale) {  }
 
 #### `CanAffordApartmentMasterKey`
 Intercepts/can cancel `NPCApartmentSecurity.Conversation_CanAffordMasterKey` runs (`CanAffordApartmentMasterKey`).
-```c#
+```csharp
 private object? CanAffordApartmentMasterKey(BasePlayer player) { return null; }
 ```
 
 #### `OnApartmentMasterKeyPurchase`
 Intercepts/can cancel `NPCApartmentSecurity.OnPurchaseKey` runs (`OnApartmentMasterKeyPurchase`).
-```c#
+```csharp
 private object? OnApartmentMasterKeyPurchase(BasePlayer player, Vector3 position) { return null; }
 ```
 
 #### `OnApartmentMasterKeyPurchased`
 Notifies when `NPCApartmentSecurity.OnPurchaseKey` runs (`OnApartmentMasterKeyPurchased`).
-```c#
+```csharp
 private void OnApartmentMasterKeyPurchased(BasePlayer player, Vector3 position) {  }
 ```
 
 #### `OnApartmentMasterKeyPurchased`
 Notifies when `NPCApartmentSecurity.OnPurchaseKey` runs (`OnApartmentMasterKeyPurchased`).
-```c#
+```csharp
 private void OnApartmentMasterKeyPurchased(BasePlayer player, Vector3 position) {  }
 ```
 
 #### `OnApartmentRoomBreakInComplete`
 Intercepts/can cancel `ApartmentDoor.CompleteBreakIn` runs (`OnApartmentRoomBreakInComplete`).
-```c#
+```csharp
 private object? OnApartmentRoomBreakInComplete(BasePlayer player) { return null; }
 ```
 
 #### `OnApartmentRoomBreakInCompleted`
 Notifies when `ApartmentDoor.CompleteBreakIn` runs (`OnApartmentRoomBreakInCompleted`).
-```c#
+```csharp
 private void OnApartmentRoomBreakInCompleted(BasePlayer player) {  }
 ```
 
 #### `OnApartmentRoomCheckedout`
 Notifies when `ApartmentBuilding.TryCheckout` runs (`OnApartmentRoomCheckedout`).
-```c#
+```csharp
 private void OnApartmentRoomCheckedout(BasePlayer player) {  }
 ```
 
 #### `OnApartmentRoomCheckout`
 Notifies when `ApartmentBuilding.TryCheckout` runs (`OnApartmentRoomCheckout`).
-```c#
+```csharp
 private void OnApartmentRoomCheckout(BasePlayer player) {  }
 ```
 
 #### `OnApartmentRoomPurchase`
 Intercepts/can cancel `ApartmentBuilding.PurchaseRoom` runs (`OnApartmentRoomPurchase`).
-```c#
+```csharp
 private object? OnApartmentRoomPurchase(BasePlayer player, ApartmentSize size) { return null; }
 ```
 
 #### `OnApartmentRoomPurchased`
 Notifies when `ApartmentBuilding.PurchaseRoom` runs (`OnApartmentRoomPurchased`).
-```c#
+```csharp
 private void OnApartmentRoomPurchased(BasePlayer player, ApartmentSize size) {  }
 ```
 
 #### `OnApartmentRoomUpgrade`
 Intercepts/can cancel `ApartmentBuilding.TryUpgradeRoom` runs (`OnApartmentRoomUpgrade`).
-```c#
+```csharp
 private object? OnApartmentRoomUpgrade(BasePlayer player, ApartmentSize size) { return null; }
 ```
 
 #### `OnApartmentRoomUpgraded`
 Notifies when `ApartmentBuilding.TryUpgradeRoom` runs (`OnApartmentRoomUpgraded`).
-```c#
+```csharp
 private void OnApartmentRoomUpgraded(BasePlayer player, ApartmentSize size) {  }
 ```
 
 #### `OnRentableShopBreakInComplete`
 Intercepts/can cancel `RentableShop.CompleteBreakIn` runs (`OnRentableShopBreakInComplete`).
-```c#
+```csharp
 private object? OnRentableShopBreakInComplete(BasePlayer player) { return null; }
 ```
 
 #### `OnRentableShopBreakInCompleted`
 Notifies when `RentableShop.CompleteBreakIn` runs (`OnRentableShopBreakInCompleted`).
-```c#
+```csharp
 private void OnRentableShopBreakInCompleted(BasePlayer player) {  }
 ```
 
 #### `OnRentableShopClose`
 Intercepts/can cancel `RentableShop.CloseStore` runs (`OnRentableShopClose`).
-```c#
+```csharp
 private object? OnRentableShopClose(Boolean notify) { return null; }
 ```
 
 #### `OnRentableShopClosed`
 Notifies when `RentableShop.OnShopClosed` runs (`OnRentableShopClosed`).
-```c#
+```csharp
 private void OnRentableShopClosed(Boolean notify) {  }
 ```
 
 #### `OnRentableShopOpen`
 Intercepts/can cancel `RentableShop.Server_OpenStore` runs (`OnRentableShopOpen`).
-```c#
+```csharp
 private object? OnRentableShopOpen(RPCMessage msg) { return null; }
 ```
 
 #### `OnRentableShopOpened`
 Notifies when `RentableShop.OnShopOpened` runs (`OnRentableShopOpened`).
-```c#
+```csharp
 private void OnRentableShopOpened(BasePlayer byPlayer) {  }
 ```
 
@@ -511,61 +511,61 @@ private void OnRentableShopOpened(BasePlayer byPlayer) {  }
 
 #### `OnBookmarkAdd`
 Intercepts/can cancel `ComputerStation.AddBookmark` runs (`OnBookmarkAdd`).
-```c#
+```csharp
 private object? OnBookmarkAdd(RPCMessage msg) { return null; }
 ```
 
 #### `OnBookmarkControl`
 Intercepts/can cancel `ComputerStation.BeginControllingBookmark` runs (`OnBookmarkControl`).
-```c#
+```csharp
 private object? OnBookmarkControl(RPCMessage msg) { return null; }
 ```
 
 #### `OnBookmarkControlEnd`
 Intercepts/can cancel `ComputerStation.StopControl` runs (`OnBookmarkControlEnd`).
-```c#
+```csharp
 private object? OnBookmarkControlEnd(BasePlayer ply) { return null; }
 ```
 
 #### `OnBookmarkControlEnded`
 Notifies when `ComputerStation.StopControl` runs (`OnBookmarkControlEnded`).
-```c#
+```csharp
 private void OnBookmarkControlEnded(BasePlayer ply) {  }
 ```
 
 #### `OnBookmarkControlEnded`
 Notifies when `ComputerStation.BeginControllingBookmark` runs (`OnBookmarkControlEnded`).
-```c#
+```csharp
 private void OnBookmarkControlEnded(RPCMessage msg) {  }
 ```
 
 #### `OnBookmarkControlEnded`
 Notifies when `ComputerStation.BeginControllingBookmark` runs (`OnBookmarkControlEnded`).
-```c#
+```csharp
 private void OnBookmarkControlEnded(RPCMessage msg) {  }
 ```
 
 #### `OnBookmarkControlStarted`
 Notifies when `ComputerStation.BeginControllingBookmark` runs (`OnBookmarkControlStarted`).
-```c#
+```csharp
 private void OnBookmarkControlStarted(RPCMessage msg) {  }
 ```
 
 #### `OnBookmarkDelete`
 Intercepts/can cancel `ComputerStation.RemoveBookmark` runs (`OnBookmarkDelete`).
-```c#
+```csharp
 private object? OnBookmarkDelete(String identifier, BasePlayer mountedPlayer) { return null; }
 ```
 
 #### `OnBookmarkInput`
 Intercepts/can cancel `ComputerStation.PlayerServerInput` runs (`OnBookmarkInput`).
-```c#
+```csharp
 private object? OnBookmarkInput(InputState inputState, BasePlayer player) { return null; }
 ```
 
 #### `OnBookmarksSendControl`
 Intercepts/can cancel `ComputerStation.SendControlBookmarks` runs (`OnBookmarksSendControl`).
-```c#
+```csharp
 private object? OnBookmarksSendControl(BasePlayer player) { return null; }
 ```
 
@@ -573,31 +573,31 @@ private object? OnBookmarksSendControl(BasePlayer player) { return null; }
 
 #### `OnClanManagerServer_CreateClan`
 Notifies when `ClanManager.Server_CreateClan` runs (`OnClanManagerServer_CreateClan`).
-```c#
+```csharp
 private void OnClanManagerServer_CreateClan(RPCMessage msg) {  }
 ```
 
 #### `OnClanManagerServer_GetClan`
 Notifies when `ClanManager.Server_GetClan` runs (`OnClanManagerServer_GetClan`).
-```c#
+```csharp
 private void OnClanManagerServer_GetClan(RPCMessage msg) {  }
 ```
 
 #### `OnClanManagerServer_GetInvitations`
 Notifies when `ClanManager.Server_GetInvitations` runs (`OnClanManagerServer_GetInvitations`).
-```c#
+```csharp
 private void OnClanManagerServer_GetInvitations(RPCMessage msg) {  }
 ```
 
 #### `OnClanManagerServer_GetLogs`
 Notifies when `ClanManager.Server_GetLogs` runs (`OnClanManagerServer_GetLogs`).
-```c#
+```csharp
 private void OnClanManagerServer_GetLogs(RPCMessage msg) {  }
 ```
 
 #### `OnClanManagerServer_GetScoreEvents`
 Notifies when `ClanManager.Server_GetScoreEvents` runs (`OnClanManagerServer_GetScoreEvents`).
-```c#
+```csharp
 private void OnClanManagerServer_GetScoreEvents(RPCMessage msg) {  }
 ```
 
@@ -605,121 +605,121 @@ private void OnClanManagerServer_GetScoreEvents(RPCMessage msg) {  }
 
 #### `OnAutoTurretPeacekeeperMode`
 Notifies when `AutoTurret.PeacekeeperMode` runs (`OnAutoTurretPeacekeeperMode`).
-```c#
+```csharp
 private void OnAutoTurretPeacekeeperMode() {  }
 ```
 
 #### `OnAutoTurretPostServerLoad_Interference`
 Notifies when `AutoTurret.PostServerLoad_Interference` runs (`OnAutoTurretPostServerLoad_Interference`).
-```c#
+```csharp
 private void OnAutoTurretPostServerLoad_Interference() {  }
 ```
 
 #### `OnAutoTurretServerDestroy_Interference`
 Notifies when `AutoTurret.ServerDestroy_Interference` runs (`OnAutoTurretServerDestroy_Interference`).
-```c#
+```csharp
 private void OnAutoTurretServerDestroy_Interference() {  }
 ```
 
 #### `OnAutoTurretServerInit_Interference`
 Notifies when `AutoTurret.ServerInit_Interference` runs (`OnAutoTurretServerInit_Interference`).
-```c#
+```csharp
 private void OnAutoTurretServerInit_Interference() {  }
 ```
 
 #### `OnAutoTurretShouldApplyInterference`
 Notifies when `AutoTurret.ShouldApplyInterference` runs (`OnAutoTurretShouldApplyInterference`).
-```c#
+```csharp
 private void OnAutoTurretShouldApplyInterference() {  }
 ```
 
 #### `OnBradleyAPCCheckForSplineStart`
 Notifies when `BradleyAPC.CheckForSplineStart` runs (`OnBradleyAPCCheckForSplineStart`).
-```c#
+```csharp
 private void OnBradleyAPCCheckForSplineStart() {  }
 ```
 
 #### `OnBradleyAPCIsOnSpline`
 Notifies when `BradleyAPC.IsOnSpline` runs (`OnBradleyAPCIsOnSpline`).
-```c#
+```csharp
 private void OnBradleyAPCIsOnSpline() {  }
 ```
 
 #### `OnBradleyAPCOnBasePathTrigger`
 Notifies when `BradleyAPC.OnBasePathTrigger` runs (`OnBradleyAPCOnBasePathTrigger`).
-```c#
+```csharp
 private void OnBradleyAPCOnBasePathTrigger(Int32 pathId, BasePath path) {  }
 ```
 
 #### `OnBradleyAPCOnSplinePathTrigger`
 Notifies when `BradleyAPC.OnSplinePathTrigger` runs (`OnBradleyAPCOnSplinePathTrigger`).
-```c#
+```csharp
 private void OnBradleyAPCOnSplinePathTrigger(Int32 pathId, WorldSpline spline, Int32 direction) {  }
 ```
 
 #### `OnBradleyAPCShouldJoinSpline`
 Notifies when `BradleyAPC.ShouldJoinSpline` runs (`OnBradleyAPCShouldJoinSpline`).
-```c#
+```csharp
 private void OnBradleyAPCShouldJoinSpline(WorldSpline spline) {  }
 ```
 
 #### `OnPatrolHelicopterAntiHackVelocity`
 Notifies when `PatrolHelicopter.AntiHackVelocity` runs (`OnPatrolHelicopterAntiHackVelocity`).
-```c#
+```csharp
 private void OnPatrolHelicopterAntiHackVelocity() {  }
 ```
 
 #### `OnPatrolHelicopterInitalizeWeakspots`
 Notifies when `PatrolHelicopter.InitalizeWeakspots` runs (`OnPatrolHelicopterInitalizeWeakspots`).
-```c#
+```csharp
 private void OnPatrolHelicopterInitalizeWeakspots() {  }
 ```
 
 #### `OnPatrolHelicopterInitShared`
 Notifies when `PatrolHelicopter.InitShared` runs (`OnPatrolHelicopterInitShared`).
-```c#
+```csharp
 private void OnPatrolHelicopterInitShared() {  }
 ```
 
 #### `OnPatrolHelicopterOnAttacked`
 Notifies when `PatrolHelicopter.OnAttacked` runs (`OnPatrolHelicopterOnAttacked`).
-```c#
+```csharp
 private void OnPatrolHelicopterOnAttacked(HitInfo info) {  }
 ```
 
 #### `OnPatrolHelicopterRadarLock`
 Notifies when `PatrolHelicopter.RadarLock` runs (`OnPatrolHelicopterRadarLock`).
-```c#
+```csharp
 private void OnPatrolHelicopterRadarLock(SeekingServerProjectile incoming) {  }
 ```
 
 #### `OnSamSiteConsumptionAmount`
 Notifies when `SamSite.ConsumptionAmount` runs (`OnSamSiteConsumptionAmount`).
-```c#
+```csharp
 private void OnSamSiteConsumptionAmount() {  }
 ```
 
 #### `OnSamSiteIsInDefenderMode`
 Notifies when `SamSite.IsInDefenderMode` runs (`OnSamSiteIsInDefenderMode`).
-```c#
+```csharp
 private void OnSamSiteIsInDefenderMode() {  }
 ```
 
 #### `OnSamSiteIsPowered`
 Notifies when `SamSite.IsPowered` runs (`OnSamSiteIsPowered`).
-```c#
+```csharp
 private void OnSamSiteIsPowered() {  }
 ```
 
 #### `OnSamSiteMarkIODirty`
 Notifies when `SamSite.MarkIODirty` runs (`OnSamSiteMarkIODirty`).
-```c#
+```csharp
 private void OnSamSiteMarkIODirty() {  }
 ```
 
 #### `OnSamSiteSetTarget`
 Notifies when `SamSite.SetTarget` runs (`OnSamSiteSetTarget`).
-```c#
+```csharp
 private void OnSamSiteSetTarget(ISamSiteTarget target) {  }
 ```
 
@@ -727,13 +727,13 @@ private void OnSamSiteSetTarget(ISamSiteTarget target) {  }
 
 #### `OnCuiDraggableDrag`
 Notifies when `CommunityEntity.Hook_DragRPC` runs (`OnCuiDraggableDrag`).
-```c#
+```csharp
 private void OnCuiDraggableDrag(BasePlayer player, String name, Vector3 position, DraggablePositionSendType type) {  }
 ```
 
 #### `OnCuiDraggableDrop`
 Notifies when `CommunityEntity.Hook_DropRPC` runs (`OnCuiDraggableDrop`).
-```c#
+```csharp
 private void OnCuiDraggableDrop(BasePlayer player, String draggedName, String draggedSlot, String swappedName, String swappedSlot) {  }
 ```
 
@@ -741,139 +741,139 @@ private void OnCuiDraggableDrop(BasePlayer player, String draggedName, String dr
 
 #### `CanBeRecycled`
 Intercepts/can cancel `Recycler.CanBeRecycled` runs (`CanBeRecycled`).
-```c#
+```csharp
 private object? CanBeRecycled(Item item) { return null; }
 ```
 
 #### `CanCraft`
 Intercepts/can cancel `ItemCrafter.CanCraft` runs (`CanCraft`).
-```c#
+```csharp
 private object? CanCraft(ItemBlueprint bp, Int32 amount, Boolean free) { return null; }
 ```
 
 #### `CanCraft`
 Intercepts/can cancel `PlayerBlueprints.CanCraft` runs (`CanCraft`).
-```c#
+```csharp
 private object? CanCraft(Int32 itemid, Int32 skinItemId, BasePlayer player) { return null; }
 ```
 
 #### `CanRecycle`
 Intercepts/can cancel `Recycler.HasRecyclable` runs (`CanRecycle`).
-```c#
+```csharp
 private object? CanRecycle() { return null; }
 ```
 
 #### `OnEntityReskin`
 Intercepts/can cancel `SprayCan.ChangeItemSkin` runs (`OnEntityReskin`).
-```c#
+```csharp
 private object? OnEntityReskin(RPCMessage msg) { return null; }
 ```
 
 #### `OnEntityReskinned`
 Notifies when `SprayCan.ChangeItemSkin` runs (`OnEntityReskinned`).
-```c#
+```csharp
 private void OnEntityReskinned(RPCMessage msg) {  }
 ```
 
 #### `OnIngredientsCollect`
 Intercepts/can cancel `ItemCrafter.CollectIngredients` runs (`OnIngredientsCollect`).
-```c#
+```csharp
 private object? OnIngredientsCollect(ItemBlueprint bp, ItemCraftTask task, Int32 amount, BasePlayer player, Boolean takeBroken) { return null; }
 ```
 
 #### `OnMixingTableCanAcceptItem`
 Notifies when `MixingTable.CanAcceptItem` runs (`OnMixingTableCanAcceptItem`).
-```c#
+```csharp
 private void OnMixingTableCanAcceptItem(BasePlayer player, Item item, Int32 targetSlot) {  }
 ```
 
 #### `OnMixingTableOnInventoryDirty`
 Notifies when `MixingTable.OnInventoryDirty` runs (`OnMixingTableOnInventoryDirty`).
-```c#
+```csharp
 private void OnMixingTableOnInventoryDirty() {  }
 ```
 
 #### `OnMixingTableReturnInventory`
 Notifies when `MixingTable.ReturnInventory` runs (`OnMixingTableReturnInventory`).
-```c#
+```csharp
 private void OnMixingTableReturnInventory(BasePlayer player) {  }
 ```
 
 #### `OnMixingTableSV_FillInventoryForRecipe`
 Notifies when `MixingTable.SV_FillInventoryForRecipe` runs (`OnMixingTableSV_FillInventoryForRecipe`).
-```c#
+```csharp
 private void OnMixingTableSV_FillInventoryForRecipe(RPCMessage msg) {  }
 ```
 
 #### `OnMixingTableTryFillInventoryForRecipe`
 Notifies when `MixingTable.TryFillInventoryForRecipe` runs (`OnMixingTableTryFillInventoryForRecipe`).
-```c#
+```csharp
 private void OnMixingTableTryFillInventoryForRecipe(Recipe recipe, BasePlayer player, Int32 amount) {  }
 ```
 
 #### `OnResearchTableGetBlueprintStacksize`
 Notifies when `ResearchTable.GetBlueprintStacksize` runs (`OnResearchTableGetBlueprintStacksize`).
-```c#
+```csharp
 private void OnResearchTableGetBlueprintStacksize(Item sourceItem) {  }
 ```
 
 #### `OnResearchTableGetIdealSlot`
 Notifies when `ResearchTable.GetIdealSlot` runs (`OnResearchTableGetIdealSlot`).
-```c#
+```csharp
 private void OnResearchTableGetIdealSlot(BasePlayer player, ItemContainer container, Item item) {  }
 ```
 
 #### `OnResearchTableIsItemResearchable`
 Notifies when `ResearchTable.IsItemResearchable` runs (`OnResearchTableIsItemResearchable`).
-```c#
+```csharp
 private void OnResearchTableIsItemResearchable(Item item) {  }
 ```
 
 #### `OnResearchTableIsResearching`
 Notifies when `ResearchTable.IsResearching` runs (`OnResearchTableIsResearching`).
-```c#
+```csharp
 private void OnResearchTableIsResearching() {  }
 ```
 
 #### `OnResearchTableRarityMultiplier`
 Notifies when `ResearchTable.RarityMultiplier` runs (`OnResearchTableRarityMultiplier`).
-```c#
+```csharp
 private void OnResearchTableRarityMultiplier(Rarity rarity) {  }
 ```
 
 #### `OnSprayCreate`
 Intercepts/can cancel `SprayCan.CreateSpray` runs (`OnSprayCreate`).
-```c#
+```csharp
 private object? OnSprayCreate(RPCMessage msg) { return null; }
 ```
 
 #### `OnWorkbenchGetTechTreeCostMultiplier`
 Notifies when `Workbench.GetTechTreeCostMultiplier` runs (`OnWorkbenchGetTechTreeCostMultiplier`).
-```c#
+```csharp
 private void OnWorkbenchGetTechTreeCostMultiplier() {  }
 ```
 
 #### `OnWorkbenchIsUpgradeBlockedByClearanceZone`
 Notifies when `Workbench.IsUpgradeBlockedByClearanceZone` runs (`OnWorkbenchIsUpgradeBlockedByClearanceZone`).
-```c#
+```csharp
 private void OnWorkbenchIsUpgradeBlockedByClearanceZone(ItemDefinition upgradeDef) {  }
 ```
 
 #### `OnWorkbenchIsUpgradeBlockedByClearanceZoneInternal`
 Notifies when `Workbench.IsUpgradeBlockedByClearanceZoneInternal` runs (`OnWorkbenchIsUpgradeBlockedByClearanceZoneInternal`).
-```c#
+```csharp
 private void OnWorkbenchIsUpgradeBlockedByClearanceZoneInternal(ItemDefinition upgradeDef) {  }
 ```
 
 #### `OnWorkbenchIsUpgradeSlot`
 Notifies when `Workbench.IsUpgradeSlot` runs (`OnWorkbenchIsUpgradeSlot`).
-```c#
+```csharp
 private void OnWorkbenchIsUpgradeSlot(Int32 slot) {  }
 ```
 
 #### `OnWorkbenchRefreshPreventBuildingZones`
 Notifies when `Workbench.RefreshPreventBuildingZones` runs (`OnWorkbenchRefreshPreventBuildingZones`).
-```c#
+```csharp
 private void OnWorkbenchRefreshPreventBuildingZones(HashSet`1 installedUpgrades) {  }
 ```
 
@@ -881,31 +881,31 @@ private void OnWorkbenchRefreshPreventBuildingZones(HashSet`1 installedUpgrades)
 
 #### `OnVendingMachineAddPurchaseHistory`
 Notifies when `VendingMachine.AddPurchaseHistory` runs (`OnVendingMachineAddPurchaseHistory`).
-```c#
+```csharp
 private void OnVendingMachineAddPurchaseHistory(Int32 itemId, Int32 amount, Int32 priceId, Int32 price, Boolean itemIsBp, Boolean priceIsBp) {  }
 ```
 
 #### `OnVendingMachineClearAllVendingCustomerHistory`
 Notifies when `VendingMachine.ClearAllVendingCustomerHistory` runs (`OnVendingMachineClearAllVendingCustomerHistory`).
-```c#
+```csharp
 private void OnVendingMachineClearAllVendingCustomerHistory() {  }
 ```
 
 #### `OnVendingMachineClearAllVendingHistory`
 Notifies when `VendingMachine.ClearAllVendingHistory` runs (`OnVendingMachineClearAllVendingHistory`).
-```c#
+```csharp
 private void OnVendingMachineClearAllVendingHistory() {  }
 ```
 
 #### `OnVendingMachineSV_RequestLongTermData`
 Notifies when `VendingMachine.SV_RequestLongTermData` runs (`OnVendingMachineSV_RequestLongTermData`).
-```c#
+```csharp
 private void OnVendingMachineSV_RequestLongTermData(RPCMessage msg) {  }
 ```
 
 #### `OnVendingMachineSV_RequestPurchaseData`
 Notifies when `VendingMachine.SV_RequestPurchaseData` runs (`OnVendingMachineSV_RequestPurchaseData`).
-```c#
+```csharp
 private void OnVendingMachineSV_RequestPurchaseData(RPCMessage msg) {  }
 ```
 
@@ -913,211 +913,211 @@ private void OnVendingMachineSV_RequestPurchaseData(RPCMessage msg) {  }
 
 #### `OnBoomBoxClearRadioByUser`
 Notifies when `BoomBox.ClearRadioByUser` runs (`OnBoomBoxClearRadioByUser`).
-```c#
+```csharp
 private void OnBoomBoxClearRadioByUser(Arg arg) {  }
 ```
 
 #### `OnBoomBoxClearRadioByUserId`
 Notifies when `BoomBox.ClearRadioByUserId` runs (`OnBoomBoxClearRadioByUserId`).
-```c#
+```csharp
 private void OnBoomBoxClearRadioByUserId(UInt64 id) {  }
 ```
 
 #### `OnBoomBoxGetStationData`
 Notifies when `BoomBox.GetStationData` runs (`OnBoomBoxGetStationData`).
-```c#
+```csharp
 private void OnBoomBoxGetStationData() {  }
 ```
 
 #### `OnBoomBoxLoadStations`
 Notifies when `BoomBox.LoadStations` runs (`OnBoomBoxLoadStations`).
-```c#
+```csharp
 private void OnBoomBoxLoadStations() {  }
 ```
 
 #### `OnBoomBoxParseServerUrlList`
 Notifies when `BoomBox.ParseServerUrlList` runs (`OnBoomBoxParseServerUrlList`).
-```c#
+```csharp
 private void OnBoomBoxParseServerUrlList() {  }
 ```
 
 #### `OnElectricSwitchCalculateCurrentEnergy`
 Notifies when `ElectricSwitch.CalculateCurrentEnergy` runs (`OnElectricSwitchCalculateCurrentEnergy`).
-```c#
+```csharp
 private void OnElectricSwitchCalculateCurrentEnergy(Int32 inputAmount, Int32 inputSlot) {  }
 ```
 
 #### `OnElectricSwitchConsumptionAmount`
 Notifies when `ElectricSwitch.ConsumptionAmount` runs (`OnElectricSwitchConsumptionAmount`).
-```c#
+```csharp
 private void OnElectricSwitchConsumptionAmount() {  }
 ```
 
 #### `OnElectricSwitchGetPassthroughAmount`
 Notifies when `ElectricSwitch.GetPassthroughAmount` runs (`OnElectricSwitchGetPassthroughAmount`).
-```c#
+```csharp
 private void OnElectricSwitchGetPassthroughAmount(Int32 outputSlot) {  }
 ```
 
 #### `OnElectricSwitchResetIOState`
 Notifies when `ElectricSwitch.ResetIOState` runs (`OnElectricSwitchResetIOState`).
-```c#
+```csharp
 private void OnElectricSwitchResetIOState() {  }
 ```
 
 #### `OnElectricSwitchWantsPower`
 Notifies when `ElectricSwitch.WantsPower` runs (`OnElectricSwitchWantsPower`).
-```c#
+```csharp
 private void OnElectricSwitchWantsPower(Int32 inputIndex) {  }
 ```
 
 #### `OnElevatorCallElevator`
 Notifies when `Elevator.CallElevator` runs (`OnElevatorCallElevator`).
-```c#
+```csharp
 private void OnElevatorCallElevator() {  }
 ```
 
 #### `OnElevatorConsumptionAmount`
 Notifies when `Elevator.ConsumptionAmount` runs (`OnElevatorConsumptionAmount`).
-```c#
+```csharp
 private void OnElevatorConsumptionAmount() {  }
 ```
 
 #### `OnElevatorOnDeployed`
 Notifies when `Elevator.OnDeployed` runs (`OnElevatorOnDeployed`).
-```c#
+```csharp
 private void OnElevatorOnDeployed(BaseEntity parent, BasePlayer deployedBy, Item fromItem) {  }
 ```
 
 #### `OnElevatorOpenLiftDoors`
 Notifies when `Elevator.OpenLiftDoors` runs (`OnElevatorOpenLiftDoors`).
-```c#
+```csharp
 private void OnElevatorOpenLiftDoors() {  }
 ```
 
 #### `OnElevatorServer_RaiseLowerElevator`
 Notifies when `Elevator.Server_RaiseLowerElevator` runs (`OnElevatorServer_RaiseLowerElevator`).
-```c#
+```csharp
 private void OnElevatorServer_RaiseLowerElevator(Int32 targetFloor, Boolean relative, Boolean& wantsMoveUp) {  }
 ```
 
 #### `OnNeonSignConsumptionAmount`
 Notifies when `NeonSign.ConsumptionAmount` runs (`OnNeonSignConsumptionAmount`).
-```c#
+```csharp
 private void OnNeonSignConsumptionAmount() {  }
 ```
 
 #### `OnNeonSignDesiredPower`
 Notifies when `NeonSign.DesiredPower` runs (`OnNeonSignDesiredPower`).
-```c#
+```csharp
 private void OnNeonSignDesiredPower(Int32 inputIndex) {  }
 ```
 
 #### `OnNeonSignSwitchToFrame`
 Notifies when `NeonSign.SwitchToFrame` runs (`OnNeonSignSwitchToFrame`).
-```c#
+```csharp
 private void OnNeonSignSwitchToFrame(Int32 index) {  }
 ```
 
 #### `OnNeonSignUpdateFromInput`
 Notifies when `NeonSign.UpdateFromInput` runs (`OnNeonSignUpdateFromInput`).
-```c#
+```csharp
 private void OnNeonSignUpdateFromInput(Int32 inputAmount, Int32 inputSlot) {  }
 ```
 
 #### `OnNeonSignUpdateHasPower`
 Notifies when `NeonSign.UpdateHasPower` runs (`OnNeonSignUpdateHasPower`).
-```c#
+```csharp
 private void OnNeonSignUpdateHasPower(Int32 inputAmount, Int32 inputSlot) {  }
 ```
 
 #### `OnRFBroadcasterCanChangeFrequency`
 Notifies when `RFBroadcaster.CanChangeFrequency` runs (`OnRFBroadcasterCanChangeFrequency`).
-```c#
+```csharp
 private void OnRFBroadcasterCanChangeFrequency(BasePlayer player) {  }
 ```
 
 #### `OnRFBroadcasterGetFrequency`
 Notifies when `RFBroadcaster.GetFrequency` runs (`OnRFBroadcasterGetFrequency`).
-```c#
+```csharp
 private void OnRFBroadcasterGetFrequency() {  }
 ```
 
 #### `OnRFBroadcasterGetMaxRange`
 Notifies when `RFBroadcaster.GetMaxRange` runs (`OnRFBroadcasterGetMaxRange`).
-```c#
+```csharp
 private void OnRFBroadcasterGetMaxRange() {  }
 ```
 
 #### `OnRFBroadcasterGetPosition`
 Notifies when `RFBroadcaster.GetPosition` runs (`OnRFBroadcasterGetPosition`).
-```c#
+```csharp
 private void OnRFBroadcasterGetPosition() {  }
 ```
 
 #### `OnRFBroadcasterRFSignalUpdate`
 Notifies when `RFBroadcaster.RFSignalUpdate` runs (`OnRFBroadcasterRFSignalUpdate`).
-```c#
+```csharp
 private void OnRFBroadcasterRFSignalUpdate(Boolean on) {  }
 ```
 
 #### `OnRFReceiverCanChangeFrequency`
 Notifies when `RFReceiver.CanChangeFrequency` runs (`OnRFReceiverCanChangeFrequency`).
-```c#
+```csharp
 private void OnRFReceiverCanChangeFrequency(BasePlayer player) {  }
 ```
 
 #### `OnRFReceiverGetFrequency`
 Notifies when `RFReceiver.GetFrequency` runs (`OnRFReceiverGetFrequency`).
-```c#
+```csharp
 private void OnRFReceiverGetFrequency() {  }
 ```
 
 #### `OnRFReceiverGetMaxRange`
 Notifies when `RFReceiver.GetMaxRange` runs (`OnRFReceiverGetMaxRange`).
-```c#
+```csharp
 private void OnRFReceiverGetMaxRange() {  }
 ```
 
 #### `OnRFReceiverGetPosition`
 Notifies when `RFReceiver.GetPosition` runs (`OnRFReceiverGetPosition`).
-```c#
+```csharp
 private void OnRFReceiverGetPosition() {  }
 ```
 
 #### `OnRFReceiverRFSignalUpdate`
 Notifies when `RFReceiver.RFSignalUpdate` runs (`OnRFReceiverRFSignalUpdate`).
-```c#
+```csharp
 private void OnRFReceiverRFSignalUpdate(Boolean on) {  }
 ```
 
 #### `OnTelephoneAnswerPhone`
 Notifies when `Telephone.AnswerPhone` runs (`OnTelephoneAnswerPhone`).
-```c#
+```csharp
 private void OnTelephoneAnswerPhone(RPCMessage msg) {  }
 ```
 
 #### `OnTelephoneClearCurrentUser`
 Notifies when `Telephone.ClearCurrentUser` runs (`OnTelephoneClearCurrentUser`).
-```c#
+```csharp
 private void OnTelephoneClearCurrentUser(RPCMessage msg) {  }
 ```
 
 #### `OnTelephoneDoServerDestroy`
 Notifies when `Telephone.DoServerDestroy` runs (`OnTelephoneDoServerDestroy`).
-```c#
+```csharp
 private void OnTelephoneDoServerDestroy() {  }
 ```
 
 #### `OnTelephoneInitiateCall`
 Notifies when `Telephone.InitiateCall` runs (`OnTelephoneInitiateCall`).
-```c#
+```csharp
 private void OnTelephoneInitiateCall(RPCMessage msg) {  }
 ```
 
 #### `OnTelephoneSetCurrentUser`
 Notifies when `Telephone.SetCurrentUser` runs (`OnTelephoneSetCurrentUser`).
-```c#
+```csharp
 private void OnTelephoneSetCurrentUser(RPCMessage msg) {  }
 ```
 
@@ -1125,169 +1125,169 @@ private void OnTelephoneSetCurrentUser(RPCMessage msg) {  }
 
 #### `OnButtonPress`
 Intercepts/can cancel `PressButton.RPC_Press` runs (`OnButtonPress`).
-```c#
+```csharp
 private object? OnButtonPress(RPCMessage msg) { return null; }
 ```
 
 #### `OnCardSwipe`
 Intercepts/can cancel `CardReader.ServerCardSwiped` runs (`OnCardSwipe`).
-```c#
+```csharp
 private object? OnCardSwipe(RPCMessage msg) { return null; }
 ```
 
 #### `OnCCTVDirectionChange`
 Intercepts/can cancel `CCTV_RC.Server_SetDir` runs (`OnCCTVDirectionChange`).
-```c#
+```csharp
 private object? OnCCTVDirectionChange(RPCMessage msg) { return null; }
 ```
 
 #### `OnCounterModeToggle`
 Notifies when `PowerCounter.ToggleDisplayMode` runs (`OnCounterModeToggle`).
-```c#
+```csharp
 private void OnCounterModeToggle(RPCMessage msg) {  }
 ```
 
 #### `OnCounterModeToggle`
 Notifies when `PowerCounter.ToggleDisplayMode` runs (`OnCounterModeToggle`).
-```c#
+```csharp
 private void OnCounterModeToggle(RPCMessage msg) {  }
 ```
 
 #### `OnCounterTargetChange`
 Notifies when `PowerCounter.SERVER_SetTarget` runs (`OnCounterTargetChange`).
-```c#
+```csharp
 private void OnCounterTargetChange(RPCMessage msg) {  }
 ```
 
 #### `OnCounterTargetChange`
 Notifies when `PowerCounter.SERVER_SetTarget` runs (`OnCounterTargetChange`).
-```c#
+```csharp
 private void OnCounterTargetChange(RPCMessage msg) {  }
 ```
 
 #### `OnDigitalClockAlarmsSet`
 Intercepts/can cancel `DigitalClock.RPC_SetAlarms` runs (`OnDigitalClockAlarmsSet`).
-```c#
+```csharp
 private object? OnDigitalClockAlarmsSet(RPCMessage msg) { return null; }
 ```
 
 #### `OnDigitalClockRing`
 Intercepts/can cancel `DigitalClock.Ring` runs (`OnDigitalClockRing`).
-```c#
+```csharp
 private object? OnDigitalClockRing() { return null; }
 ```
 
 #### `OnDigitalClockRingStop`
 Intercepts/can cancel `DigitalClock.StopRinging` runs (`OnDigitalClockRingStop`).
-```c#
+```csharp
 private object? OnDigitalClockRingStop() { return null; }
 ```
 
 #### `OnDigitalClockSetAlarms`
 Intercepts/can cancel `DigitalClock.RPC_SetAlarms` runs (`OnDigitalClockSetAlarms`).
-```c#
+```csharp
 private object? OnDigitalClockSetAlarms(RPCMessage msg) { return null; }
 ```
 
 #### `OnDigitalClockStopRinging`
 Intercepts/can cancel `DigitalClock.StopRinging` runs (`OnDigitalClockStopRinging`).
-```c#
+```csharp
 private object? OnDigitalClockStopRinging() { return null; }
 ```
 
 #### `OnEntityControl`
 Intercepts/can cancel `AutoTurret.CanControl` runs (`OnEntityControl`).
-```c#
+```csharp
 private object? OnEntityControl(UInt64 playerID) { return null; }
 ```
 
 #### `OnEntityControl`
 Intercepts/can cancel `PoweredRemoteControlEntity.CanControl` runs (`OnEntityControl`).
-```c#
+```csharp
 private object? OnEntityControl(UInt64 playerID) { return null; }
 ```
 
 #### `OnEntityControl`
 Intercepts/can cancel `RemoteControlEntity.CanControl` runs (`OnEntityControl`).
-```c#
+```csharp
 private object? OnEntityControl(UInt64 playerID) { return null; }
 ```
 
 #### `OnExcavatorSuppliesRequest`
 Intercepts/can cancel `ExcavatorSignalComputer.RequestSupplies` runs (`OnExcavatorSuppliesRequest`).
-```c#
+```csharp
 private object? OnExcavatorSuppliesRequest(RPCMessage rpc) { return null; }
 ```
 
 #### `OnExcavatorSuppliesRequested`
 Notifies when `ExcavatorSignalComputer.RequestSupplies` runs (`OnExcavatorSuppliesRequested`).
-```c#
+```csharp
 private void OnExcavatorSuppliesRequested(RPCMessage rpc) {  }
 ```
 
 #### `OnInputUpdate`
 Intercepts/can cancel `IOEntity.UpdateFromInput` runs (`OnInputUpdate`).
-```c#
+```csharp
 private object? OnInputUpdate(Int32 inputAmount, Int32 inputSlot) { return null; }
 ```
 
 #### `OnIORefCleared`
 Notifies when `IOEntity/IORef.Clear` runs (`OnIORefCleared`).
-```c#
+```csharp
 private void OnIORefCleared() {  }
 ```
 
 #### `OnIORefCleared`
 Notifies when `IOEntity/IORef.Clear` runs (`OnIORefCleared`).
-```c#
+```csharp
 private void OnIORefCleared() {  }
 ```
 
 #### `OnOutputUpdate`
 Intercepts/can cancel `IOEntity.UpdateOutputs` runs (`OnOutputUpdate`).
-```c#
+```csharp
 private object? OnOutputUpdate() { return null; }
 ```
 
 #### `OnPhoneNameUpdate`
 Intercepts/can cancel `PhoneController.UpdatePhoneName` runs (`OnPhoneNameUpdate`).
-```c#
+```csharp
 private object? OnPhoneNameUpdate(String newName) { return null; }
 ```
 
 #### `OnPhoneNameUpdated`
 Notifies when `PhoneController.UpdatePhoneName` runs (`OnPhoneNameUpdated`).
-```c#
+```csharp
 private void OnPhoneNameUpdated(String newName) {  }
 ```
 
 #### `OnPowergridStageChange`
 Notifies when `PowergridManager.ServerTick` runs (`OnPowergridStageChange`).
-```c#
+```csharp
 private void OnPowergridStageChange() {  }
 ```
 
 #### `OnPowergridStageChange`
 Notifies when `PowergridManager.ServerTick` runs (`OnPowergridStageChange`).
-```c#
+```csharp
 private void OnPowergridStageChange() {  }
 ```
 
 #### `OnPowergridStageChanged`
 Notifies when `PowergridManager.ServerTick` runs (`OnPowergridStageChanged`).
-```c#
+```csharp
 private void OnPowergridStageChanged() {  }
 ```
 
 #### `OnSensorDetect`
 Notifies when `HBHFSensor.CountDetectedPlayers` runs (`OnSensorDetect`).
-```c#
+```csharp
 private void OnSensorDetect() {  }
 ```
 
 #### `OnSolarPanelSunUpdate`
 Intercepts/can cancel `SolarPanel.SunUpdate` runs (`OnSolarPanelSunUpdate`).
-```c#
+```csharp
 private object? OnSolarPanelSunUpdate() { return null; }
 ```
 
@@ -1295,37 +1295,37 @@ private object? OnSolarPanelSunUpdate() { return null; }
 
 #### `CanElevatorLiftMove`
 Intercepts/can cancel `ElevatorLift.CanMove` runs (`CanElevatorLiftMove`).
-```c#
+```csharp
 private object? CanElevatorLiftMove() { return null; }
 ```
 
 #### `OnElevatorButtonPress`
 Intercepts/can cancel `ElevatorLift.Server_RaiseLowerFloor` runs (`OnElevatorButtonPress`).
-```c#
+```csharp
 private object? OnElevatorButtonPress(RPCMessage msg) { return null; }
 ```
 
 #### `OnElevatorCall`
 Intercepts/can cancel `Elevator.<CallElevator>b__26_0` runs (`OnElevatorCall`).
-```c#
+```csharp
 private object? OnElevatorCall(Elevator elevatorEnt) { return null; }
 ```
 
 #### `OnElevatorMove`
 Notifies when `Elevator.RequestMoveLiftTo` runs (`OnElevatorMove`).
-```c#
+```csharp
 private void OnElevatorMove(Int32 targetFloor, Single& timeToTravel, Elevator fromElevator) {  }
 ```
 
 #### `OnLiftUse`
 Intercepts/can cancel `Lift.RPC_UseLift` runs (`OnLiftUse`).
-```c#
+```csharp
 private object? OnLiftUse(RPCMessage rpc) { return null; }
 ```
 
 #### `OnLiftUse`
 Intercepts/can cancel `ProceduralLift.RPC_UseLift` runs (`OnLiftUse`).
-```c#
+```csharp
 private object? OnLiftUse(RPCMessage rpc) { return null; }
 ```
 
@@ -1333,769 +1333,769 @@ private object? OnLiftUse(RPCMessage rpc) { return null; }
 
 #### `CanEntityBeHostile`
 Intercepts/can cancel `BaseCombatEntity.IsHostile` runs (`CanEntityBeHostile`).
-```c#
+```csharp
 private object? CanEntityBeHostile() { return null; }
 ```
 
 #### `CanEntityBeHostile`
 Intercepts/can cancel `BasePlayer.IsHostile` runs (`CanEntityBeHostile`).
-```c#
+```csharp
 private object? CanEntityBeHostile() { return null; }
 ```
 
 #### `CanExplosiveStick`
 Intercepts/can cancel `TimedExplosive.CanStickTo` runs (`CanExplosiveStick`).
-```c#
+```csharp
 private object? CanExplosiveStick(BaseEntity entity) { return null; }
 ```
 
 #### `CanLootEntity`
 Intercepts/can cancel `WorldItem.RPC_OpenLoot` runs (`CanLootEntity`).
-```c#
+```csharp
 private object? CanLootEntity(RPCMessage rpc) { return null; }
 ```
 
 #### `CanMannequinChangePose`
 Intercepts/can cancel `Mannequin.Server_ChangePose` runs (`CanMannequinChangePose`).
-```c#
+```csharp
 private object? CanMannequinChangePose(RPCMessage msg) { return null; }
 ```
 
 #### `CanMannequinSwap`
 Intercepts/can cancel `Mannequin.Server_RequestSwap` runs (`CanMannequinSwap`).
-```c#
+```csharp
 private object? CanMannequinSwap(RPCMessage msg) { return null; }
 ```
 
 #### `CanSamSiteShoot`
 Intercepts/can cancel `SamSite.WeaponTick` runs (`CanSamSiteShoot`).
-```c#
+```csharp
 private object? CanSamSiteShoot() { return null; }
 ```
 
 #### `CanSeeStash`
 Intercepts/can cancel `BasePlayer.CheckStashRevealInvoke` runs (`CanSeeStash`).
-```c#
+```csharp
 private object? CanSeeStash() { return null; }
 ```
 
 #### `CanWaterBallSplash`
 Intercepts/can cancel `WaterBall.DoSplash` runs (`CanWaterBallSplash`).
-```c#
+```csharp
 private object? CanWaterBallSplash(Vector3 position, Single radius, ItemDefinition liquidDef, Int32 amount, Boolean funWater) { return null; }
 ```
 
 #### `IOnBaseCombatEntityHurt`
 Intercepts/can cancel `BaseCombatEntity.Hurt` runs (`IOnBaseCombatEntityHurt`).
-```c#
+```csharp
 private object? IOnBaseCombatEntityHurt(Single amount) { return null; }
 ```
 
 #### `IOnEntitySaved`
 Notifies when `BaseNetworkable.ToStream` runs (`IOnEntitySaved`).
-```c#
+```csharp
 private void IOnEntitySaved(Stream stream, SaveInfo saveInfo) {  }
 ```
 
 #### `OnAirdrop`
 Notifies when `CargoPlane.UpdateDropPosition` runs (`OnAirdrop`).
-```c#
+```csharp
 private void OnAirdrop(Vector3 newDropPosition) {  }
 ```
 
 #### `OnAnalysisComplete`
 Notifies when `SurveyCrater.AnalysisComplete` runs (`OnAnalysisComplete`).
-```c#
+```csharp
 private void OnAnalysisComplete(RPCMessage msg) {  }
 ```
 
 #### `OnArcadeAddScore`
 Notifies when `BaseArcadeMachine.AddScore` runs (`OnArcadeAddScore`).
-```c#
+```csharp
 private void OnArcadeAddScore(BasePlayer player, Int32 score) {  }
 ```
 
 #### `OnArcadeScoreAdded`
 Notifies when `BaseArcadeMachine.AddScore` runs (`OnArcadeScoreAdded`).
-```c#
+```csharp
 private void OnArcadeScoreAdded(BasePlayer player, Int32 score) {  }
 ```
 
 #### `OnBedMade`
 Notifies when `SleepingBag.RPC_MakeBed` runs (`OnBedMade`).
-```c#
+```csharp
 private void OnBedMade(RPCMessage msg) {  }
 ```
 
 #### `OnBigWheelLoss`
 Notifies when `BigWheelGame.Payout` runs (`OnBigWheelLoss`).
-```c#
+```csharp
 private void OnBigWheelLoss() {  }
 ```
 
 #### `OnBigWheelWin`
 Notifies when `BigWheelGame.Payout` runs (`OnBigWheelWin`).
-```c#
+```csharp
 private void OnBigWheelWin() {  }
 ```
 
 #### `OnBuildingPrivilege`
 Intercepts/can cancel `BaseEntity.GetBuildingPrivilege` runs (`OnBuildingPrivilege`).
-```c#
+```csharp
 private object? OnBuildingPrivilege(OBB obb, Boolean cached, Single cacheDuration, BuildingPrivlidge exclude, Boolean ignorePosition) { return null; }
 ```
 
 #### `OnCargoPlaneSignaled`
 Notifies when `SupplySignal.Explode` runs (`OnCargoPlaneSignaled`).
-```c#
+```csharp
 private void OnCargoPlaneSignaled() {  }
 ```
 
 #### `OnCargoShipApproachingHarbor`
 Notifies when `CargoShip.StartHarborApproach` runs (`OnCargoShipApproachingHarbor`).
-```c#
+```csharp
 private void OnCargoShipApproachingHarbor() {  }
 ```
 
 #### `OnCargoShipArrivedAtHarbor`
 Notifies when `CargoShip.OnArrivedAtHarbor` runs (`OnCargoShipArrivedAtHarbor`).
-```c#
+```csharp
 private void OnCargoShipArrivedAtHarbor() {  }
 ```
 
 #### `OnCargoShipEgress`
 Intercepts/can cancel `CargoShip.StartEgress` runs (`OnCargoShipEgress`).
-```c#
+```csharp
 private object? OnCargoShipEgress() { return null; }
 ```
 
 #### `OnCargoShipHarborApproach`
 Intercepts/can cancel `CargoShip.StartHarborApproach` runs (`OnCargoShipHarborApproach`).
-```c#
+```csharp
 private object? OnCargoShipHarborApproach(CargoNotifier cn) { return null; }
 ```
 
 #### `OnCargoShipHarborArrived`
 Notifies when `CargoShip.OnArrivedAtHarbor` runs (`OnCargoShipHarborArrived`).
-```c#
+```csharp
 private void OnCargoShipHarborArrived() {  }
 ```
 
 #### `OnCargoShipHarborLeave`
 Notifies when `CargoShip.LeaveHarbor` runs (`OnCargoShipHarborLeave`).
-```c#
+```csharp
 private void OnCargoShipHarborLeave() {  }
 ```
 
 #### `OnCargoShipLeavingHarbor`
 Notifies when `CargoShip.LeaveHarbor` runs (`OnCargoShipLeavingHarbor`).
-```c#
+```csharp
 private void OnCargoShipLeavingHarbor() {  }
 ```
 
 #### `OnCargoShipSpawnCrate`
 Intercepts/can cancel `CargoShip.RespawnLoot` runs (`OnCargoShipSpawnCrate`).
-```c#
+```csharp
 private object? OnCargoShipSpawnCrate() { return null; }
 ```
 
 #### `OnContainerDropItems`
 Intercepts/can cancel `DropUtil.DropItems` runs (`OnContainerDropItems`).
-```c#
+```csharp
 private object? OnContainerDropItems(ItemContainer container, Vector3 position, Boolean scatter) { return null; }
 ```
 
 #### `OnCrateDropped`
 Notifies when `HackableLockedCrate.SetWasDropped` runs (`OnCrateDropped`).
-```c#
+```csharp
 private void OnCrateDropped() {  }
 ```
 
 #### `OnCrateHack`
 Notifies when `HackableLockedCrate.StartHacking` runs (`OnCrateHack`).
-```c#
+```csharp
 private void OnCrateHack() {  }
 ```
 
 #### `OnCrateHackEnd`
 Notifies when `HackableLockedCrate.HackProgress` runs (`OnCrateHackEnd`).
-```c#
+```csharp
 private void OnCrateHackEnd() {  }
 ```
 
 #### `OnCrateLanded`
 Notifies when `HackableLockedCrate.LandCheck` runs (`OnCrateLanded`).
-```c#
+```csharp
 private void OnCrateLanded() {  }
 ```
 
 #### `OnCrateLaptopAttack`
 Intercepts/can cancel `HackableLockedCrate.OnAttacked` runs (`OnCrateLaptopAttack`).
-```c#
+```csharp
 private object? OnCrateLaptopAttack(HitInfo info) { return null; }
 ```
 
 #### `OnCrateSpawned`
 Notifies when `PatrolHelicopter.OnDied` runs (`OnCrateSpawned`).
-```c#
+```csharp
 private void OnCrateSpawned(HitInfo info) {  }
 ```
 
 #### `OnCrateSpawned`
 Notifies when `BradleyAPC.OnDied` runs (`OnCrateSpawned`).
-```c#
+```csharp
 private void OnCrateSpawned(HitInfo info) {  }
 ```
 
 #### `OnDebrisSpawn`
 Intercepts/can cancel `DecayEntity.SpawnDebris` runs (`OnDebrisSpawn`).
-```c#
+```csharp
 private object? OnDebrisSpawn(Vector3 localPos, Quaternion rot, Boolean dropToTerrain) { return null; }
 ```
 
 #### `OnDecayDamage`
 Intercepts/can cancel `DecayEntity.OnDecay` runs (`OnDecayDamage`).
-```c#
+```csharp
 private object? OnDecayDamage(Decay decay, Single decayDeltaTime) { return null; }
 ```
 
 #### `OnDecayHeal`
 Intercepts/can cancel `DecayEntity.OnDecay` runs (`OnDecayHeal`).
-```c#
+```csharp
 private object? OnDecayHeal(Decay decay, Single decayDeltaTime) { return null; }
 ```
 
 #### `OnDieselEngineToggle`
 Intercepts/can cancel `DieselEngine.EngineSwitch` runs (`OnDieselEngineToggle`).
-```c#
+```csharp
 private object? OnDieselEngineToggle(RPCMessage msg) { return null; }
 ```
 
 #### `OnDieselEngineToggled`
 Notifies when `DieselEngine.EngineOff` runs (`OnDieselEngineToggled`).
-```c#
+```csharp
 private void OnDieselEngineToggled() {  }
 ```
 
 #### `OnDieselEngineToggled`
 Notifies when `DieselEngine.EngineOn` runs (`OnDieselEngineToggled`).
-```c#
+```csharp
 private void OnDieselEngineToggled() {  }
 ```
 
 #### `OnEntityActiveCheck`
 Intercepts/can cancel `BaseEntity/RPC_Server/IsActiveItem.Test` runs (`OnEntityActiveCheck`).
-```c#
+```csharp
 private object? OnEntityActiveCheck(System.UInt32, System.String, BaseEntity, BasePlayer) { return null; }
 ```
 
 #### `OnEntityCrateSpawned`
 Notifies when `PatrolHelicopter.OnDied` runs (`OnEntityCrateSpawned`).
-```c#
+```csharp
 private void OnEntityCrateSpawned(HitInfo info) {  }
 ```
 
 #### `OnEntityDeath`
 Notifies when `ResourceEntity.OnDied` runs (`OnEntityDeath`).
-```c#
+```csharp
 private void OnEntityDeath(HitInfo info) {  }
 ```
 
 #### `OnEntityDeath`
 Notifies when `MonumentBlocker.OnDied` runs (`OnEntityDeath`).
-```c#
+```csharp
 private void OnEntityDeath(HitInfo info) {  }
 ```
 
 #### `OnEntityDeath`
 Notifies when `BaseCombatEntity.Die` runs (`OnEntityDeath`).
-```c#
+```csharp
 private void OnEntityDeath(HitInfo info) {  }
 ```
 
 #### `OnEntityDestroy`
 Intercepts/can cancel `CH47HelicopterAIController.OnDied` runs (`OnEntityDestroy`).
-```c#
+```csharp
 private object? OnEntityDestroy(HitInfo info) { return null; }
 ```
 
 #### `OnEntityDestroy`
 Intercepts/can cancel `BradleyAPC.OnDied` runs (`OnEntityDestroy`).
-```c#
+```csharp
 private object? OnEntityDestroy(HitInfo info) { return null; }
 ```
 
 #### `OnEntityDismounted`
 Notifies when `BaseMountable.DismountPlayer` runs (`OnEntityDismounted`).
-```c#
+```csharp
 private void OnEntityDismounted(BasePlayer player, Boolean lite) {  }
 ```
 
 #### `OnEntityDismounted`
 Notifies when `BaseMountable.DismountPlayer` runs (`OnEntityDismounted`).
-```c#
+```csharp
 private void OnEntityDismounted(BasePlayer player, Boolean lite) {  }
 ```
 
 #### `OnEntityDistanceCheck`
 Intercepts/can cancel `BaseEntity/RPC_Server/MaxDistance.Test` runs (`OnEntityDistanceCheck`).
-```c#
+```csharp
 private object? OnEntityDistanceCheck(System.UInt32, System.String, BaseEntity, BasePlayer, System.Single, System.Boolean) { return null; }
 ```
 
 #### `OnEntityEnter`
 Intercepts/can cancel `TriggerBase.OnEntityEnter` runs (`OnEntityEnter`).
-```c#
+```csharp
 private object? OnEntityEnter(BaseEntity ent) { return null; }
 ```
 
 #### `OnEntityEnter`
 Intercepts/can cancel `TriggerComfort.OnEntityEnter` runs (`OnEntityEnter`).
-```c#
+```csharp
 private object? OnEntityEnter(BaseEntity ent) { return null; }
 ```
 
 #### `OnEntityFlagsChanged`
 Notifies when `BaseEntity.OnFlagsChanged` runs (`OnEntityFlagsChanged`).
-```c#
+```csharp
 private void OnEntityFlagsChanged(Flags old, Flags next) {  }
 ```
 
 #### `OnEntityFlagsNetworkUpdate`
 Intercepts/can cancel `BaseEntity.SendNetworkUpdate_Flags` runs (`OnEntityFlagsNetworkUpdate`).
-```c#
+```csharp
 private object? OnEntityFlagsNetworkUpdate() { return null; }
 ```
 
 #### `OnEntityFromOwnerCheck`
 Intercepts/can cancel `BaseEntity/RPC_Server/FromOwner.Test` runs (`OnEntityFromOwnerCheck`).
-```c#
+```csharp
 private object? OnEntityFromOwnerCheck(System.UInt32, System.String, BaseEntity, BasePlayer) { return null; }
 ```
 
 #### `OnEntityGibsCreated`
 Notifies when `ServerGib.CreateGibs` runs (`OnEntityGibsCreated`).
-```c#
+```csharp
 private void OnEntityGibsCreated(String entityToCreatePath, GameObject creator, GameObject gibSource, Vector3 inheritVelocity, Single spreadVelocity) {  }
 ```
 
 #### `OnEntityGroundMissing`
 Intercepts/can cancel `DestroyOnGroundMissing.OnGroundMissing` runs (`OnEntityGroundMissing`).
-```c#
+```csharp
 private object? OnEntityGroundMissing() { return null; }
 ```
 
 #### `OnEntityKill`
 Intercepts/can cancel `BaseNetworkable.Kill` runs (`OnEntityKill`).
-```c#
+```csharp
 private object? OnEntityKill(DestroyMode mode, Boolean callOnKilled) { return null; }
 ```
 
 #### `OnEntityLeave`
 Intercepts/can cancel `TriggerBase.OnEntityLeave` runs (`OnEntityLeave`).
-```c#
+```csharp
 private object? OnEntityLeave(BaseEntity ent) { return null; }
 ```
 
 #### `OnEntityLeave`
 Intercepts/can cancel `TriggerComfort.OnEntityLeave` runs (`OnEntityLeave`).
-```c#
+```csharp
 private object? OnEntityLeave(BaseEntity ent) { return null; }
 ```
 
 #### `OnEntityLoaded`
 Notifies when `BaseNetworkable.Load` runs (`OnEntityLoaded`).
-```c#
+```csharp
 private void OnEntityLoaded(LoadInfo info) {  }
 ```
 
 #### `OnEntityMarkHostile`
 Intercepts/can cancel `BaseCombatEntity.MarkHostileFor` runs (`OnEntityMarkHostile`).
-```c#
+```csharp
 private object? OnEntityMarkHostile(Single duration) { return null; }
 ```
 
 #### `OnEntityMarkHostile`
 Intercepts/can cancel `BasePlayer.MarkHostileFor` runs (`OnEntityMarkHostile`).
-```c#
+```csharp
 private object? OnEntityMarkHostile(Single duration) { return null; }
 ```
 
 #### `OnEntityPickedUp`
 Notifies when `BaseCombatEntity.OnPickedUp` runs (`OnEntityPickedUp`).
-```c#
+```csharp
 private void OnEntityPickedUp(Item createdItem, BasePlayer player) {  }
 ```
 
 #### `OnEntitySnapshot`
 Intercepts/can cancel `BaseNetworkable.SendAsSnapshot` runs (`OnEntitySnapshot`).
-```c#
+```csharp
 private object? OnEntitySnapshot(Connection connection, Boolean ordered) { return null; }
 ```
 
 #### `OnEntitySnapshot`
 Intercepts/can cancel `BasePlayer.SendEntitySnapshot` runs (`OnEntitySnapshot`).
-```c#
+```csharp
 private object? OnEntitySnapshot(BaseNetworkable ent) { return null; }
 ```
 
 #### `OnEntitySnapshot`
 Intercepts/can cancel `BaseNetworkable.SendAsSnapshot` runs (`OnEntitySnapshot`).
-```c#
+```csharp
 private object? OnEntitySnapshot(Connection connection, NetWrite write, ThreadSafeTime& time, Boolean ordered) { return null; }
 ```
 
 #### `OnEntitySpawned`
 Notifies when `BaseNetworkable.Spawn` runs (`OnEntitySpawned`).
-```c#
+```csharp
 private void OnEntitySpawned() {  }
 ```
 
 #### `OnEntityStabilityCheck`
 Intercepts/can cancel `StabilityEntity.StabilityCheck` runs (`OnEntityStabilityCheck`).
-```c#
+```csharp
 private object? OnEntityStabilityCheck() { return null; }
 ```
 
 #### `OnEntityTakeDamage`
 Intercepts/can cancel `ResourceEntity.OnAttacked` runs (`OnEntityTakeDamage`).
-```c#
+```csharp
 private object? OnEntityTakeDamage(HitInfo info) { return null; }
 ```
 
 #### `OnEntityTakeDamage`
 Intercepts/can cancel `MonumentBlocker.OnAttacked` runs (`OnEntityTakeDamage`).
-```c#
+```csharp
 private object? OnEntityTakeDamage(HitInfo info) { return null; }
 ```
 
 #### `OnEntityTakeDamage`
 Intercepts/can cancel `Rust.Ai.Gen2.LivestockAnimal.Hurt` runs (`OnEntityTakeDamage`).
-```c#
+```csharp
 private object? OnEntityTakeDamage(HitInfo info) { return null; }
 ```
 
 #### `OnEntityVisibilityCheck`
 Intercepts/can cancel `BaseEntity/RPC_Server/IsVisible.Test` runs (`OnEntityVisibilityCheck`).
-```c#
+```csharp
 private object? OnEntityVisibilityCheck(System.UInt32, System.String, BaseEntity, BasePlayer, System.Single) { return null; }
 ```
 
 #### `OnEventTrigger`
 Intercepts/can cancel `TriggeredEventPrefab.RunEvent` runs (`OnEventTrigger`).
-```c#
+```csharp
 private object? OnEventTrigger() { return null; }
 ```
 
 #### `OnFreeableContainerRelease`
 Intercepts/can cancel `FreeableLootContainer.Release` runs (`OnFreeableContainerRelease`).
-```c#
+```csharp
 private object? OnFreeableContainerRelease(BasePlayer ply) { return null; }
 ```
 
 #### `OnFreeableContainerReleased`
 Notifies when `FreeableLootContainer.Release` runs (`OnFreeableContainerReleased`).
-```c#
+```csharp
 private void OnFreeableContainerReleased(BasePlayer ply) {  }
 ```
 
 #### `OnFreeableContainerReleaseStarted`
 Notifies when `FreeableLootContainer.RPC_FreeCrateTimer` runs (`OnFreeableContainerReleaseStarted`).
-```c#
+```csharp
 private void OnFreeableContainerReleaseStarted(RPCMessage msg) {  }
 ```
 
 #### `OnGibsSpawned`
 Notifies when `ServerGib.CreateGibs` runs (`OnGibsSpawned`).
-```c#
+```csharp
 private void OnGibsSpawned(String entityToCreatePath, GameObject creator, GameObject gibSource, Vector3 inheritVelocity, Single spreadVelocity) {  }
 ```
 
 #### `OnHotAirBalloonToggle`
 Intercepts/can cancel `HotAirBalloon.EngineSwitch` runs (`OnHotAirBalloonToggle`).
-```c#
+```csharp
 private object? OnHotAirBalloonToggle(RPCMessage msg) { return null; }
 ```
 
 #### `OnHotAirBalloonToggled`
 Notifies when `HotAirBalloon.EngineSwitch` runs (`OnHotAirBalloonToggled`).
-```c#
+```csharp
 private void OnHotAirBalloonToggled(RPCMessage msg) {  }
 ```
 
 #### `OnHotAirBalloonToggled`
 Notifies when `HotAirBalloon.EngineSwitch` runs (`OnHotAirBalloonToggled`).
-```c#
+```csharp
 private void OnHotAirBalloonToggled(RPCMessage msg) {  }
 ```
 
 #### `OnLiquidVesselFill`
 Intercepts/can cancel `BaseLiquidVessel.FillCheck` runs (`OnLiquidVesselFill`).
-```c#
+```csharp
 private object? OnLiquidVesselFill() { return null; }
 ```
 
 #### `OnMixingTableFinished`
 Notifies when `MixingTable.ProduceItem` runs (`OnMixingTableFinished`).
-```c#
+```csharp
 private void OnMixingTableFinished(Recipe recipe, Int32 quantity) {  }
 ```
 
 #### `OnMixingTableToggle`
 Intercepts/can cancel `MixingTable.SVSwitch` runs (`OnMixingTableToggle`).
-```c#
+```csharp
 private object? OnMixingTableToggle(RPCMessage msg) { return null; }
 ```
 
 #### `OnNoGoZoneAdded`
 Intercepts/can cancel `PatrolHelicopterAI.NoGoZoneAdded` runs (`OnNoGoZoneAdded`).
-```c#
+```csharp
 private object? OnNoGoZoneAdded(DangerZone zone) { return null; }
 ```
 
 #### `OnOvenCook`
 Intercepts/can cancel `BaseOven.Cook` runs (`OnOvenCook`).
-```c#
+```csharp
 private object? OnOvenCook(Single deltaTime) { return null; }
 ```
 
 #### `OnOvenCooked`
 Notifies when `BaseOven.Cook` runs (`OnOvenCooked`).
-```c#
+```csharp
 private void OnOvenCooked(Single deltaTime) {  }
 ```
 
 #### `OnOvenStart`
 Intercepts/can cancel `BaseOven.StartCooking` runs (`OnOvenStart`).
-```c#
+```csharp
 private object? OnOvenStart() { return null; }
 ```
 
 #### `OnOvenStarted`
 Notifies when `BaseOven.StartCooking` runs (`OnOvenStarted`).
-```c#
+```csharp
 private void OnOvenStarted() {  }
 ```
 
 #### `OnOvenTemperature`
 Intercepts/can cancel `BaseOven.GetTemperature` runs (`OnOvenTemperature`).
-```c#
+```csharp
 private object? OnOvenTemperature(Int32 slot) { return null; }
 ```
 
 #### `OnOvenToggle`
 Intercepts/can cancel `BaseOven.SVSwitch` runs (`OnOvenToggle`).
-```c#
+```csharp
 private object? OnOvenToggle(RPCMessage msg) { return null; }
 ```
 
 #### `OnPatrolHelicopterKill`
 Intercepts/can cancel `PatrolHelicopter.Hurt` runs (`OnPatrolHelicopterKill`).
-```c#
+```csharp
 private object? OnPatrolHelicopterKill(HitInfo info) { return null; }
 ```
 
 #### `OnPatrolHelicopterTakeDamage`
 Intercepts/can cancel `PatrolHelicopter.Hurt` runs (`OnPatrolHelicopterTakeDamage`).
-```c#
+```csharp
 private object? OnPatrolHelicopterTakeDamage(HitInfo info) { return null; }
 ```
 
 #### `OnPhotoCapture`
 Intercepts/can cancel `InstantCameraTool.TakePhoto` runs (`OnPhotoCapture`).
-```c#
+```csharp
 private object? OnPhotoCapture(RPCMessage msg) { return null; }
 ```
 
 #### `OnPhotoCaptured`
 Notifies when `InstantCameraTool.TakePhoto` runs (`OnPhotoCaptured`).
-```c#
+```csharp
 private void OnPhotoCaptured(RPCMessage msg) {  }
 ```
 
 #### `OnPlanterBoxFertilize`
 Intercepts/can cancel `PlanterBox.FertilizeGrowables` runs (`OnPlanterBoxFertilize`).
-```c#
+```csharp
 private object? OnPlanterBoxFertilize() { return null; }
 ```
 
 #### `OnReactiveTargetReset`
 Notifies when `ReactiveTarget.ResetTarget` runs (`OnReactiveTargetReset`).
-```c#
+```csharp
 private void OnReactiveTargetReset() {  }
 ```
 
 #### `OnRecyclerToggle`
 Intercepts/can cancel `Recycler.SVSwitch` runs (`OnRecyclerToggle`).
-```c#
+```csharp
 private object? OnRecyclerToggle(RPCMessage msg) { return null; }
 ```
 
 #### `OnRemoteIdentifierUpdate`
 Intercepts/can cancel `PoweredRemoteControlEntity.UpdateIdentifier` runs (`OnRemoteIdentifierUpdate`).
-```c#
+```csharp
 private object? OnRemoteIdentifierUpdate(String newID, Boolean clientSend) { return null; }
 ```
 
 #### `OnSamSiteModeToggle`
 Intercepts/can cancel `SamSite.ToggleDefenderMode` runs (`OnSamSiteModeToggle`).
-```c#
+```csharp
 private object? OnSamSiteModeToggle(RPCMessage msg) { return null; }
 ```
 
 #### `OnSamSiteTarget`
 Notifies when `SamSite.TargetScan` runs (`OnSamSiteTarget`).
-```c#
+```csharp
 private void OnSamSiteTarget() {  }
 ```
 
 #### `OnSamSiteTargetScan`
 Notifies when `SamSite.TargetScan` runs (`OnSamSiteTargetScan`).
-```c#
+```csharp
 private void OnSamSiteTargetScan() {  }
 ```
 
 #### `OnSleepingBagDestroy`
 Notifies when `SleepingBag.DestroyBag` runs (`OnSleepingBagDestroy`).
-```c#
+```csharp
 private void OnSleepingBagDestroy(UInt64 userID, NetworkableId sleepingBag) {  }
 ```
 
 #### `OnSleepingBagDestroyed`
 Notifies when `SleepingBag.DestroyBag` runs (`OnSleepingBagDestroyed`).
-```c#
+```csharp
 private void OnSleepingBagDestroyed(UInt64 userID, NetworkableId sleepingBag) {  }
 ```
 
 #### `OnSleepingBagValidCheck`
 Intercepts/can cancel `SleepingBag.ValidForPlayer` runs (`OnSleepingBagValidCheck`).
-```c#
+```csharp
 private object? OnSleepingBagValidCheck(UInt64 playerID, Boolean ignoreTimers) { return null; }
 ```
 
 #### `OnSpawnDebris`
 Intercepts/can cancel `DecayEntity.SpawnDebris` runs (`OnSpawnDebris`).
-```c#
+```csharp
 private object? OnSpawnDebris(Vector3 localPos, Quaternion rot, Boolean dropToTerrain) { return null; }
 ```
 
 #### `OnSprayRemove`
 Intercepts/can cancel `SprayCanSpray.Server_RequestWaterClear` runs (`OnSprayRemove`).
-```c#
+```csharp
 private object? OnSprayRemove(RPCMessage msg) { return null; }
 ```
 
 #### `OnSprinklerSplashed`
 Notifies when `Sprinkler.DoSplash` runs (`OnSprinklerSplashed`).
-```c#
+```csharp
 private void OnSprinklerSplashed() {  }
 ```
 
 #### `OnStashExposed`
 Notifies when `BasePlayer.CheckStashRevealInvoke` runs (`OnStashExposed`).
-```c#
+```csharp
 private void OnStashExposed() {  }
 ```
 
 #### `OnStashHidden`
 Notifies when `StashContainer.RPC_HideStash` runs (`OnStashHidden`).
-```c#
+```csharp
 private void OnStashHidden(RPCMessage rpc) {  }
 ```
 
 #### `OnStashOcclude`
 Intercepts/can cancel `StashContainer.DoOccludedCheck` runs (`OnStashOcclude`).
-```c#
+```csharp
 private object? OnStashOcclude() { return null; }
 ```
 
 #### `OnSupplyDropDropped`
 Notifies when `CargoPlane.Update` runs (`OnSupplyDropDropped`).
-```c#
+```csharp
 private void OnSupplyDropDropped() {  }
 ```
 
 #### `OnSupplyDropLanded`
 Notifies when `SupplyDrop.OnCollisionEnter` runs (`OnSupplyDropLanded`).
-```c#
+```csharp
 private void OnSupplyDropLanded(Collision collision) {  }
 ```
 
 #### `OnSwitchToggle`
 Intercepts/can cancel `ElectricSwitch.RPC_Switch` runs (`OnSwitchToggle`).
-```c#
+```csharp
 private object? OnSwitchToggle(RPCMessage msg) { return null; }
 ```
 
 #### `OnSwitchToggle`
 Intercepts/can cancel `FuelGenerator.RPC_EngineSwitch` runs (`OnSwitchToggle`).
-```c#
+```csharp
 private object? OnSwitchToggle(RPCMessage msg) { return null; }
 ```
 
 #### `OnSwitchToggle`
 Intercepts/can cancel `IndustrialConveyor.SvSwitch` runs (`OnSwitchToggle`).
-```c#
+```csharp
 private object? OnSwitchToggle(RPCMessage msg) { return null; }
 ```
 
 #### `OnSwitchToggled`
 Notifies when `ElectricSwitch.RPC_Switch` runs (`OnSwitchToggled`).
-```c#
+```csharp
 private void OnSwitchToggled(RPCMessage msg) {  }
 ```
 
 #### `OnSwitchToggled`
 Notifies when `FuelGenerator.RPC_EngineSwitch` runs (`OnSwitchToggled`).
-```c#
+```csharp
 private void OnSwitchToggled(RPCMessage msg) {  }
 ```
 
 #### `OnSwitchToggled`
 Notifies when `IndustrialConveyor.SvSwitch` runs (`OnSwitchToggled`).
-```c#
+```csharp
 private void OnSwitchToggled(RPCMessage msg) {  }
 ```
 
 #### `OnTreeMarkerHit`
 Intercepts/can cancel `TreeEntity.DidHitMarker` runs (`OnTreeMarkerHit`).
-```c#
+```csharp
 private object? OnTreeMarkerHit(HitInfo info) { return null; }
 ```
 
 #### `OnWaterCollect`
 Intercepts/can cancel `WaterCatcher.CollectWater` runs (`OnWaterCollect`).
-```c#
+```csharp
 private object? OnWaterCollect() { return null; }
 ```
 
 #### `OnWaterCollect`
 Intercepts/can cancel `WaterPump.CreateWater` runs (`OnWaterCollect`).
-```c#
+```csharp
 private object? OnWaterCollect() { return null; }
 ```
 
 #### `OnWaterPurified`
 Notifies when `WaterPurifier.ConvertWater` runs (`OnWaterPurified`).
-```c#
+```csharp
 private void OnWaterPurified(Single timeCooked) {  }
 ```
 
 #### `OnWaterPurify`
 Intercepts/can cancel `WaterPurifier.ConvertWater` runs (`OnWaterPurify`).
-```c#
+```csharp
 private object? OnWaterPurify(Single timeCooked) { return null; }
 ```
 
 #### `OnWindmillUpdate`
 Intercepts/can cancel `ElectricWindmill.WindUpdate` runs (`OnWindmillUpdate`).
-```c#
+```csharp
 private object? OnWindmillUpdate() { return null; }
 ```
 
 #### `OnWindmillUpdated`
 Notifies when `ElectricWindmill.WindUpdate` runs (`OnWindmillUpdated`).
-```c#
+```csharp
 private void OnWindmillUpdated() {  }
 ```
 
@@ -2103,61 +2103,61 @@ private void OnWindmillUpdated() {  }
 
 #### `OnCargoShipdebug_cargo_status`
 Notifies when `CargoShip.debug_cargo_status` runs (`OnCargoShipdebug_cargo_status`).
-```c#
+```csharp
 private void OnCargoShipdebug_cargo_status(Arg arg) {  }
 ```
 
 #### `OnCargoShipdebug_info`
 Notifies when `CargoShip.debug_info` runs (`OnCargoShipdebug_info`).
-```c#
+```csharp
 private void OnCargoShipdebug_info(Arg arg) {  }
 ```
 
 #### `OnCargoShipegress`
 Notifies when `CargoShip.egress` runs (`OnCargoShipegress`).
-```c#
+```csharp
 private void OnCargoShipegress(Arg arg) {  }
 ```
 
 #### `OnCargoShipGetCargoApproachPath`
 Notifies when `CargoShip.GetCargoApproachPath` runs (`OnCargoShipGetCargoApproachPath`).
-```c#
+```csharp
 private void OnCargoShipGetCargoApproachPath(Int32 index) {  }
 ```
 
 #### `OnCargoShipGetNetworkTime`
 Notifies when `CargoShip.GetNetworkTime` runs (`OnCargoShipGetNetworkTime`).
-```c#
+```csharp
 private void OnCargoShipGetNetworkTime() {  }
 ```
 
 #### `OnHackableLockedCrateCreateMapMarker`
 Notifies when `HackableLockedCrate.CreateMapMarker` runs (`OnHackableLockedCrateCreateMapMarker`).
-```c#
+```csharp
 private void OnHackableLockedCrateCreateMapMarker(Single durationMinutes) {  }
 ```
 
 #### `OnHackableLockedCrateHasBeenLooted`
 Notifies when `HackableLockedCrate.HasBeenLooted` runs (`OnHackableLockedCrateHasBeenLooted`).
-```c#
+```csharp
 private void OnHackableLockedCrateHasBeenLooted() {  }
 ```
 
 #### `OnHackableLockedCrateIsBeingHacked`
 Notifies when `HackableLockedCrate.IsBeingHacked` runs (`OnHackableLockedCrateIsBeingHacked`).
-```c#
+```csharp
 private void OnHackableLockedCrateIsBeingHacked() {  }
 ```
 
 #### `OnHackableLockedCrateIsFullyHacked`
 Notifies when `HackableLockedCrate.IsFullyHacked` runs (`OnHackableLockedCrateIsFullyHacked`).
-```c#
+```csharp
 private void OnHackableLockedCrateIsFullyHacked() {  }
 ```
 
 #### `OnHackableLockedCrateRefreshDecay`
 Notifies when `HackableLockedCrate.RefreshDecay` runs (`OnHackableLockedCrateRefreshDecay`).
-```c#
+```csharp
 private void OnHackableLockedCrateRefreshDecay() {  }
 ```
 
@@ -2165,121 +2165,121 @@ private void OnHackableLockedCrateRefreshDecay() {  }
 
 #### `OnGrowableEntityCalculateLightQuality`
 Notifies when `GrowableEntity.CalculateLightQuality` runs (`OnGrowableEntityCalculateLightQuality`).
-```c#
+```csharp
 private void OnGrowableEntityCalculateLightQuality(Boolean forceArtificalUpdate) {  }
 ```
 
 #### `OnGrowableEntityCalculateQualities`
 Notifies when `GrowableEntity.CalculateQualities` runs (`OnGrowableEntityCalculateQualities`).
-```c#
+```csharp
 private void OnGrowableEntityCalculateQualities(Boolean firstTime, Boolean forceArtificialLightUpdates, Boolean forceArtificialTemperatureUpdates) {  }
 ```
 
 #### `OnGrowableEntityCalculateQualities_Water`
 Notifies when `GrowableEntity.CalculateQualities_Water` runs (`OnGrowableEntityCalculateQualities_Water`).
-```c#
+```csharp
 private void OnGrowableEntityCalculateQualities_Water() {  }
 ```
 
 #### `OnGrowableEntityQueueForQualityUpdate`
 Notifies when `GrowableEntity.QueueForQualityUpdate` runs (`OnGrowableEntityQueueForQualityUpdate`).
-```c#
+```csharp
 private void OnGrowableEntityQueueForQualityUpdate() {  }
 ```
 
 #### `OnGrowableEntitySetGodQuality`
 Notifies when `GrowableEntity.SetGodQuality` runs (`OnGrowableEntitySetGodQuality`).
-```c#
+```csharp
 private void OnGrowableEntitySetGodQuality(Boolean qual) {  }
 ```
 
 #### `OnPlanterBoxDoServerDestroy`
 Notifies when `PlanterBox.DoServerDestroy` runs (`OnPlanterBoxDoServerDestroy`).
-```c#
+```csharp
 private void OnPlanterBoxDoServerDestroy() {  }
 ```
 
 #### `OnPlanterBoxOnDeployed`
 Notifies when `PlanterBox.OnDeployed` runs (`OnPlanterBoxOnDeployed`).
-```c#
+```csharp
 private void OnPlanterBoxOnDeployed(BaseEntity parent, BasePlayer deployedBy, Item fromItem) {  }
 ```
 
 #### `OnPlanterBoxOnItemAddedOrRemoved`
 Notifies when `PlanterBox.OnItemAddedOrRemoved` runs (`OnPlanterBoxOnItemAddedOrRemoved`).
-```c#
+```csharp
 private void OnPlanterBoxOnItemAddedOrRemoved(Item item, Boolean added, BasePlayer sourcePlayer) {  }
 ```
 
 #### `OnPlanterBoxOnParentChanging`
 Notifies when `PlanterBox.OnParentChanging` runs (`OnPlanterBoxOnParentChanging`).
-```c#
+```csharp
 private void OnPlanterBoxOnParentChanging(BaseEntity oldParent, BaseEntity newParent) {  }
 ```
 
 #### `OnPlanterBoxSetupTimeCaches`
 Notifies when `PlanterBox.SetupTimeCaches` runs (`OnPlanterBoxSetupTimeCaches`).
-```c#
+```csharp
 private void OnPlanterBoxSetupTimeCaches() {  }
 ```
 
 #### `OnSprinklerCalculateCurrentEnergy`
 Notifies when `Sprinkler.CalculateCurrentEnergy` runs (`OnSprinklerCalculateCurrentEnergy`).
-```c#
+```csharp
 private void OnSprinklerCalculateCurrentEnergy(Int32 inputAmount, Int32 inputSlot) {  }
 ```
 
 #### `OnSprinklerConsumptionAmount`
 Notifies when `Sprinkler.ConsumptionAmount` runs (`OnSprinklerConsumptionAmount`).
-```c#
+```csharp
 private void OnSprinklerConsumptionAmount() {  }
 ```
 
 #### `OnSprinklerDesiredPower`
 Notifies when `Sprinkler.DesiredPower` runs (`OnSprinklerDesiredPower`).
-```c#
+```csharp
 private void OnSprinklerDesiredPower(Int32 inputIndex) {  }
 ```
 
 #### `OnSprinklerIOStateChanged`
 Notifies when `Sprinkler.IOStateChanged` runs (`OnSprinklerIOStateChanged`).
-```c#
+```csharp
 private void OnSprinklerIOStateChanged(Int32 inputAmount, Int32 inputSlot) {  }
 ```
 
 #### `OnSprinklerUpdateHasPower`
 Notifies when `Sprinkler.UpdateHasPower` runs (`OnSprinklerUpdateHasPower`).
-```c#
+```csharp
 private void OnSprinklerUpdateHasPower(Int32 inputAmount, Int32 inputSlot) {  }
 ```
 
 #### `OnWaterPurifierDoServerDestroy`
 Notifies when `WaterPurifier.DoServerDestroy` runs (`OnWaterPurifierDoServerDestroy`).
-```c#
+```csharp
 private void OnWaterPurifierDoServerDestroy() {  }
 ```
 
 #### `OnWaterPurifierIChildIOEntityProvider.get_ChildIOEntityAnchor`
 Notifies when `WaterPurifier.IChildIOEntityProvider.get_ChildIOEntityAnchor` runs (`OnWaterPurifierIChildIOEntityProvider.get_ChildIOEntityAnchor`).
-```c#
+```csharp
 private void OnWaterPurifierIChildIOEntityProvider.get_ChildIOEntityAnchor() {  }
 ```
 
 #### `OnWaterPurifierIChildIOEntityProvider.get_ChildIOEntityPrefab`
 Notifies when `WaterPurifier.IChildIOEntityProvider.get_ChildIOEntityPrefab` runs (`OnWaterPurifierIChildIOEntityProvider.get_ChildIOEntityPrefab`).
-```c#
+```csharp
 private void OnWaterPurifierIChildIOEntityProvider.get_ChildIOEntityPrefab() {  }
 ```
 
 #### `OnWaterPurifierIsBoiling`
 Notifies when `WaterPurifier.IsBoiling` runs (`OnWaterPurifierIsBoiling`).
-```c#
+```csharp
 private void OnWaterPurifierIsBoiling() {  }
 ```
 
 #### `OnWaterPurifierSpawnStorageEnt`
 Notifies when `WaterPurifier.SpawnStorageEnt` runs (`OnWaterPurifierSpawnStorageEnt`).
-```c#
+```csharp
 private void OnWaterPurifierSpawnStorageEnt(Boolean load) {  }
 ```
 
@@ -2287,37 +2287,37 @@ private void OnWaterPurifierSpawnStorageEnt(Boolean load) {  }
 
 #### `CanDesignFirework`
 Intercepts/can cancel `PatternFirework.PlayerCanModify` runs (`CanDesignFirework`).
-```c#
+```csharp
 private object? CanDesignFirework(BasePlayer player) { return null; }
 ```
 
 #### `OnFireworkDamage`
 Intercepts/can cancel `BaseFirework.OnAttacked` runs (`OnFireworkDamage`).
-```c#
+```csharp
 private object? OnFireworkDamage(HitInfo info) { return null; }
 ```
 
 #### `OnFireworkDesignChange`
 Intercepts/can cancel `PatternFirework.ServerSetFireworkDesign` runs (`OnFireworkDesignChange`).
-```c#
+```csharp
 private object? OnFireworkDesignChange(RPCMessage rpc) { return null; }
 ```
 
 #### `OnFireworkDesignChanged`
 Notifies when `PatternFirework.ServerSetFireworkDesign` runs (`OnFireworkDesignChanged`).
-```c#
+```csharp
 private void OnFireworkDesignChanged(RPCMessage rpc) {  }
 ```
 
 #### `OnFireworkExhausted`
 Notifies when `BaseFirework.OnExhausted` runs (`OnFireworkExhausted`).
-```c#
+```csharp
 private void OnFireworkExhausted() {  }
 ```
 
 #### `OnFireworkStarted`
 Notifies when `BaseFirework.Begin` runs (`OnFireworkStarted`).
-```c#
+```csharp
 private void OnFireworkStarted() {  }
 ```
 
@@ -2325,37 +2325,37 @@ private void OnFireworkStarted() {  }
 
 #### `CanCastFishingRod`
 Notifies when `BaseFishingRod.Server_RequestCast` runs (`CanCastFishingRod`).
-```c#
+```csharp
 private void CanCastFishingRod(RPCMessage msg) {  }
 ```
 
 #### `CanCatchFish`
 Notifies when `BaseFishingRod.CatchProcessBudgeted` runs (`CanCatchFish`).
-```c#
+```csharp
 private void CanCatchFish() {  }
 ```
 
 #### `OnFishCatch`
 Notifies when `BaseFishingRod.CatchProcessBudgeted` runs (`OnFishCatch`).
-```c#
+```csharp
 private void OnFishCatch() {  }
 ```
 
 #### `OnFishCaught`
 Notifies when `BaseFishingRod.CatchProcessBudgeted` runs (`OnFishCaught`).
-```c#
+```csharp
 private void OnFishCaught() {  }
 ```
 
 #### `OnFishingRodCast`
 Notifies when `BaseFishingRod.Server_RequestCast` runs (`OnFishingRodCast`).
-```c#
+```csharp
 private void OnFishingRodCast(RPCMessage msg) {  }
 ```
 
 #### `OnFishingStopped`
 Notifies when `BaseFishingRod.Server_Cancel` runs (`OnFishingStopped`).
-```c#
+```csharp
 private void OnFishingStopped(RPCMessage msg) {  }
 ```
 
@@ -2363,43 +2363,43 @@ private void OnFishingStopped(RPCMessage msg) {  }
 
 #### `CanCheckFuel`
 Intercepts/can cancel `EntityFuelSystem.IsInFuelInteractionRange` runs (`CanCheckFuel`).
-```c#
+```csharp
 private object? CanCheckFuel(BasePlayer player) { return null; }
 ```
 
 #### `CanUseFuel`
 Intercepts/can cancel `EntityFuelSystem.TryUseFuel` runs (`CanUseFuel`).
-```c#
+```csharp
 private object? CanUseFuel(Single seconds, Single fuelUsedPerSecond) { return null; }
 ```
 
 #### `OnFuelAmountCheck`
 Intercepts/can cancel `EntityFuelSystem.GetFuelAmount` runs (`OnFuelAmountCheck`).
-```c#
+```csharp
 private object? OnFuelAmountCheck() { return null; }
 ```
 
 #### `OnFuelCheck`
 Intercepts/can cancel `EntityFuelSystem.HasFuel` runs (`OnFuelCheck`).
-```c#
+```csharp
 private object? OnFuelCheck(Boolean forceCheck) { return null; }
 ```
 
 #### `OnFuelConsume`
 Intercepts/can cancel `BaseOven.ConsumeFuel` runs (`OnFuelConsume`).
-```c#
+```csharp
 private object? OnFuelConsume(Item fuel, ItemModBurnable burnable) { return null; }
 ```
 
 #### `OnFuelConsumed`
 Notifies when `BaseOven.ConsumeFuel` runs (`OnFuelConsumed`).
-```c#
+```csharp
 private void OnFuelConsumed(Item fuel, ItemModBurnable burnable) {  }
 ```
 
 #### `OnFuelItemCheck`
 Intercepts/can cancel `EntityFuelSystem.GetFuelItem` runs (`OnFuelItemCheck`).
-```c#
+```csharp
 private object? OnFuelItemCheck() { return null; }
 ```
 
@@ -2407,13 +2407,13 @@ private object? OnFuelItemCheck() { return null; }
 
 #### `ModificationID`
 Notifies when `BaseEntity.Save` runs (`ModificationID`).
-```c#
+```csharp
 private void ModificationID(SaveInfo info) {  }
 ```
 
 #### `ModificationID`
 Notifies when `BaseEntity.Load` runs (`ModificationID`).
-```c#
+```csharp
 private void ModificationID(LoadInfo info) {  }
 ```
 
@@ -2421,61 +2421,61 @@ private void ModificationID(LoadInfo info) {  }
 
 #### `OnConveyorFiltersChange`
 Intercepts/can cancel `IndustrialConveyor.RPC_ChangeFilters` runs (`OnConveyorFiltersChange`).
-```c#
+```csharp
 private object? OnConveyorFiltersChange(RPCMessage msg) { return null; }
 ```
 
 #### `OnIndustrialConveyorFiltersSet`
 Notifies when `IndustrialConveyor.SetFilters` runs (`OnIndustrialConveyorFiltersSet`).
-```c#
+```csharp
 private void OnIndustrialConveyorFiltersSet(List`1 newFilter) {  }
 ```
 
 #### `OnIndustrialConveyorRun`
 Notifies when `IndustrialConveyor.RunConveyor` runs (`OnIndustrialConveyorRun`).
-```c#
+```csharp
 private void OnIndustrialConveyorRun() {  }
 ```
 
 #### `OnIndustrialConveyorSwitch`
 Notifies when `IndustrialConveyor.SetSwitch` runs (`OnIndustrialConveyorSwitch`).
-```c#
+```csharp
 private void OnIndustrialConveyorSwitch(Boolean wantsOn) {  }
 ```
 
 #### `OnIndustrialCrafterIItemContainerEntity.get_DestroyLootPercent`
 Notifies when `IndustrialCrafter.IItemContainerEntity.get_DestroyLootPercent` runs (`OnIndustrialCrafterIItemContainerEntity.get_DestroyLootPercent`).
-```c#
+```csharp
 private void OnIndustrialCrafterIItemContainerEntity.get_DestroyLootPercent() {  }
 ```
 
 #### `OnIndustrialCrafterIItemContainerEntity.get_DropsLoot`
 Notifies when `IndustrialCrafter.IItemContainerEntity.get_DropsLoot` runs (`OnIndustrialCrafterIItemContainerEntity.get_DropsLoot`).
-```c#
+```csharp
 private void OnIndustrialCrafterIItemContainerEntity.get_DropsLoot() {  }
 ```
 
 #### `OnIndustrialCrafterIItemContainerEntity.get_inventory`
 Notifies when `IndustrialCrafter.IItemContainerEntity.get_inventory` runs (`OnIndustrialCrafterIItemContainerEntity.get_inventory`).
-```c#
+```csharp
 private void OnIndustrialCrafterIItemContainerEntity.get_inventory() {  }
 ```
 
 #### `OnIndustrialCrafterIItemContainerEntity.get_Transform`
 Notifies when `IndustrialCrafter.IItemContainerEntity.get_Transform` runs (`OnIndustrialCrafterIItemContainerEntity.get_Transform`).
-```c#
+```csharp
 private void OnIndustrialCrafterIItemContainerEntity.get_Transform() {  }
 ```
 
 #### `OnIndustrialCrafterOnFlagsChanged`
 Notifies when `IndustrialCrafter.OnFlagsChanged` runs (`OnIndustrialCrafterOnFlagsChanged`).
-```c#
+```csharp
 private void OnIndustrialCrafterOnFlagsChanged(Flags old, Flags next) {  }
 ```
 
 #### `OnItemCraft`
 Intercepts/can cancel `IndustrialCrafter.RunJob` runs (`OnItemCraft`).
-```c#
+```csharp
 private object? OnItemCraft() { return null; }
 ```
 
@@ -2483,463 +2483,463 @@ private object? OnItemCraft() { return null; }
 
 #### `CanAcceptItem`
 Intercepts/can cancel `ItemContainer.CanAcceptItem` runs (`CanAcceptItem`).
-```c#
+```csharp
 private object? CanAcceptItem(BasePlayer player, Item item, Int32 targetPos) { return null; }
 ```
 
 #### `CanCombineDroppedItem`
 Intercepts/can cancel `DroppedItem.OnDroppedOn` runs (`CanCombineDroppedItem`).
-```c#
+```csharp
 private object? CanCombineDroppedItem(DroppedItem di) { return null; }
 ```
 
 #### `CanDeployItem`
 Intercepts/can cancel `Deployer.DoDeploy` runs (`CanDeployItem`).
-```c#
+```csharp
 private object? CanDeployItem(RPCMessage msg) { return null; }
 ```
 
 #### `CanEquipItem`
 Intercepts/can cancel `PlayerInventory.CanEquipItem` runs (`CanEquipItem`).
-```c#
+```csharp
 private object? CanEquipItem(BasePlayer player, Item item, Int32 targetSlot) { return null; }
 ```
 
 #### `CanFastTrackCraftTask`
 Intercepts/can cancel `ItemCrafter.FastTrackTask` runs (`CanFastTrackCraftTask`).
-```c#
+```csharp
 private object? CanFastTrackCraftTask(Int32 taskID) { return null; }
 ```
 
 #### `CanLockerAcceptItem`
 Intercepts/can cancel `Locker.ItemFilter` runs (`CanLockerAcceptItem`).
-```c#
+```csharp
 private object? CanLockerAcceptItem(BasePlayer player, Item item, Int32 targetSlot) { return null; }
 ```
 
 #### `CanMoveItem`
 Intercepts/can cancel `PlayerInventory.MoveItem` runs (`CanMoveItem`).
-```c#
+```csharp
 private object? CanMoveItem(RPCMessage msg) { return null; }
 ```
 
 #### `CanStackItem`
 Intercepts/can cancel `Item.CanStack` runs (`CanStackItem`).
-```c#
+```csharp
 private object? CanStackItem(Item item) { return null; }
 ```
 
 #### `CanWearItem`
 Intercepts/can cancel `PlayerInventory.CanWearItem` runs (`CanWearItem`).
-```c#
+```csharp
 private object? CanWearItem(BasePlayer player, Item item, Int32 targetSlot) { return null; }
 ```
 
 #### `IOnLoseCondition`
 Intercepts/can cancel `Item.LoseCondition` runs (`IOnLoseCondition`).
-```c#
+```csharp
 private object? IOnLoseCondition(Single amount) { return null; }
 ```
 
 #### `OnBackpackDrop`
 Intercepts/can cancel `PlayerInventory.TryDropBackpack` runs (`OnBackpackDrop`).
-```c#
+```csharp
 private object? OnBackpackDrop() { return null; }
 ```
 
 #### `OnBonusItemDrop`
 Intercepts/can cancel `LootContainer.DropBonusItems` runs (`OnBonusItemDrop`).
-```c#
+```csharp
 private object? OnBonusItemDrop(BaseEntity initiator, ItemContainer container) { return null; }
 ```
 
 #### `OnBonusItemDropped`
 Notifies when `LootContainer.DropBonusItems` runs (`OnBonusItemDropped`).
-```c#
+```csharp
 private void OnBonusItemDropped(BaseEntity initiator, ItemContainer container) {  }
 ```
 
 #### `OnBonusItemDropped`
 Notifies when `LootContainer.DropBonusItems` runs (`OnBonusItemDropped`).
-```c#
+```csharp
 private void OnBonusItemDropped(BaseEntity initiator, ItemContainer container) {  }
 ```
 
 #### `OnBonusItemDropped`
 Notifies when `LootContainer.DropBonusItems` runs (`OnBonusItemDropped`).
-```c#
+```csharp
 private void OnBonusItemDropped(BaseEntity initiator, ItemContainer container) {  }
 ```
 
 #### `OnBonusItemDropped`
 Notifies when `LootContainer.DropBonusItems` runs (`OnBonusItemDropped`).
-```c#
+```csharp
 private void OnBonusItemDropped(BaseEntity initiator, ItemContainer container) {  }
 ```
 
 #### `OnBonusItemDropped`
 Notifies when `LootContainer.DropBonusItems` runs (`OnBonusItemDropped`).
-```c#
+```csharp
 private void OnBonusItemDropped(BaseEntity initiator, ItemContainer container) {  }
 ```
 
 #### `OnBonusItemDropped`
 Notifies when `LootContainer.DropBonusItems` runs (`OnBonusItemDropped`).
-```c#
+```csharp
 private void OnBonusItemDropped(BaseEntity initiator, ItemContainer container) {  }
 ```
 
 #### `OnDroppedItemCombined`
 Notifies when `DroppedItem.OnDroppedOn` runs (`OnDroppedItemCombined`).
-```c#
+```csharp
 private void OnDroppedItemCombined(DroppedItem di) {  }
 ```
 
 #### `OnFindBurnable`
 Intercepts/can cancel `BaseOven.FindBurnable` runs (`OnFindBurnable`).
-```c#
+```csharp
 private object? OnFindBurnable() { return null; }
 ```
 
 #### `OnHealingItemUse`
 Intercepts/can cancel `MedicalTool.GiveEffectsTo` runs (`OnHealingItemUse`).
-```c#
+```csharp
 private object? OnHealingItemUse(BasePlayer fromPlayer, IMedicalToolTarget toTarget) { return null; }
 ```
 
 #### `OnInventoryAmmoFind`
 Intercepts/can cancel `PlayerInventory.FindAmmo` runs (`OnInventoryAmmoFind`).
-```c#
+```csharp
 private object? OnInventoryAmmoFind(List`1 list, AmmoTypes ammoType) { return null; }
 ```
 
 #### `OnInventoryAmmoItemFind`
 Intercepts/can cancel `Chainsaw.GetAmmo` runs (`OnInventoryAmmoItemFind`).
-```c#
+```csharp
 private object? OnInventoryAmmoItemFind() { return null; }
 ```
 
 #### `OnInventoryAmmoItemFind`
 Intercepts/can cancel `FlameThrower.GetAmmo` runs (`OnInventoryAmmoItemFind`).
-```c#
+```csharp
 private object? OnInventoryAmmoItemFind() { return null; }
 ```
 
 #### `OnInventoryAmmoItemFind`
 Intercepts/can cancel `PlayerInventory.FindAmmo` runs (`OnInventoryAmmoItemFind`).
-```c#
+```csharp
 private object? OnInventoryAmmoItemFind(AmmoTypes ammoType) { return null; }
 ```
 
 #### `OnInventoryItemFind`
 Intercepts/can cancel `PlayerInventory.FindItemByItemID` runs (`OnInventoryItemFind`).
-```c#
+```csharp
 private object? OnInventoryItemFind(String itemName, Boolean includeBackpack) { return null; }
 ```
 
 #### `OnInventoryItemFind`
 Intercepts/can cancel `PlayerInventory.FindItemByItemID` runs (`OnInventoryItemFind`).
-```c#
+```csharp
 private object? OnInventoryItemFind(System.Int32) { return null; }
 ```
 
 #### `OnInventoryItemsCount`
 Intercepts/can cancel `PlayerInventory.GetAmount` runs (`OnInventoryItemsCount`).
-```c#
+```csharp
 private object? OnInventoryItemsCount(Int32 itemid, Boolean includeBackpack, Boolean redirectAllowed) { return null; }
 ```
 
 #### `OnInventoryItemsFind`
 Intercepts/can cancel `PlayerInventory.FindItemsByItemID` runs (`OnInventoryItemsFind`).
-```c#
+```csharp
 private object? OnInventoryItemsFind(List`1 list, Int32 id, Boolean includeBackpack) { return null; }
 ```
 
 #### `OnInventoryItemsTake`
 Intercepts/can cancel `PlayerInventory.Take` runs (`OnInventoryItemsTake`).
-```c#
+```csharp
 private object? OnInventoryItemsTake(List`1 collect, Int32 itemid, Int32 amount, Boolean includeBackpack) { return null; }
 ```
 
 #### `OnItemAction`
 Intercepts/can cancel `PlayerInventory.ItemCmd` runs (`OnItemAction`).
-```c#
+```csharp
 private object? OnItemAction(RPCMessage msg) { return null; }
 ```
 
 #### `OnItemAddedToContainer`
 Notifies when `ItemContainer.Insert` runs (`OnItemAddedToContainer`).
-```c#
+```csharp
 private void OnItemAddedToContainer(Item item, BasePlayer sourcePlayer) {  }
 ```
 
 #### `OnItemCraft`
 Intercepts/can cancel `ItemCrafter.CraftItem` runs (`OnItemCraft`).
-```c#
+```csharp
 private object? OnItemCraft(ItemBlueprint bp, BasePlayer owner, InstanceData instanceData, Int32 amount, Int32 skinID, Item fromTempBlueprint, Boolean free, Int32 attachmentID) { return null; }
 ```
 
 #### `OnItemCraftCancelled`
 Notifies when `ItemCrafter.CancelTask` runs (`OnItemCraftCancelled`).
-```c#
+```csharp
 private void OnItemCraftCancelled(Int32 iID) {  }
 ```
 
 #### `OnItemCraftFinished`
 Notifies when `ItemCrafter.FinishCrafting` runs (`OnItemCraftFinished`).
-```c#
+```csharp
 private void OnItemCraftFinished(ItemCraftTask task) {  }
 ```
 
 #### `OnItemDeployed`
 Notifies when `Deployer.DoDeploy_Regular` runs (`OnItemDeployed`).
-```c#
+```csharp
 private void OnItemDeployed(Deployable deployable, Ray ray) {  }
 ```
 
 #### `OnItemDeployed`
 Notifies when `Deployer.DoDeploy_Slot` runs (`OnItemDeployed`).
-```c#
+```csharp
 private void OnItemDeployed(Deployable deployable, Ray ray, NetworkableId entityID) {  }
 ```
 
 #### `OnItemDespawn`
 Notifies when `DroppedItem.IdleDestroy` runs (`OnItemDespawn`).
-```c#
+```csharp
 private void OnItemDespawn() {  }
 ```
 
 #### `OnItemDropped`
 Notifies when `Item.Drop` runs (`OnItemDropped`).
-```c#
+```csharp
 private void OnItemDropped(Vector3 vPos, Vector3 vVelocity, Quaternion rotation) {  }
 ```
 
 #### `OnItemFilter`
 Intercepts/can cancel `StorageContainer.ItemFilter` runs (`OnItemFilter`).
-```c#
+```csharp
 private object? OnItemFilter(BasePlayer player, Item item, Int32 targetSlot) { return null; }
 ```
 
 #### `OnItemFilter`
 Notifies when `StorageContainer.ItemFilter` runs (`OnItemFilter`).
-```c#
+```csharp
 private void OnItemFilter(Item, System.Int32) {  }
 ```
 
 #### `OnItemLock`
 Notifies when `Item.LockUnlock` runs (`OnItemLock`).
-```c#
+```csharp
 private void OnItemLock(Boolean bNewState) {  }
 ```
 
 #### `OnItemPainted`
 Notifies when `PaintedItemStorageEntity.Server_UpdateImage` runs (`OnItemPainted`).
-```c#
+```csharp
 private void OnItemPainted(RPCMessage msg) {  }
 ```
 
 #### `OnItemPickup`
 Intercepts/can cancel `WorldItem.Pickup` runs (`OnItemPickup`).
-```c#
+```csharp
 private object? OnItemPickup(RPCMessage msg) { return null; }
 ```
 
 #### `OnItemRecycle`
 Notifies when `Recycler.RecycleThink` runs (`OnItemRecycle`).
-```c#
+```csharp
 private void OnItemRecycle() {  }
 ```
 
 #### `OnItemRecycle`
 Notifies when `Recycler.RecycleThink` runs (`OnItemRecycle`).
-```c#
+```csharp
 private void OnItemRecycle() {  }
 ```
 
 #### `OnItemRecycleAmount`
 Intercepts/can cancel `Recycler.RecycleThink` runs (`OnItemRecycleAmount`).
-```c#
+```csharp
 private object? OnItemRecycleAmount() { return null; }
 ```
 
 #### `OnItemRefill`
 Intercepts/can cancel `ItemModRepair.ServerCommand` runs (`OnItemRefill`).
-```c#
+```csharp
 private object? OnItemRefill(Item item, String command, BasePlayer player) { return null; }
 ```
 
 #### `OnItemRemove`
 Intercepts/can cancel `Item.Remove` runs (`OnItemRemove`).
-```c#
+```csharp
 private object? OnItemRemove(Single fTime) { return null; }
 ```
 
 #### `OnItemRemovedFromContainer`
 Notifies when `ItemContainer.Remove` runs (`OnItemRemovedFromContainer`).
-```c#
+```csharp
 private void OnItemRemovedFromContainer(Item item, BasePlayer sourcePlayer) {  }
 ```
 
 #### `OnItemRepair`
 Intercepts/can cancel `RepairBench.RepairAnItem` runs (`OnItemRepair`).
-```c#
+```csharp
 private object? OnItemRepair(Item itemToRepair, BasePlayer player, BaseEntity repairBenchEntity, Single maxConditionLostOnRepair, Boolean mustKnowBlueprint) { return null; }
 ```
 
 #### `OnItemResearch`
 Notifies when `ResearchTable.DoResearch` runs (`OnItemResearch`).
-```c#
+```csharp
 private void OnItemResearch(RPCMessage msg) {  }
 ```
 
 #### `OnItemResearched`
 Intercepts/can cancel `ResearchTable.ResearchAttemptFinished` runs (`OnItemResearched`).
-```c#
+```csharp
 private object? OnItemResearched() { return null; }
 ```
 
 #### `OnItemSkinChange`
 Intercepts/can cancel `RepairBench.ChangeSkin` runs (`OnItemSkinChange`).
-```c#
+```csharp
 private object? OnItemSkinChange(RPCMessage msg) { return null; }
 ```
 
 #### `OnItemSplit`
 Intercepts/can cancel `Item.SplitItem` runs (`OnItemSplit`).
-```c#
+```csharp
 private object? OnItemSplit(Int32 split_Amount) { return null; }
 ```
 
 #### `OnItemStacked`
 Notifies when `Item.MoveToContainer` runs (`OnItemStacked`).
-```c#
+```csharp
 private void OnItemStacked(ItemContainer newcontainer, Int32 iTargetPos, Boolean allowStack, Boolean ignoreStackLimit, BasePlayer sourcePlayer, Boolean allowSwap) {  }
 ```
 
 #### `OnItemStacked`
 Notifies when `Item.MoveToContainer` runs (`OnItemStacked`).
-```c#
+```csharp
 private void OnItemStacked(ItemContainer newcontainer, Int32 iTargetPos, Boolean allowStack, Boolean ignoreStackLimit, BasePlayer sourcePlayer, Boolean allowSwap) {  }
 ```
 
 #### `OnItemSubmit`
 Notifies when `Mailbox.SubmitInputItems` runs (`OnItemSubmit`).
-```c#
+```csharp
 private void OnItemSubmit(BasePlayer fromPlayer) {  }
 ```
 
 #### `OnItemSubmit`
 Notifies when `Mailbox.SubmitInputItems` runs (`OnItemSubmit`).
-```c#
+```csharp
 private void OnItemSubmit(BasePlayer fromPlayer) {  }
 ```
 
 #### `OnItemUnlock`
 Notifies when `Item.LockUnlock` runs (`OnItemUnlock`).
-```c#
+```csharp
 private void OnItemUnlock(Boolean bNewState) {  }
 ```
 
 #### `OnItemUnwrap`
 Intercepts/can cancel `ItemModUnwrap.ServerCommand` runs (`OnItemUnwrap`).
-```c#
+```csharp
 private object? OnItemUnwrap(Item item, String command, BasePlayer player) { return null; }
 ```
 
 #### `OnItemUpgrade`
 Notifies when `ItemModUpgrade.ServerCommand` runs (`OnItemUpgrade`).
-```c#
+```csharp
 private void OnItemUpgrade(Item item, String command, BasePlayer player) {  }
 ```
 
 #### `OnItemUse`
 Intercepts/can cancel `Item.UseItem` runs (`OnItemUse`).
-```c#
+```csharp
 private object? OnItemUse(Int32 amountToConsume) { return null; }
 ```
 
 #### `OnMapImageUpdated`
 Notifies when `MapEntity.ImageUpdate` runs (`OnMapImageUpdated`).
-```c#
+```csharp
 private void OnMapImageUpdated(RPCMessage msg) {  }
 ```
 
 #### `OnMaxStackable`
 Intercepts/can cancel `Item.MaxStackable` runs (`OnMaxStackable`).
-```c#
+```csharp
 private object? OnMaxStackable() { return null; }
 ```
 
 #### `OnRackedWeaponLoad`
 Intercepts/can cancel `WeaponRack.LoadWeaponAmmo` runs (`OnRackedWeaponLoad`).
-```c#
+```csharp
 private object? OnRackedWeaponLoad(RPCMessage msg) { return null; }
 ```
 
 #### `OnRackedWeaponLoaded`
 Notifies when `WeaponRack.LoadWeaponAmmo` runs (`OnRackedWeaponLoaded`).
-```c#
+```csharp
 private void OnRackedWeaponLoaded(RPCMessage msg) {  }
 ```
 
 #### `OnRackedWeaponMount`
 Intercepts/can cancel `WeaponRack.MountWeapon` runs (`OnRackedWeaponMount`).
-```c#
+```csharp
 private object? OnRackedWeaponMount(Item item, BasePlayer player, Int32 gridCellIndex, Int32 rotation, Boolean sendUpdate) { return null; }
 ```
 
 #### `OnRackedWeaponMounted`
 Notifies when `WeaponRack.MountWeapon` runs (`OnRackedWeaponMounted`).
-```c#
+```csharp
 private void OnRackedWeaponMounted(Item item, BasePlayer player, Int32 gridCellIndex, Int32 rotation, Boolean sendUpdate) {  }
 ```
 
 #### `OnRackedWeaponSwap`
 Intercepts/can cancel `WeaponRack.SwapPlayerWeapon` runs (`OnRackedWeaponSwap`).
-```c#
+```csharp
 private object? OnRackedWeaponSwap(BasePlayer player, Int32 gridCellIndex, Int32 takeFromBeltIndex, Int32 rotation) { return null; }
 ```
 
 #### `OnRackedWeaponSwapped`
 Notifies when `WeaponRack.SwapPlayerWeapon` runs (`OnRackedWeaponSwapped`).
-```c#
+```csharp
 private void OnRackedWeaponSwapped(BasePlayer player, Int32 gridCellIndex, Int32 takeFromBeltIndex, Int32 rotation) {  }
 ```
 
 #### `OnRackedWeaponTake`
 Intercepts/can cancel `WeaponRack.GivePlayerWeapon` runs (`OnRackedWeaponTake`).
-```c#
+```csharp
 private object? OnRackedWeaponTake(BasePlayer player, Int32 mountSlotIndex, Int32 playerBeltIndex, Boolean tryHold, Boolean sendUpdate) { return null; }
 ```
 
 #### `OnRackedWeaponTaken`
 Notifies when `WeaponRack.GivePlayerWeapon` runs (`OnRackedWeaponTaken`).
-```c#
+```csharp
 private void OnRackedWeaponTaken(BasePlayer player, Int32 mountSlotIndex, Int32 playerBeltIndex, Boolean tryHold, Boolean sendUpdate) {  }
 ```
 
 #### `OnRackedWeaponUnload`
 Intercepts/can cancel `WeaponRack.UnloadWeapon` runs (`OnRackedWeaponUnload`).
-```c#
+```csharp
 private object? OnRackedWeaponUnload(BasePlayer player, Int32 mountSlotIndex) { return null; }
 ```
 
 #### `OnRackedWeaponUnloaded`
 Notifies when `WeaponRack.UnloadWeapon` runs (`OnRackedWeaponUnloaded`).
-```c#
+```csharp
 private void OnRackedWeaponUnloaded(BasePlayer player, Int32 mountSlotIndex) {  }
 ```
 
 #### `OnResearchCostDetermine`
 Intercepts/can cancel `ResearchTable.ScrapForResearch` runs (`OnResearchCostDetermine`).
-```c#
+```csharp
 private object? OnResearchCostDetermine(Item item) { return null; }
 ```
 
 #### `OnResearchCostDetermine`
 Intercepts/can cancel `ResearchTable.ScrapForResearch` runs (`OnResearchCostDetermine`).
-```c#
+```csharp
 private object? OnResearchCostDetermine(Item item) { return null; }
 ```
 
@@ -2947,37 +2947,37 @@ private object? OnResearchCostDetermine(Item item) { return null; }
 
 #### `CanAssignMission`
 Intercepts/can cancel `BaseMission.AssignMission` runs (`CanAssignMission`).
-```c#
+```csharp
 private object? CanAssignMission(BasePlayer assignee, IMissionProvider provider, BaseMission mission) { return null; }
 ```
 
 #### `OnMissionAssigned`
 Notifies when `BaseMission.AssignMission` runs (`OnMissionAssigned`).
-```c#
+```csharp
 private void OnMissionAssigned(BasePlayer assignee, IMissionProvider provider, BaseMission mission) {  }
 ```
 
 #### `OnMissionFailed`
 Notifies when `BaseMission.MissionFailed` runs (`OnMissionFailed`).
-```c#
+```csharp
 private void OnMissionFailed(MissionInstance instance, BasePlayer assignee, MissionFailReason failReason, Boolean saveImmediately) {  }
 ```
 
 #### `OnMissionStart`
 Intercepts/can cancel `BaseMission.MissionStart` runs (`OnMissionStart`).
-```c#
+```csharp
 private object? OnMissionStart(MissionInstance instance, BasePlayer assignee) { return null; }
 ```
 
 #### `OnMissionStarted`
 Notifies when `BaseMission.MissionStart` runs (`OnMissionStarted`).
-```c#
+```csharp
 private void OnMissionStarted(MissionInstance instance, BasePlayer assignee) {  }
 ```
 
 #### `OnMissionSucceeded`
 Notifies when `BaseMission.MissionSuccess` runs (`OnMissionSucceeded`).
-```c#
+```csharp
 private void OnMissionSucceeded(MissionInstance instance, BasePlayer assignee) {  }
 ```
 
@@ -2985,61 +2985,61 @@ private void OnMissionSucceeded(MissionInstance instance, BasePlayer assignee) {
 
 #### `OnExcavatorArmFixedUpdate`
 Notifies when `ExcavatorArm.FixedUpdate` runs (`OnExcavatorArmFixedUpdate`).
-```c#
+```csharp
 private void OnExcavatorArmFixedUpdate() {  }
 ```
 
 #### `OnExcavatorArmGetNetworkTime`
 Notifies when `ExcavatorArm.GetNetworkTime` runs (`OnExcavatorArmGetNetworkTime`).
-```c#
+```csharp
 private void OnExcavatorArmGetNetworkTime() {  }
 ```
 
 #### `OnExcavatorArmIsMining`
 Notifies when `ExcavatorArm.IsMining` runs (`OnExcavatorArmIsMining`).
-```c#
+```csharp
 private void OnExcavatorArmIsMining() {  }
 ```
 
 #### `OnExcavatorArmIsPowered`
 Notifies when `ExcavatorArm.IsPowered` runs (`OnExcavatorArmIsPowered`).
-```c#
+```csharp
 private void OnExcavatorArmIsPowered() {  }
 ```
 
 #### `OnExcavatorArmOnEntityMessage`
 Notifies when `ExcavatorArm.OnEntityMessage` runs (`OnExcavatorArmOnEntityMessage`).
-```c#
+```csharp
 private void OnExcavatorArmOnEntityMessage(BaseEntity from, String msg) {  }
 ```
 
 #### `OnRecyclerIPowergridEntity.Server_OnPowergridStageChanged`
 Notifies when `Recycler.IPowergridEntity.Server_OnPowergridStageChanged` runs (`OnRecyclerIPowergridEntity.Server_OnPowergridStageChanged`).
-```c#
+```csharp
 private void OnRecyclerIPowergridEntity.Server_OnPowergridStageChanged(Int32 newStage) {  }
 ```
 
 #### `OnRecyclerIPowergridEntity.Server_ShouldConnectToPowergrid`
 Notifies when `Recycler.IPowergridEntity.Server_ShouldConnectToPowergrid` runs (`OnRecyclerIPowergridEntity.Server_ShouldConnectToPowergrid`).
-```c#
+```csharp
 private void OnRecyclerIPowergridEntity.Server_ShouldConnectToPowergrid() {  }
 ```
 
 #### `OnRecyclerOnItemAddedRemoved`
 Notifies when `Recycler.OnItemAddedRemoved` runs (`OnRecyclerOnItemAddedRemoved`).
-```c#
+```csharp
 private void OnRecyclerOnItemAddedRemoved(Item item, Boolean added, BasePlayer sourcePlayer) {  }
 ```
 
 #### `OnRecyclerRecyclerItemFilter`
 Notifies when `Recycler.RecyclerItemFilter` runs (`OnRecyclerRecyclerItemFilter`).
-```c#
+```csharp
 private void OnRecyclerRecyclerItemFilter(BasePlayer player, Item item, Int32 targetSlot) {  }
 ```
 
 #### `OnRecyclerServer_RefreshPowergridState`
 Notifies when `Recycler.Server_RefreshPowergridState` runs (`OnRecyclerServer_RefreshPowergridState`).
-```c#
+```csharp
 private void OnRecyclerServer_RefreshPowergridState() {  }
 ```
 
@@ -3047,115 +3047,115 @@ private void OnRecyclerServer_RefreshPowergridState() {  }
 
 #### `CanEditPlayerBoat`
 Intercepts/can cancel `PlayerBoat.CanStartEditing` runs (`CanEditPlayerBoat`).
-```c#
+```csharp
 private object? CanEditPlayerBoat(BasePlayer player, Boolean sendErrorToasts) { return null; }
 ```
 
 #### `CanLightCannonFuse`
 Intercepts/can cancel `Cannon.CanLightFuse` runs (`CanLightCannonFuse`).
-```c#
+```csharp
 private object? CanLightCannonFuse() { return null; }
 ```
 
 #### `CanLowerSail`
 Intercepts/can cancel `Sail.CanBeLowered` runs (`CanLowerSail`).
-```c#
+```csharp
 private object? CanLowerSail(BasePlayer player) { return null; }
 ```
 
 #### `CanRaiseSail`
 Intercepts/can cancel `Sail.CanBeRaised` runs (`CanRaiseSail`).
-```c#
+```csharp
 private object? CanRaiseSail(BasePlayer player) { return null; }
 ```
 
 #### `CanRotateSail`
 Intercepts/can cancel `Sail.CanRotate` runs (`CanRotateSail`).
-```c#
+```csharp
 private object? CanRotateSail(BasePlayer player) { return null; }
 ```
 
 #### `CanTeleportDeepSea`
 Intercepts/can cancel `TriggerDeepSeaPortal.CanEntityTeleport` runs (`CanTeleportDeepSea`).
-```c#
+```csharp
 private object? CanTeleportDeepSea(BaseEntity entity) { return null; }
 ```
 
 #### `OnBoatGroupSpawn`
 Intercepts/can cancel `BoatGroupSpawner.SpawnBoatGroup` runs (`OnBoatGroupSpawn`).
-```c#
+```csharp
 private object? OnBoatGroupSpawn(HashSet`1 list, AILoadMode loadMode, Boolean spawnsPT) { return null; }
 ```
 
 #### `OnBoatGroupSpawned`
 Notifies when `BoatGroupSpawner.SpawnBoatGroup` runs (`OnBoatGroupSpawned`).
-```c#
+```csharp
 private void OnBoatGroupSpawned(HashSet`1 list, AILoadMode loadMode, Boolean spawnsPT) {  }
 ```
 
 #### `OnBoatGroupSpawned`
 Notifies when `BoatGroupSpawner.SpawnBoatGroup` runs (`OnBoatGroupSpawned`).
-```c#
+```csharp
 private void OnBoatGroupSpawned(HashSet`1 list, AILoadMode loadMode, Boolean spawnsPT) {  }
 ```
 
 #### `OnDeepSeaClose`
 Notifies when `DeepSeaManager/<CloseDeepSeaAsync>d__80.MoveNext` runs (`OnDeepSeaClose`).
-```c#
+```csharp
 private void OnDeepSeaClose() {  }
 ```
 
 #### `OnDeepSeaClosed`
 Notifies when `DeepSeaManager/<CloseDeepSeaAsync>d__80.MoveNext` runs (`OnDeepSeaClosed`).
-```c#
+```csharp
 private void OnDeepSeaClosed() {  }
 ```
 
 #### `OnDeepSeaOpen`
 Notifies when `DeepSeaManager/<OpenDeepSeaAsync>d__78.MoveNext` runs (`OnDeepSeaOpen`).
-```c#
+```csharp
 private void OnDeepSeaOpen() {  }
 ```
 
 #### `OnDeepSeaOpened`
 Notifies when `DeepSeaManager/<OpenDeepSeaAsync>d__78.MoveNext` runs (`OnDeepSeaOpened`).
-```c#
+```csharp
 private void OnDeepSeaOpened() {  }
 ```
 
 #### `OnDeepSeaTeleport`
 Intercepts/can cancel `TriggerDeepSeaPortal.OnEntityEnter` runs (`OnDeepSeaTeleport`).
-```c#
+```csharp
 private object? OnDeepSeaTeleport(BaseEntity ent) { return null; }
 ```
 
 #### `OnEngineReverse`
 Intercepts/can cancel `SmallEngine.SV_ToggleReverse` runs (`OnEngineReverse`).
-```c#
+```csharp
 private object? OnEngineReverse(RPCMessage msg) { return null; }
 ```
 
 #### `OnEngineStart`
 Intercepts/can cancel `SmallEngine.TurnOn` runs (`OnEngineStart`).
-```c#
+```csharp
 private object? OnEngineStart(RPCMessage msg) { return null; }
 ```
 
 #### `OnEngineStop`
 Intercepts/can cancel `SmallEngine.TurnOff` runs (`OnEngineStop`).
-```c#
+```csharp
 private object? OnEngineStop(RPCMessage msg) { return null; }
 ```
 
 #### `OnPlayerBoatCollide`
 Intercepts/can cancel `PlayerBoat.ProcessCollision` runs (`OnPlayerBoatCollide`).
-```c#
+```csharp
 private object? OnPlayerBoatCollide(Collision collision) { return null; }
 ```
 
 #### `OnPlayerBoatEditStarted`
 Notifies when `BoatBuildingStation.ConvertPlayerBoatToConstruction` runs (`OnPlayerBoatEditStarted`).
-```c#
+```csharp
 private void OnPlayerBoatEditStarted() {  }
 ```
 
@@ -3163,25 +3163,25 @@ private void OnPlayerBoatEditStarted() {  }
 
 #### `CanNetworkTo`
 Intercepts/can cancel `BaseNetworkable.ShouldNetworkTo` runs (`CanNetworkTo`).
-```c#
+```csharp
 private object? CanNetworkTo(BasePlayer player) { return null; }
 ```
 
 #### `OnNetworkGroupEntered`
 Notifies when `BaseNetworkable.OnNetworkGroupEnter` runs (`OnNetworkGroupEntered`).
-```c#
+```csharp
 private void OnNetworkGroupEntered(Group group) {  }
 ```
 
 #### `OnNetworkGroupLeft`
 Notifies when `BaseNetworkable.OnNetworkGroupLeave` runs (`OnNetworkGroupLeft`).
-```c#
+```csharp
 private void OnNetworkGroupLeft(Group group) {  }
 ```
 
 #### `OnNetworkSubscriptionsGather`
 Intercepts/can cancel `NetworkVisibilityGrid.GetVisibleFrom` runs (`OnNetworkSubscriptionsGather`).
-```c#
+```csharp
 private object? OnNetworkSubscriptionsGather(Group group, ListHashSet`1 groups, Int32 radius) { return null; }
 ```
 
@@ -3189,181 +3189,181 @@ private object? OnNetworkSubscriptionsGather(Group group, ListHashSet`1 groups, 
 
 #### `CanBradleyDeployScientists`
 Intercepts/can cancel `BradleyAPC.CanDeployScientists` runs (`CanBradleyDeployScientists`).
-```c#
+```csharp
 private object? CanBradleyDeployScientists(BaseEntity attacker, List`1 scientistPrefabs, List`1 spawnPositions) { return null; }
 ```
 
 #### `CanDeployScientists`
 Intercepts/can cancel `BradleyAPC.CanDeployScientists` runs (`CanDeployScientists`).
-```c#
+```csharp
 private object? CanDeployScientists(BaseEntity attacker, List`1 scientistPrefabs, List`1 spawnPositions) { return null; }
 ```
 
 #### `CanNpcEat`
 Intercepts/can cancel `BaseNpc.WantsToEat` runs (`CanNpcEat`).
-```c#
+```csharp
 private object? CanNpcEat(BaseEntity best) { return null; }
 ```
 
 #### `IOnNpcTarget`
 Intercepts/can cancel `Rust.Ai.Gen2.SenseComponent.CanTarget` runs (`IOnNpcTarget`).
-```c#
+```csharp
 private object? IOnNpcTarget(BaseEntity entity) { return null; }
 ```
 
 #### `IOnNpcTarget`
 Intercepts/can cancel `WildlifeHazard.ShouldStartHazard` runs (`IOnNpcTarget`).
-```c#
+```csharp
 private object? IOnNpcTarget(BasePlayer player) { return null; }
 ```
 
 #### `IOnNpcTarget`
 Intercepts/can cancel `BoatAI.IsPlayerTargetValid` runs (`IOnNpcTarget`).
-```c#
+```csharp
 private object? IOnNpcTarget(BasePlayer ply) { return null; }
 ```
 
 #### `OnAIBrainStateSwitch`
 Intercepts/can cancel `BaseAIBrain.SwitchToState` runs (`OnAIBrainStateSwitch`).
-```c#
+```csharp
 private object? OnAIBrainStateSwitch(AIState newState, Int32 stateContainerID) { return null; }
 ```
 
 #### `OnAIBrainStateSwitched`
 Notifies when `BaseAIBrain.SwitchToState` runs (`OnAIBrainStateSwitched`).
-```c#
+```csharp
 private void OnAIBrainStateSwitched(AIState newState, Int32 stateContainerID) {  }
 ```
 
 #### `OnBradleyScientistInitialized`
 Notifies when `BradleyAPC.InitScientist` runs (`OnBradleyScientistInitialized`).
-```c#
+```csharp
 private void OnBradleyScientistInitialized(ScientistNPC scientist, Vector3 spawnPos, BasePlayer triggerPlayer, Boolean roadSpawned, Boolean startChasing) {  }
 ```
 
 #### `OnBradleyScientistRecalled`
 Notifies when `BradleyAPC.OnScientistMounted` runs (`OnBradleyScientistRecalled`).
-```c#
+```csharp
 private void OnBradleyScientistRecalled(ScientistNPC scientist) {  }
 ```
 
 #### `OnCorpsePopulate`
 Intercepts/can cancel `NPCPlayer.CreateCorpse` runs (`OnCorpsePopulate`).
-```c#
+```csharp
 private object? OnCorpsePopulate(PlayerFlags flagsOnDeath, Vector3 posOnDeath, Quaternion rotOnDeath, List`1 triggersOnDeath, Boolean forceServerSide) { return null; }
 ```
 
 #### `OnCorpsePopulate`
 Notifies when `Rust.Ai.Gen2.State_Dead.StartRagdoll` runs (`OnCorpsePopulate`).
-```c#
+```csharp
 private void OnCorpsePopulate() {  }
 ```
 
 #### `OnCorpsePopulate`
 Notifies when `Rust.Ai.Gen2.State_Dead.StartRagdoll` runs (`OnCorpsePopulate`).
-```c#
+```csharp
 private void OnCorpsePopulate() {  }
 ```
 
 #### `OnLivestockVendorOfferAccept`
 Intercepts/can cancel `LivestockVendor.Server_AcceptOffer` runs (`OnLivestockVendorOfferAccept`).
-```c#
+```csharp
 private object? OnLivestockVendorOfferAccept(BasePlayer player) { return null; }
 ```
 
 #### `OnNpcAlert`
 Intercepts/can cancel `ScientistNPC.Alert` runs (`OnNpcAlert`).
-```c#
+```csharp
 private object? OnNpcAlert() { return null; }
 ```
 
 #### `OnNpcConversationEnded`
 Notifies when `NPCTalking.OnConversationEnded` runs (`OnNpcConversationEnded`).
-```c#
+```csharp
 private void OnNpcConversationEnded(BasePlayer player) {  }
 ```
 
 #### `OnNpcConversationRespond`
 Intercepts/can cancel `NPCTalking.HandleResponse` runs (`OnNpcConversationRespond`).
-```c#
+```csharp
 private object? OnNpcConversationRespond(BasePlayer ply, Int32 speechNodeIndex, Int32 responseIndex, UInt32 previewingMissionId, UInt32 selectedMissionId, NetworkableId selectedAnimalId) { return null; }
 ```
 
 #### `OnNpcConversationResponded`
 Notifies when `NPCTalking.HandleResponse` runs (`OnNpcConversationResponded`).
-```c#
+```csharp
 private void OnNpcConversationResponded(BasePlayer ply, Int32 speechNodeIndex, Int32 responseIndex, UInt32 previewingMissionId, UInt32 selectedMissionId, NetworkableId selectedAnimalId) {  }
 ```
 
 #### `OnNpcConversationStart`
 Intercepts/can cancel `NPCTalking.Server_BeginTalking` runs (`OnNpcConversationStart`).
-```c#
+```csharp
 private object? OnNpcConversationStart(RPCMessage msg) { return null; }
 ```
 
 #### `OnNpcDuck`
 Intercepts/can cancel `HumanNPC.SetDucked` runs (`OnNpcDuck`).
-```c#
+```csharp
 private object? OnNpcDuck(Boolean flag) { return null; }
 ```
 
 #### `OnNpcEquipWeapon`
 Intercepts/can cancel `NPCPlayer.EquipWeapon` runs (`OnNpcEquipWeapon`).
-```c#
+```csharp
 private object? OnNpcEquipWeapon(Boolean skipDeployDelay) { return null; }
 ```
 
 #### `OnNpcEquipWeapon`
 Intercepts/can cancel `ScientistNPC.EquipWeapon` runs (`OnNpcEquipWeapon`).
-```c#
+```csharp
 private object? OnNpcEquipWeapon(Boolean skipDeployDelay) { return null; }
 ```
 
 #### `OnNpcGetBestRoamPoint`
 Intercepts/can cancel `HumanPathFinder.GetBestRoamPoint` runs (`OnNpcGetBestRoamPoint`).
-```c#
+```csharp
 private object? OnNpcGetBestRoamPoint(Vector3 anchorPos, Vector3 currentPos, Vector3 currentDirection, Single anchorClampDistance, Single lookupMaxRange) { return null; }
 ```
 
 #### `OnNpcGiveSoldItem`
 Intercepts/can cancel `NPCVendingMachine.GiveSoldItem` runs (`OnNpcGiveSoldItem`).
-```c#
+```csharp
 private object? OnNpcGiveSoldItem(Item soldItem, BasePlayer buyer) { return null; }
 ```
 
 #### `OnNpcRadioChatter`
 Intercepts/can cancel `ScientistNPC.PlayRadioChatter` runs (`OnNpcRadioChatter`).
-```c#
+```csharp
 private object? OnNpcRadioChatter() { return null; }
 ```
 
 #### `OnNpcTarget`
 Notifies when `AIBrainSenses.GetNearest` runs (`OnNpcTarget`).
-```c#
+```csharp
 private void OnNpcTarget(List`1 entities, Single rangeFraction) {  }
 ```
 
 #### `OnNpcTarget`
 Notifies when `HumanNPC.GetBestTarget` runs (`OnNpcTarget`).
-```c#
+```csharp
 private void OnNpcTarget() {  }
 ```
 
 #### `OnNpcTargetSense`
 Intercepts/can cancel `Rust.Ai.SimpleAIMemory.SetKnown` runs (`OnNpcTargetSense`).
-```c#
+```csharp
 private object? OnNpcTargetSense(BaseEntity ent, BaseEntity owner, AIBrainSenses brainSenses) { return null; }
 ```
 
 #### `OnScientistInitialized`
 Notifies when `BradleyAPC.InitScientist` runs (`OnScientistInitialized`).
-```c#
+```csharp
 private void OnScientistInitialized(ScientistNPC scientist, Vector3 spawnPos, BasePlayer triggerPlayer, Boolean roadSpawned, Boolean startChasing) {  }
 ```
 
 #### `OnScientistRecalled`
 Notifies when `BradleyAPC.OnScientistMounted` runs (`OnScientistRecalled`).
-```c#
+```csharp
 private void OnScientistRecalled(ScientistNPC scientist) {  }
 ```
 
@@ -3371,25 +3371,25 @@ private void OnScientistRecalled(ScientistNPC scientist) {  }
 
 #### `OnFrankensteinPetSleep`
 Intercepts/can cancel `FrankensteinTable.SleepFrankenstein` runs (`OnFrankensteinPetSleep`).
-```c#
+```csharp
 private object? OnFrankensteinPetSleep(BasePlayer owner) { return null; }
 ```
 
 #### `OnFrankensteinPetWake`
 Intercepts/can cancel `FrankensteinTable.WakeFrankenstein` runs (`OnFrankensteinPetWake`).
-```c#
+```csharp
 private object? OnFrankensteinPetWake(BasePlayer owner) { return null; }
 ```
 
 #### `OnSleepFrankenstein`
 Intercepts/can cancel `FrankensteinTable.SleepFrankenstein` runs (`OnSleepFrankenstein`).
-```c#
+```csharp
 private object? OnSleepFrankenstein(BasePlayer owner) { return null; }
 ```
 
 #### `OnWakeFrankenstein`
 Intercepts/can cancel `FrankensteinTable.WakeFrankenstein` runs (`OnWakeFrankenstein`).
-```c#
+```csharp
 private object? OnWakeFrankenstein(BasePlayer owner) { return null; }
 ```
 
@@ -3397,61 +3397,61 @@ private object? OnWakeFrankenstein(BasePlayer owner) { return null; }
 
 #### `CanReceiveCall`
 Intercepts/can cancel `PhoneController.CanReceiveCall` runs (`CanReceiveCall`).
-```c#
+```csharp
 private object? CanReceiveCall() { return null; }
 ```
 
 #### `OnPhoneAnswer`
 Intercepts/can cancel `PhoneController.AnswerPhone` runs (`OnPhoneAnswer`).
-```c#
+```csharp
 private object? OnPhoneAnswer(RPCMessage msg) { return null; }
 ```
 
 #### `OnPhoneAnswered`
 Notifies when `PhoneController.AnswerPhone` runs (`OnPhoneAnswered`).
-```c#
+```csharp
 private void OnPhoneAnswered(RPCMessage msg) {  }
 ```
 
 #### `OnPhoneCallStart`
 Intercepts/can cancel `PhoneController.BeginCall` runs (`OnPhoneCallStart`).
-```c#
+```csharp
 private object? OnPhoneCallStart() { return null; }
 ```
 
 #### `OnPhoneCallStarted`
 Notifies when `PhoneController.BeginCall` runs (`OnPhoneCallStarted`).
-```c#
+```csharp
 private void OnPhoneCallStarted() {  }
 ```
 
 #### `OnPhoneDial`
 Intercepts/can cancel `PhoneController.CallPhone` runs (`OnPhoneDial`).
-```c#
+```csharp
 private object? OnPhoneDial(Int32 number) { return null; }
 ```
 
 #### `OnPhoneDialFail`
 Intercepts/can cancel `PhoneController.OnDialFailed` runs (`OnPhoneDialFail`).
-```c#
+```csharp
 private object? OnPhoneDialFail(DialFailReason reason) { return null; }
 ```
 
 #### `OnPhoneDialFailed`
 Notifies when `PhoneController.OnDialFailed` runs (`OnPhoneDialFailed`).
-```c#
+```csharp
 private void OnPhoneDialFailed(DialFailReason reason) {  }
 ```
 
 #### `OnPhoneDialTimedOut`
 Notifies when `PhoneController.TimeOutDialing` runs (`OnPhoneDialTimedOut`).
-```c#
+```csharp
 private void OnPhoneDialTimedOut() {  }
 ```
 
 #### `OnPhoneDialTimeout`
 Intercepts/can cancel `PhoneController.TimeOutDialing` runs (`OnPhoneDialTimeout`).
-```c#
+```csharp
 private object? OnPhoneDialTimeout() { return null; }
 ```
 
@@ -3459,1093 +3459,1093 @@ private object? OnPhoneDialTimeout() { return null; }
 
 #### `CanAssignBed`
 Intercepts/can cancel `SleepingBag.AssignToFriend` runs (`CanAssignBed`).
-```c#
+```csharp
 private object? CanAssignBed(RPCMessage msg) { return null; }
 ```
 
 #### `CanBeSplashed`
 Intercepts/can cancel `BasePlayer.WantsSplash` runs (`CanBeSplashed`).
-```c#
+```csharp
 private object? CanBeSplashed(ItemDefinition splashType, Int32 amount) { return null; }
 ```
 
 #### `CanBeTargeted`
 Intercepts/can cancel `AutoTurret.ObjectVisible` runs (`CanBeTargeted`).
-```c#
+```csharp
 private object? CanBeTargeted(BaseCombatEntity obj) { return null; }
 ```
 
 #### `CanBeTargeted`
 Intercepts/can cancel `HelicopterTurret.InFiringArc` runs (`CanBeTargeted`).
-```c#
+```csharp
 private object? CanBeTargeted(BaseCombatEntity potentialtarget) { return null; }
 ```
 
 #### `CanBeTargeted`
 Notifies when `FlameTurret.CheckTrigger` runs (`CanBeTargeted`).
-```c#
+```csharp
 private void CanBeTargeted() {  }
 ```
 
 #### `CanBeTargeted`
 Notifies when `GunTrap.CheckTrigger` runs (`CanBeTargeted`).
-```c#
+```csharp
 private void CanBeTargeted() {  }
 ```
 
 #### `CanBeTargeted`
 Notifies when `FlameTurret.CheckTrigger` runs (`CanBeTargeted`).
-```c#
+```csharp
 private void CanBeTargeted() {  }
 ```
 
 #### `CanBeTargeted`
 Notifies when `GunTrap.CheckTrigger` runs (`CanBeTargeted`).
-```c#
+```csharp
 private void CanBeTargeted() {  }
 ```
 
 #### `CanBeTargeted`
 Notifies when `GunTrap.CheckTrigger` runs (`CanBeTargeted`).
-```c#
+```csharp
 private void CanBeTargeted() {  }
 ```
 
 #### `CanBeWounded`
 Intercepts/can cancel `BasePlayer.EligibleForWounding` runs (`CanBeWounded`).
-```c#
+```csharp
 private object? CanBeWounded(HitInfo info) { return null; }
 ```
 
 #### `CanBypassQueue`
 Intercepts/can cancel `ConnectionQueue.CanJumpQueue` runs (`CanBypassQueue`).
-```c#
+```csharp
 private object? CanBypassQueue(Connection connection) { return null; }
 ```
 
 #### `CanChangeCode`
 Intercepts/can cancel `CodeLock.RPC_ChangeCode` runs (`CanChangeCode`).
-```c#
+```csharp
 private object? CanChangeCode(RPCMessage rpc) { return null; }
 ```
 
 #### `CanDismountEntity`
 Intercepts/can cancel `BaseMountable.DismountPlayer` runs (`CanDismountEntity`).
-```c#
+```csharp
 private object? CanDismountEntity(BasePlayer player, Boolean lite) { return null; }
 ```
 
 #### `CanDropActiveItem`
 Intercepts/can cancel `BasePlayer.ShouldDropActiveItem` runs (`CanDropActiveItem`).
-```c#
+```csharp
 private object? CanDropActiveItem() { return null; }
 ```
 
 #### `CanHackCrate`
 Intercepts/can cancel `HackableLockedCrate.RPC_Hack` runs (`CanHackCrate`).
-```c#
+```csharp
 private object? CanHackCrate(RPCMessage msg) { return null; }
 ```
 
 #### `CanHideStash`
 Intercepts/can cancel `StashContainer.RPC_HideStash` runs (`CanHideStash`).
-```c#
+```csharp
 private object? CanHideStash(RPCMessage rpc) { return null; }
 ```
 
 #### `CanLock`
 Intercepts/can cancel `CodeLock.TryLock` runs (`CanLock`).
-```c#
+```csharp
 private object? CanLock(RPCMessage rpc) { return null; }
 ```
 
 #### `CanLock`
 Intercepts/can cancel `KeyLock.Lock` runs (`CanLock`).
-```c#
+```csharp
 private object? CanLock(BasePlayer player) { return null; }
 ```
 
 #### `CanLootEntity`
 Intercepts/can cancel `LootableCorpse.RPC_LootCorpse` runs (`CanLootEntity`).
-```c#
+```csharp
 private object? CanLootEntity(RPCMessage rpc) { return null; }
 ```
 
 #### `CanLootEntity`
 Intercepts/can cancel `ResourceContainer.StartLootingContainer` runs (`CanLootEntity`).
-```c#
+```csharp
 private object? CanLootEntity(RPCMessage msg) { return null; }
 ```
 
 #### `CanLootEntity`
 Intercepts/can cancel `DroppedItemContainer.PlayerOpenLoot` runs (`CanLootEntity`).
-```c#
+```csharp
 private object? CanLootEntity(BasePlayer player) { return null; }
 ```
 
 #### `CanLootEntity`
 Intercepts/can cancel `RidableHorse.SERVER_OpenLoot` runs (`CanLootEntity`).
-```c#
+```csharp
 private object? CanLootEntity(RPCMessage rpc) { return null; }
 ```
 
 #### `CanLootEntity`
 Notifies when `StorageContainer.PlayerOpenLoot` runs (`CanLootEntity`).
-```c#
+```csharp
 private void CanLootEntity(BasePlayer player, String panelToOpen, Boolean doPositionChecks) {  }
 ```
 
 #### `CanLootEntity`
 Notifies when `ContainerIOEntity.PlayerOpenLoot` runs (`CanLootEntity`).
-```c#
+```csharp
 private void CanLootEntity(BasePlayer player, String panelToOpen, Boolean doPositionChecks) {  }
 ```
 
 #### `CanLootEntity`
 Notifies when `IndustrialCrafter.PlayerOpenLoot` runs (`CanLootEntity`).
-```c#
+```csharp
 private void CanLootEntity(BasePlayer player, String panelToOpen, Boolean doPositionChecks) {  }
 ```
 
 #### `CanLootPlayer`
 Intercepts/can cancel `BasePlayer.CanBeLooted` runs (`CanLootPlayer`).
-```c#
+```csharp
 private object? CanLootPlayer(BasePlayer player) { return null; }
 ```
 
 #### `CanMountEntity`
 Intercepts/can cancel `BaseMountable.MountPlayer` runs (`CanMountEntity`).
-```c#
+```csharp
 private object? CanMountEntity(BasePlayer player) { return null; }
 ```
 
 #### `CanNetworkTo`
 Intercepts/can cancel `BasePlayer.ShouldNetworkTo` runs (`CanNetworkTo`).
-```c#
+```csharp
 private object? CanNetworkTo(BasePlayer player) { return null; }
 ```
 
 #### `CanPickupEntity`
 Intercepts/can cancel `BaseCombatEntity.CanCompletePickup` runs (`CanPickupEntity`).
-```c#
+```csharp
 private object? CanPickupEntity(BasePlayer player) { return null; }
 ```
 
 #### `CanPickupLock`
 Intercepts/can cancel `BaseLock.RPC_TakeLock` runs (`CanPickupLock`).
-```c#
+```csharp
 private object? CanPickupLock(RPCMessage rpc) { return null; }
 ```
 
 #### `CanRagdollDismount`
 Intercepts/can cancel `BaseRagdoll.AllowPlayerInstigatedDismount` runs (`CanRagdollDismount`).
-```c#
+```csharp
 private object? CanRagdollDismount(BasePlayer player) { return null; }
 ```
 
 #### `CanRenameBed`
 Intercepts/can cancel `SleepingBag.Rename` runs (`CanRenameBed`).
-```c#
+```csharp
 private object? CanRenameBed(RPCMessage msg) { return null; }
 ```
 
 #### `CanResearchItem`
 Intercepts/can cancel `ResearchTable.DoResearch` runs (`CanResearchItem`).
-```c#
+```csharp
 private object? CanResearchItem(RPCMessage msg) { return null; }
 ```
 
 #### `CanSetBedPublic`
 Intercepts/can cancel `SleepingBag.RPC_MakePublic` runs (`CanSetBedPublic`).
-```c#
+```csharp
 private object? CanSetBedPublic(RPCMessage msg) { return null; }
 ```
 
 #### `CanSetRelationship`
 Intercepts/can cancel `RelationshipManager.SetRelationship` runs (`CanSetRelationship`).
-```c#
+```csharp
 private object? CanSetRelationship(BasePlayer player, BasePlayer otherPlayer, RelationshipType type, Int32 weight, Boolean sendImmediate) { return null; }
 ```
 
 #### `CanSpectateTarget`
 Intercepts/can cancel `BasePlayer.UpdateSpectateTarget` runs (`CanSpectateTarget`).
-```c#
+```csharp
 private object? CanSpectateTarget(String strName, Boolean invalidateIfNone, Boolean announce) { return null; }
 ```
 
 #### `CanStartTattooSession`
 Intercepts/can cancel `BasePlayer.StartTattooSession` runs (`CanStartTattooSession`).
-```c#
+```csharp
 private object? CanStartTattooSession(BasePlayer artist) { return null; }
 ```
 
 #### `CanSwapToSeat`
 Intercepts/can cancel `BaseMountable.CanSwapToThis` runs (`CanSwapToSeat`).
-```c#
+```csharp
 private object? CanSwapToSeat(BasePlayer player) { return null; }
 ```
 
 #### `CanSwapToSeat`
 Intercepts/can cancel `ModularCarSeat.CanSwapToThis` runs (`CanSwapToSeat`).
-```c#
+```csharp
 private object? CanSwapToSeat(BasePlayer player) { return null; }
 ```
 
 #### `CanTakeCutting`
 Intercepts/can cancel `GrowableEntity.TakeClones` runs (`CanTakeCutting`).
-```c#
+```csharp
 private object? CanTakeCutting(BasePlayer player) { return null; }
 ```
 
 #### `CanUnlock`
 Intercepts/can cancel `CodeLock.TryUnlock` runs (`CanUnlock`).
-```c#
+```csharp
 private object? CanUnlock(RPCMessage rpc) { return null; }
 ```
 
 #### `CanUnlock`
 Intercepts/can cancel `KeyLock.RPC_Unlock` runs (`CanUnlock`).
-```c#
+```csharp
 private object? CanUnlock(RPCMessage rpc) { return null; }
 ```
 
 #### `CanUnlock`
 Intercepts/can cancel `ModularCarCodeLock.TryOpenWithCode` runs (`CanUnlock`).
-```c#
+```csharp
 private object? CanUnlock(BasePlayer player, String codeEntered) { return null; }
 ```
 
 #### `CanUpdateSign`
 Intercepts/can cancel `Signage.CanUpdateSign` runs (`CanUpdateSign`).
-```c#
+```csharp
 private object? CanUpdateSign(BasePlayer player) { return null; }
 ```
 
 #### `CanUpdateSign`
 Intercepts/can cancel `PhotoFrame.CanUpdateSign` runs (`CanUpdateSign`).
-```c#
+```csharp
 private object? CanUpdateSign(BasePlayer player) { return null; }
 ```
 
 #### `CanUpdateSign`
 Intercepts/can cancel `CarvablePumpkin.CanUpdateSign` runs (`CanUpdateSign`).
-```c#
+```csharp
 private object? CanUpdateSign(BasePlayer player) { return null; }
 ```
 
 #### `CanUseGesture`
 Intercepts/can cancel `GestureConfig.IsOwnedBy` runs (`CanUseGesture`).
-```c#
+```csharp
 private object? CanUseGesture(BasePlayer player, Boolean allowCinematic) { return null; }
 ```
 
 #### `CanUseHBHFSensor`
 Intercepts/can cancel `HBHFSensor.CanUse` runs (`CanUseHBHFSensor`).
-```c#
+```csharp
 private object? CanUseHBHFSensor(BasePlayer player) { return null; }
 ```
 
 #### `CanUseLockedEntity`
 Intercepts/can cancel `CodeLock.OnTryToOpen` runs (`CanUseLockedEntity`).
-```c#
+```csharp
 private object? CanUseLockedEntity(BasePlayer player) { return null; }
 ```
 
 #### `CanUseLockedEntity`
 Intercepts/can cancel `CodeLock.OnTryToClose` runs (`CanUseLockedEntity`).
-```c#
+```csharp
 private object? CanUseLockedEntity(BasePlayer player) { return null; }
 ```
 
 #### `CanUseLockedEntity`
 Intercepts/can cancel `KeyLock.OnTryToClose` runs (`CanUseLockedEntity`).
-```c#
+```csharp
 private object? CanUseLockedEntity(BasePlayer player) { return null; }
 ```
 
 #### `CanUseLockedEntity`
 Intercepts/can cancel `KeyLock.OnTryToOpen` runs (`CanUseLockedEntity`).
-```c#
+```csharp
 private object? CanUseLockedEntity(BasePlayer player) { return null; }
 ```
 
 #### `CanUseMailbox`
 Intercepts/can cancel `Mailbox.PlayerIsOwner` runs (`CanUseMailbox`).
-```c#
+```csharp
 private object? CanUseMailbox(BasePlayer player) { return null; }
 ```
 
 #### `CanUseWires`
 Intercepts/can cancel `WireTool.CanPlayerUseWires` runs (`CanUseWires`).
-```c#
+```csharp
 private object? CanUseWires(BasePlayer player, Boolean cached, Single cacheDuration, IOEntity targetIoEnt) { return null; }
 ```
 
 #### `ICanPickupEntity`
 Intercepts/can cancel `DoorCloser.RPC_Take` runs (`ICanPickupEntity`).
-```c#
+```csharp
 private object? ICanPickupEntity(RPCMessage rpc) { return null; }
 ```
 
 #### `ICanPickupEntity`
 Intercepts/can cancel `RFTimedExplosive.Pickup` runs (`ICanPickupEntity`).
-```c#
+```csharp
 private object? ICanPickupEntity(RPCMessage msg) { return null; }
 ```
 
 #### `IOnBasePlayerAttacked`
 Intercepts/can cancel `BasePlayer.OnAttacked` runs (`IOnBasePlayerAttacked`).
-```c#
+```csharp
 private object? IOnBasePlayerAttacked(HitInfo info) { return null; }
 ```
 
 #### `IOnBasePlayerHurt`
 Intercepts/can cancel `BasePlayer.Hurt` runs (`IOnBasePlayerHurt`).
-```c#
+```csharp
 private object? IOnBasePlayerHurt(HitInfo info) { return null; }
 ```
 
 #### `IOnPlayerBanned`
 Notifies when `ServerMgr.OnValidateAuthTicketResponse` runs (`IOnPlayerBanned`).
-```c#
+```csharp
 private void IOnPlayerBanned(UInt64 SteamId, UInt64 OwnerId, AuthResponse Status) {  }
 ```
 
 #### `IOnPlayerChat`
 Notifies when `ConVar.Chat/<sayAs>d__22.MoveNext` runs (`IOnPlayerChat`).
-```c#
+```csharp
 private void IOnPlayerChat() {  }
 ```
 
 #### `IOnPlayerChat`
 Notifies when `ConVar.Chat/<sayAs>d__22.MoveNext` runs (`IOnPlayerChat`).
-```c#
+```csharp
 private void IOnPlayerChat() {  }
 ```
 
 #### `IOnPlayerChat`
 Notifies when `ConVar.Chat/<sayAs>d__22.MoveNext` runs (`IOnPlayerChat`).
-```c#
+```csharp
 private void IOnPlayerChat() {  }
 ```
 
 #### `IOnPlayerConnected`
 Notifies when `BasePlayer.PlayerInit` runs (`IOnPlayerConnected`).
-```c#
+```csharp
 private void IOnPlayerConnected(Connection c) {  }
 ```
 
 #### `IOnUserApprove`
 Intercepts/can cancel `ConnectionAuth.OnNewConnection` runs (`IOnUserApprove`).
-```c#
+```csharp
 private object? IOnUserApprove(Connection connection) { return null; }
 ```
 
 #### `OnActiveItemChange`
 Intercepts/can cancel `BasePlayer.UpdateActiveItem` runs (`OnActiveItemChange`).
-```c#
+```csharp
 private object? OnActiveItemChange(ItemId itemID) { return null; }
 ```
 
 #### `OnActiveItemChanged`
 Notifies when `BasePlayer.UpdateActiveItem` runs (`OnActiveItemChanged`).
-```c#
+```csharp
 private void OnActiveItemChanged(ItemId itemID) {  }
 ```
 
 #### `OnActiveTelephoneUpdated`
 Notifies when `BasePlayer.SetActiveTelephone` runs (`OnActiveTelephoneUpdated`).
-```c#
+```csharp
 private void OnActiveTelephoneUpdated(PhoneController t) {  }
 ```
 
 #### `OnCentralizedBanCheck`
 Notifies when `Auth_CentralizedBans/<Run>d__0.MoveNext` runs (`OnCentralizedBanCheck`).
-```c#
+```csharp
 private void OnCentralizedBanCheck() {  }
 ```
 
 #### `OnClientAuth`
 Notifies when `ServerMgr.OnGiveUserInformation` runs (`OnClientAuth`).
-```c#
+```csharp
 private void OnClientAuth(Message packet) {  }
 ```
 
 #### `OnClientCommand`
 Intercepts/can cancel `ConsoleNetwork.OnClientCommand` runs (`OnClientCommand`).
-```c#
+```csharp
 private object? OnClientCommand(Message packet) { return null; }
 ```
 
 #### `OnClientDisconnect`
 Notifies when `ServerMgr.ReadDisconnectReason` runs (`OnClientDisconnect`).
-```c#
+```csharp
 private void OnClientDisconnect(Message packet) {  }
 ```
 
 #### `OnClientProjectileEffectCreate`
 Intercepts/can cancel `BaseProjectile.CreateProjectileEffectClientside` runs (`OnClientProjectileEffectCreate`).
-```c#
+```csharp
 private object? OnClientProjectileEffectCreate(String prefabName, Vector3 pos, Vector3 velocity, Int32 seed, Connection sourceConnection, Boolean silenced, Boolean forceClientsideEffects, List`1 targets, Single distanceOverride) { return null; }
 ```
 
 #### `OnClothingItemChanged`
 Notifies when `PlayerInventory.OnClothingChanged` runs (`OnClothingItemChanged`).
-```c#
+```csharp
 private void OnClothingItemChanged(Item item, Boolean bAdded, BasePlayer sourcePlayer) {  }
 ```
 
 #### `OnCuttingTake`
 Notifies when `GrowableEntity.TakeClones` runs (`OnCuttingTake`).
-```c#
+```csharp
 private void OnCuttingTake(BasePlayer player) {  }
 ```
 
 #### `OnCuttingTake`
 Notifies when `GrowableEntity.TakeClones` runs (`OnCuttingTake`).
-```c#
+```csharp
 private void OnCuttingTake(BasePlayer player) {  }
 ```
 
 #### `OnCuttingTaken`
 Notifies when `GrowableEntity.TakeClones` runs (`OnCuttingTaken`).
-```c#
+```csharp
 private void OnCuttingTaken(BasePlayer player) {  }
 ```
 
 #### `OnDefaultItemsReceive`
 Intercepts/can cancel `PlayerInventory.GiveDefaultItems` runs (`OnDefaultItemsReceive`).
-```c#
+```csharp
 private object? OnDefaultItemsReceive() { return null; }
 ```
 
 #### `OnDefaultItemsReceived`
 Notifies when `PlayerInventory.GiveDefaultItems` runs (`OnDefaultItemsReceived`).
-```c#
+```csharp
 private void OnDefaultItemsReceived() {  }
 ```
 
 #### `OnDemoRecordingStart`
 Intercepts/can cancel `BasePlayer.StartServerDemoRecording` runs (`OnDemoRecordingStart`).
-```c#
+```csharp
 private object? OnDemoRecordingStart() { return null; }
 ```
 
 #### `OnDemoRecordingStarted`
 Notifies when `BasePlayer.StartServerDemoRecording` runs (`OnDemoRecordingStarted`).
-```c#
+```csharp
 private void OnDemoRecordingStarted() {  }
 ```
 
 #### `OnDemoRecordingStop`
 Intercepts/can cancel `BasePlayer.StopServerDemoRecording` runs (`OnDemoRecordingStop`).
-```c#
+```csharp
 private object? OnDemoRecordingStop() { return null; }
 ```
 
 #### `OnDemoRecordingStopped`
 Notifies when `BasePlayer.StopServerDemoRecording` runs (`OnDemoRecordingStopped`).
-```c#
+```csharp
 private void OnDemoRecordingStopped() {  }
 ```
 
 #### `OnEntityMounted`
 Notifies when `BaseMountable.MountPlayer` runs (`OnEntityMounted`).
-```c#
+```csharp
 private void OnEntityMounted(BasePlayer player) {  }
 ```
 
 #### `OnEyePosValidate`
 Intercepts/can cancel `AttackEntity.ValidateEyePos` runs (`OnEyePosValidate`).
-```c#
+```csharp
 private object? OnEyePosValidate(BasePlayer player, Vector3 eyePos, Boolean checkLineOfSight) { return null; }
 ```
 
 #### `OnFeedbackReported`
 Notifies when `BasePlayer/<OnFeedbackReport>d__829.MoveNext` runs (`OnFeedbackReported`).
-```c#
+```csharp
 private void OnFeedbackReported() {  }
 ```
 
 #### `OnFindSpawnPoint`
 Intercepts/can cancel `ServerMgr.FindSpawnPoint` runs (`OnFindSpawnPoint`).
-```c#
+```csharp
 private object? OnFindSpawnPoint(BasePlayer forPlayer, UInt64 teamId) { return null; }
 ```
 
 #### `OnFogOfWarCleared`
 Notifies when `BasePlayer.ServerClearFog` runs (`OnFogOfWarCleared`).
-```c#
+```csharp
 private void OnFogOfWarCleared(Boolean mainland, Boolean deepSea) {  }
 ```
 
 #### `OnFogOfWarImageUpdate`
 Intercepts/can cancel `BasePlayer.FogImageUpdate` runs (`OnFogOfWarImageUpdate`).
-```c#
+```csharp
 private object? OnFogOfWarImageUpdate(RPCMessage msg) { return null; }
 ```
 
 #### `OnFogOfWarStale`
 Notifies when `BasePlayer.OnFogOfWarStale` runs (`OnFogOfWarStale`).
-```c#
+```csharp
 private void OnFogOfWarStale() {  }
 ```
 
 #### `OnInventoryNetworkUpdate`
 Intercepts/can cancel `PlayerInventory.SendUpdatedInventoryInternal` runs (`OnInventoryNetworkUpdate`).
-```c#
+```csharp
 private object? OnInventoryNetworkUpdate(Type type, ItemContainer container, NetworkInventoryMode mode) { return null; }
 ```
 
 #### `OnLootEntity`
 Notifies when `PlayerLoot.StartLootingEntity` runs (`OnLootEntity`).
-```c#
+```csharp
 private void OnLootEntity(BaseEntity targetEntity, Boolean doPositionChecks) {  }
 ```
 
 #### `OnLootEntityEnd`
 Notifies when `LootableCorpse.PlayerStoppedLooting` runs (`OnLootEntityEnd`).
-```c#
+```csharp
 private void OnLootEntityEnd(BasePlayer player) {  }
 ```
 
 #### `OnLootEntityEnd`
 Notifies when `StorageContainer.PlayerStoppedLooting` runs (`OnLootEntityEnd`).
-```c#
+```csharp
 private void OnLootEntityEnd(BasePlayer player) {  }
 ```
 
 #### `OnLootEntityEnd`
 Notifies when `ContainerIOEntity.PlayerStoppedLooting` runs (`OnLootEntityEnd`).
-```c#
+```csharp
 private void OnLootEntityEnd(BasePlayer player) {  }
 ```
 
 #### `OnLootEntityEnd`
 Notifies when `DroppedItemContainer.PlayerStoppedLooting` runs (`OnLootEntityEnd`).
-```c#
+```csharp
 private void OnLootEntityEnd(BasePlayer player) {  }
 ```
 
 #### `OnLootEntityEnd`
 Notifies when `ItemBasedFlowRestrictor.PlayerStoppedLooting` runs (`OnLootEntityEnd`).
-```c#
+```csharp
 private void OnLootEntityEnd(BasePlayer player) {  }
 ```
 
 #### `OnLootItem`
 Notifies when `PlayerLoot.StartLootingItem` runs (`OnLootItem`).
-```c#
+```csharp
 private void OnLootItem(Item item) {  }
 ```
 
 #### `OnLootNetworkUpdate`
 Intercepts/can cancel `PlayerLoot.SendUpdate` runs (`OnLootNetworkUpdate`).
-```c#
+```csharp
 private object? OnLootNetworkUpdate() { return null; }
 ```
 
 #### `OnLootPlayer`
 Notifies when `BasePlayer.RPC_LootPlayer` runs (`OnLootPlayer`).
-```c#
+```csharp
 private void OnLootPlayer(RPCMessage msg) {  }
 ```
 
 #### `OnMapMarkerAdd`
 Notifies when `BasePlayer.Server_AddMarker` runs (`OnMapMarkerAdd`).
-```c#
+```csharp
 private void OnMapMarkerAdd(RPCMessage msg) {  }
 ```
 
 #### `OnMapMarkerAdd`
 Notifies when `BasePlayer.Server_AddMarker` runs (`OnMapMarkerAdd`).
-```c#
+```csharp
 private void OnMapMarkerAdd(RPCMessage msg) {  }
 ```
 
 #### `OnMapMarkerAdded`
 Notifies when `BasePlayer.Server_AddMarker` runs (`OnMapMarkerAdded`).
-```c#
+```csharp
 private void OnMapMarkerAdded(RPCMessage msg) {  }
 ```
 
 #### `OnMapMarkerRemove`
 Intercepts/can cancel `BasePlayer.Server_RemovePointOfInterest` runs (`OnMapMarkerRemove`).
-```c#
+```csharp
 private object? OnMapMarkerRemove(RPCMessage msg) { return null; }
 ```
 
 #### `OnMapMarkersClear`
 Intercepts/can cancel `BasePlayer.Server_ClearMapMarkers` runs (`OnMapMarkersClear`).
-```c#
+```csharp
 private object? OnMapMarkersClear(RPCMessage msg) { return null; }
 ```
 
 #### `OnMapMarkersCleared`
 Notifies when `BasePlayer.Server_ClearMapMarkers` runs (`OnMapMarkersCleared`).
-```c#
+```csharp
 private void OnMapMarkersCleared(RPCMessage msg) {  }
 ```
 
 #### `OnMeleeAttack`
 Intercepts/can cancel `BaseMelee.PlayerAttack` runs (`OnMeleeAttack`).
-```c#
+```csharp
 private object? OnMeleeAttack(RPCMessage msg) { return null; }
 ```
 
 #### `OnMetalDetectorFlagRequest`
 Notifies when `BaseMetalDetector.RPC_RequestFlag` runs (`OnMetalDetectorFlagRequest`).
-```c#
+```csharp
 private void OnMetalDetectorFlagRequest(RPCMessage rpc) {  }
 ```
 
 #### `OnPayForPlacement`
 Intercepts/can cancel `Planner.PayForPlacement` runs (`OnPayForPlacement`).
-```c#
+```csharp
 private object? OnPayForPlacement(BasePlayer player, Construction component) { return null; }
 ```
 
 #### `OnPayForPlacement`
 Intercepts/can cancel `WallpaperPlanner.PayForPlacement` runs (`OnPayForPlacement`).
-```c#
+```csharp
 private object? OnPayForPlacement(BasePlayer player, Construction component) { return null; }
 ```
 
 #### `OnPayForUpgrade`
 Intercepts/can cancel `BuildingBlock.PayForUpgrade` runs (`OnPayForUpgrade`).
-```c#
+```csharp
 private object? OnPayForUpgrade(ConstructionGrade g, BasePlayer player) { return null; }
 ```
 
 #### `OnPlayerActiveShieldDrop`
 Intercepts/can cancel `PlayerBelt.DropActive` runs (`OnPlayerActiveShieldDrop`).
-```c#
+```csharp
 private object? OnPlayerActiveShieldDrop(Vector3 position, Vector3 velocity) { return null; }
 ```
 
 #### `OnPlayerAddModifiers`
 Notifies when `ItemModConsume.DoAction` runs (`OnPlayerAddModifiers`).
-```c#
+```csharp
 private void OnPlayerAddModifiers(Item item, BasePlayer player) {  }
 ```
 
 #### `OnPlayerAssist`
 Intercepts/can cancel `BasePlayer.RPC_Assist` runs (`OnPlayerAssist`).
-```c#
+```csharp
 private object? OnPlayerAssist(RPCMessage msg) { return null; }
 ```
 
 #### `OnPlayerAttack`
 Notifies when `BaseMelee.DoAttackShared` runs (`OnPlayerAttack`).
-```c#
+```csharp
 private void OnPlayerAttack(HitInfo info) {  }
 ```
 
 #### `OnPlayerAttack`
 Notifies when `BasePlayer.OnProjectileAttack` runs (`OnPlayerAttack`).
-```c#
+```csharp
 private void OnPlayerAttack(RPCMessage msg) {  }
 ```
 
 #### `OnPlayerBanned`
 Notifies when `EACServer.OnClientActionRequired` runs (`OnPlayerBanned`).
-```c#
+```csharp
 private void OnPlayerBanned(OnClientActionRequiredCallbackInfo& data) {  }
 ```
 
 #### `OnPlayerColliderEnable`
 Intercepts/can cancel `BasePlayer.EnablePlayerCollider` runs (`OnPlayerColliderEnable`).
-```c#
+```csharp
 private object? OnPlayerColliderEnable() { return null; }
 ```
 
 #### `OnPlayerCorpseSpawn`
 Notifies when `BasePlayer.CreateCorpse` runs (`OnPlayerCorpseSpawn`).
-```c#
+```csharp
 private void OnPlayerCorpseSpawn(PlayerFlags flagsOnDeath, Vector3 posOnDeath, Quaternion rotOnDeath, List`1 triggersOnDeath, Boolean forceServerSide) {  }
 ```
 
 #### `OnPlayerCorpseSpawned`
 Notifies when `BasePlayer.CreateCorpse` runs (`OnPlayerCorpseSpawned`).
-```c#
+```csharp
 private void OnPlayerCorpseSpawned(PlayerFlags flagsOnDeath, Vector3 posOnDeath, Quaternion rotOnDeath, List`1 triggersOnDeath, Boolean forceServerSide) {  }
 ```
 
 #### `OnPlayerDeath`
 Intercepts/can cancel `BasePlayer.Die` runs (`OnPlayerDeath`).
-```c#
+```csharp
 private object? OnPlayerDeath(HitInfo info) { return null; }
 ```
 
 #### `OnPlayerDig`
 Intercepts/can cancel `BaseDiggableEntity.Dig` runs (`OnPlayerDig`).
-```c#
+```csharp
 private object? OnPlayerDig(BasePlayer player) { return null; }
 ```
 
 #### `OnPlayerDigComplete`
 Intercepts/can cancel `BaseDiggableEntity.OnFullyDug` runs (`OnPlayerDigComplete`).
-```c#
+```csharp
 private object? OnPlayerDigComplete(BasePlayer player) { return null; }
 ```
 
 #### `OnPlayerDigComplete`
 Intercepts/can cancel `MetalDetectorFlag.OnFullyDug` runs (`OnPlayerDigComplete`).
-```c#
+```csharp
 private object? OnPlayerDigComplete(BasePlayer player) { return null; }
 ```
 
 #### `OnPlayerDisconnected`
 Notifies when `ServerMgr.OnDisconnected` runs (`OnPlayerDisconnected`).
-```c#
+```csharp
 private void OnPlayerDisconnected(String strReason, Connection connection) {  }
 ```
 
 #### `OnPlayerDismountFailed`
 Notifies when `BaseMountable.RPC_WantsDismount` runs (`OnPlayerDismountFailed`).
-```c#
+```csharp
 private void OnPlayerDismountFailed(RPCMessage msg) {  }
 ```
 
 #### `OnPlayerDrink`
 Intercepts/can cancel `LiquidContainer.SVDrink` runs (`OnPlayerDrink`).
-```c#
+```csharp
 private object? OnPlayerDrink(RPCMessage rpc) { return null; }
 ```
 
 #### `OnPlayerDropActiveItem`
 Intercepts/can cancel `PlayerBelt.DropActive` runs (`OnPlayerDropActiveItem`).
-```c#
+```csharp
 private object? OnPlayerDropActiveItem(Vector3 position, Vector3 velocity) { return null; }
 ```
 
 #### `OnPlayerHandcuff`
 Intercepts/can cancel `Handcuffs.SV_HandcuffVictim` runs (`OnPlayerHandcuff`).
-```c#
+```csharp
 private object? OnPlayerHandcuff(BasePlayer victim, BasePlayer handcuffer) { return null; }
 ```
 
 #### `OnPlayerHandcuffed`
 Notifies when `Handcuffs.SV_HandcuffVictim` runs (`OnPlayerHandcuffed`).
-```c#
+```csharp
 private void OnPlayerHandcuffed(BasePlayer victim, BasePlayer handcuffer) {  }
 ```
 
 #### `OnPlayerHealthChange`
 Intercepts/can cancel `BasePlayer.OnHealthChanged` runs (`OnPlayerHealthChange`).
-```c#
+```csharp
 private object? OnPlayerHealthChange(Single oldvalue, Single newvalue) { return null; }
 ```
 
 #### `OnPlayerInput`
 Intercepts/can cancel `BasePlayer.OnReceiveTick` runs (`OnPlayerInput`).
-```c#
+```csharp
 private object? OnPlayerInput(PlayerTick msg, Boolean wasPlayerStalled) { return null; }
 ```
 
 #### `OnPlayerKeepAlive`
 Intercepts/can cancel `BasePlayer.RPC_KeepAlive` runs (`OnPlayerKeepAlive`).
-```c#
+```csharp
 private object? OnPlayerKeepAlive(RPCMessage msg) { return null; }
 ```
 
 #### `OnPlayerKicked`
 Notifies when `BasePlayer.Kick` runs (`OnPlayerKicked`).
-```c#
+```csharp
 private void OnPlayerKicked(String reason, Boolean reserveSlot) {  }
 ```
 
 #### `OnPlayerKicked`
 Notifies when `EACServer.OnClientActionRequired` runs (`OnPlayerKicked`).
-```c#
+```csharp
 private void OnPlayerKicked(OnClientActionRequiredCallbackInfo& data) {  }
 ```
 
 #### `OnPlayerLand`
 Intercepts/can cancel `BasePlayer.ApplyFallDamageFromVelocity` runs (`OnPlayerLand`).
-```c#
+```csharp
 private object? OnPlayerLand(Single velocity) { return null; }
 ```
 
 #### `OnPlayerLanded`
 Notifies when `BasePlayer.ApplyFallDamageFromVelocity` runs (`OnPlayerLanded`).
-```c#
+```csharp
 private void OnPlayerLanded(Single velocity) {  }
 ```
 
 #### `OnPlayerLootEnd`
 Notifies when `PlayerLoot.Clear` runs (`OnPlayerLootEnd`).
-```c#
+```csharp
 private void OnPlayerLootEnd() {  }
 ```
 
 #### `OnPlayerMarkersSend`
 Notifies when `BasePlayer.SendMarkersToClient` runs (`OnPlayerMarkersSend`).
-```c#
+```csharp
 private void OnPlayerMarkersSend() {  }
 ```
 
 #### `OnPlayerMetabolize`
 Notifies when `PlayerMetabolism.ServerUpdate` runs (`OnPlayerMetabolize`).
-```c#
+```csharp
 private void OnPlayerMetabolize(BaseCombatEntity ownerEntity, Single delta) {  }
 ```
 
 #### `OnPlayerPingsSend`
 Notifies when `BasePlayer.SendPingsToClient` runs (`OnPlayerPingsSend`).
-```c#
+```csharp
 private void OnPlayerPingsSend() {  }
 ```
 
 #### `OnPlayerRecover`
 Intercepts/can cancel `BasePlayer.RecoverFromWounded` runs (`OnPlayerRecover`).
-```c#
+```csharp
 private object? OnPlayerRecover() { return null; }
 ```
 
 #### `OnPlayerRecovered`
 Notifies when `BasePlayer.RecoverFromWounded` runs (`OnPlayerRecovered`).
-```c#
+```csharp
 private void OnPlayerRecovered() {  }
 ```
 
 #### `OnPlayerReported`
 Notifies when `BasePlayer/<OnPlayerReported>d__828.MoveNext` runs (`OnPlayerReported`).
-```c#
+```csharp
 private void OnPlayerReported() {  }
 ```
 
 #### `OnPlayerRespawn`
 Intercepts/can cancel `BasePlayer.Respawn` runs (`OnPlayerRespawn`).
-```c#
+```csharp
 private object? OnPlayerRespawn() { return null; }
 ```
 
 #### `OnPlayerRespawn`
 Intercepts/can cancel `SleepingBag.SpawnPlayer` runs (`OnPlayerRespawn`).
-```c#
+```csharp
 private object? OnPlayerRespawn(BasePlayer player, NetworkableId sleepingBag) { return null; }
 ```
 
 #### `OnPlayerRespawned`
 Notifies when `BasePlayer.RespawnAt` runs (`OnPlayerRespawned`).
-```c#
+```csharp
 private void OnPlayerRespawned(Vector3 position, Quaternion rotation, BaseEntity spawnPointEntity) {  }
 ```
 
 #### `OnPlayerRevive`
 Intercepts/can cancel `BasePlayer.OnMedicalToolApplied` runs (`OnPlayerRevive`).
-```c#
+```csharp
 private object? OnPlayerRevive(BasePlayer fromPlayer, ItemDefinition itemDef, ItemModConsumable consumable, MedicalTool medicalToolEntity, Boolean canRevive) { return null; }
 ```
 
 #### `OnPlayerSetInfo`
 Notifies when `ServerMgr.ClientReady` runs (`OnPlayerSetInfo`).
-```c#
+```csharp
 private void OnPlayerSetInfo(Message packet) {  }
 ```
 
 #### `OnPlayerSetInfo`
 Notifies when `BasePlayer.SetInfo` runs (`OnPlayerSetInfo`).
-```c#
+```csharp
 private void OnPlayerSetInfo(String key, String val) {  }
 ```
 
 #### `OnPlayerSleep`
 Notifies when `BasePlayer.StartSleeping` runs (`OnPlayerSleep`).
-```c#
+```csharp
 private void OnPlayerSleep() {  }
 ```
 
 #### `OnPlayerSleepEnd`
 Intercepts/can cancel `BasePlayer.EndSleeping` runs (`OnPlayerSleepEnd`).
-```c#
+```csharp
 private object? OnPlayerSleepEnd() { return null; }
 ```
 
 #### `OnPlayerSleepEnded`
 Notifies when `BasePlayer.EndSleeping` runs (`OnPlayerSleepEnded`).
-```c#
+```csharp
 private void OnPlayerSleepEnded() {  }
 ```
 
 #### `OnPlayerSpawn`
 Notifies when `ServerMgr.SpawnNewPlayer` runs (`OnPlayerSpawn`).
-```c#
+```csharp
 private void OnPlayerSpawn(Connection connection) {  }
 ```
 
 #### `OnPlayerSpectate`
 Intercepts/can cancel `BasePlayer.StartSpectating` runs (`OnPlayerSpectate`).
-```c#
+```csharp
 private object? OnPlayerSpectate() { return null; }
 ```
 
 #### `OnPlayerSpectateEnd`
 Intercepts/can cancel `BasePlayer.StopSpectating` runs (`OnPlayerSpectateEnd`).
-```c#
+```csharp
 private object? OnPlayerSpectateEnd() { return null; }
 ```
 
 #### `OnPlayerStudyBlueprint`
 Intercepts/can cancel `ItemModStudyBlueprint.ServerCommand` runs (`OnPlayerStudyBlueprint`).
-```c#
+```csharp
 private object? OnPlayerStudyBlueprint(Item item, String command, BasePlayer player) { return null; }
 ```
 
 #### `OnPlayerTick`
 Intercepts/can cancel `BasePlayer.OnReceiveTick` runs (`OnPlayerTick`).
-```c#
+```csharp
 private object? OnPlayerTick(PlayerTick msg, Boolean wasPlayerStalled) { return null; }
 ```
 
 #### `OnPlayerUnvanish`
 Intercepts/can cancel `ConVar.Debugging.invis` runs (`OnPlayerUnvanish`).
-```c#
+```csharp
 private object? OnPlayerUnvanish(Arg arg) { return null; }
 ```
 
 #### `OnPlayerUnvanished`
 Notifies when `ConVar.Debugging.invis` runs (`OnPlayerUnvanished`).
-```c#
+```csharp
 private void OnPlayerUnvanished(Arg arg) {  }
 ```
 
 #### `OnPlayerUnvanished`
 Notifies when `ConVar.Debugging.invis` runs (`OnPlayerUnvanished`).
-```c#
+```csharp
 private void OnPlayerUnvanished(Arg arg) {  }
 ```
 
 #### `OnPlayerVanish`
 Intercepts/can cancel `ConVar.Debugging.invis` runs (`OnPlayerVanish`).
-```c#
+```csharp
 private object? OnPlayerVanish(Arg arg) { return null; }
 ```
 
 #### `OnPlayerVanished`
 Notifies when `ConVar.Debugging.invis` runs (`OnPlayerVanished`).
-```c#
+```csharp
 private void OnPlayerVanished(Arg arg) {  }
 ```
 
 #### `OnPlayerViolation`
 Intercepts/can cancel `AntiHack.AddViolation` runs (`OnPlayerViolation`).
-```c#
+```csharp
 private object? OnPlayerViolation(BasePlayer ply, AntiHackType type, Single amount, GameObject gameObject) { return null; }
 ```
 
 #### `OnPlayerVoice`
 Intercepts/can cancel `ServerMgr.OnPlayerVoice` runs (`OnPlayerVoice`).
-```c#
+```csharp
 private object? OnPlayerVoice(Message packet) { return null; }
 ```
 
 #### `OnPlayerWantsDismount`
 Intercepts/can cancel `BaseMountable.RPC_WantsDismount` runs (`OnPlayerWantsDismount`).
-```c#
+```csharp
 private object? OnPlayerWantsDismount(RPCMessage msg) { return null; }
 ```
 
 #### `OnPlayerWantsMount`
 Intercepts/can cancel `BaseMountable.WantsMount` runs (`OnPlayerWantsMount`).
-```c#
+```csharp
 private object? OnPlayerWantsMount(BasePlayer player) { return null; }
 ```
 
 #### `OnPlayerWound`
 Intercepts/can cancel `BasePlayer.BecomeWounded` runs (`OnPlayerWound`).
-```c#
+```csharp
 private object? OnPlayerWound(HitInfo info) { return null; }
 ```
 
 #### `OnPortalUse`
 Intercepts/can cancel `BasePortal.UsePortal` runs (`OnPortalUse`).
-```c#
+```csharp
 private object? OnPortalUse(BasePlayer player) { return null; }
 ```
 
 #### `OnPortalUsed`
 Notifies when `BasePortal.UsePortal` runs (`OnPortalUsed`).
-```c#
+```csharp
 private void OnPortalUsed(BasePlayer player) {  }
 ```
 
 #### `OnRequestFlag`
 Notifies when `BaseMetalDetector.RPC_RequestFlag` runs (`OnRequestFlag`).
-```c#
+```csharp
 private void OnRequestFlag(RPCMessage rpc) {  }
 ```
 
 #### `OnRespawnInformationGiven`
 Notifies when `BasePlayer.SendRespawnOptions` runs (`OnRespawnInformationGiven`).
-```c#
+```csharp
 private void OnRespawnInformationGiven() {  }
 ```
 
 #### `OnRunPlayerMetabolism`
 Intercepts/can cancel `PlayerMetabolism.RunMetabolism` runs (`OnRunPlayerMetabolism`).
-```c#
+```csharp
 private object? OnRunPlayerMetabolism(BaseCombatEntity ownerEntity, Single delta) { return null; }
 ```
 
 #### `OnSendMarkersToClient`
 Notifies when `BasePlayer.SendMarkersToClient` runs (`OnSendMarkersToClient`).
-```c#
+```csharp
 private void OnSendMarkersToClient() {  }
 ```
 
 #### `OnSendModelState`
 Notifies when `BasePlayer.SendModelState` runs (`OnSendModelState`).
-```c#
+```csharp
 private void OnSendModelState(Boolean force) {  }
 ```
 
 #### `OnSignalBroadcast`
 Intercepts/can cancel `BaseEntity.SignalBroadcast` runs (`OnSignalBroadcast`).
-```c#
+```csharp
 private object? OnSignalBroadcast(Signal signal, String arg, Connection sourceConnection) { return null; }
 ```
 
 #### `OnSpinWheel`
 Intercepts/can cancel `SpinnerWheel.RPC_Spin` runs (`OnSpinWheel`).
-```c#
+```csharp
 private object? OnSpinWheel(RPCMessage rpc) { return null; }
 ```
 
 #### `OnSteamInventoryUpdated`
 Notifies when `SteamInventory/<UpdateSteamInventory>d__12.MoveNext` runs (`OnSteamInventoryUpdated`).
-```c#
+```csharp
 private void OnSteamInventoryUpdated() {  }
 ```
 
 #### `OnTattooApplied`
 Notifies when `BasePlayer.ApplyTattoo` runs (`OnTattooApplied`).
-```c#
+```csharp
 private void OnTattooApplied(BasePlayer artist, Byte[] headPng, Byte[] bodyPng, Byte[] headOriginal, Byte[] bodyOriginal, Boolean moderate) {  }
 ```
 
 #### `OnThreatLevelUpdate`
 Intercepts/can cancel `BasePlayer.EnsureUpdated` runs (`OnThreatLevelUpdate`).
-```c#
+```csharp
 private object? OnThreatLevelUpdate() { return null; }
 ```
 
 #### `OnTryLootEntity`
 Intercepts/can cancel `RidableHorse2.SERVER_OpenLoot` runs (`OnTryLootEntity`).
-```c#
+```csharp
 private object? OnTryLootEntity(BaseEntity/RPCMessage) { return null; }
 ```
 
 #### `OnWireClear`
 Notifies when `WireTool.AttemptClearSlot` runs (`OnWireClear`).
-```c#
+```csharp
 private void OnWireClear(BaseNetworkable clearEnt, BasePlayer ply, Int32 clearIndex, Boolean isInput) {  }
 ```
 
 #### `OnWireConnect`
 Intercepts/can cancel `WireTool.RPC_MakeConnection` runs (`OnWireConnect`).
-```c#
+```csharp
 private object? OnWireConnect(RPCMessage rpc) { return null; }
 ```
 
@@ -4553,43 +4553,43 @@ private object? OnWireConnect(RPCMessage rpc) { return null; }
 
 #### `OnCatapultFireForce`
 Intercepts/can cancel `Catapult.Fire` runs (`OnCatapultFireForce`).
-```c#
+```csharp
 private object? OnCatapultFireForce(BasePlayer shooter, Single force) { return null; }
 ```
 
 #### `OnMountedWeaponReload`
 Intercepts/can cancel `BaseMountedWeapon.ServerStartReload` runs (`OnMountedWeaponReload`).
-```c#
+```csharp
 private object? OnMountedWeaponReload(BasePlayer player) { return null; }
 ```
 
 #### `OnSiegeWeaponDoorClose`
 Intercepts/can cancel `BatteringRam.RPC_CloseDoor` runs (`OnSiegeWeaponDoorClose`).
-```c#
+```csharp
 private object? OnSiegeWeaponDoorClose(RPCMessage rpc) { return null; }
 ```
 
 #### `OnSiegeWeaponDoorOpen`
 Intercepts/can cancel `BatteringRam.RPC_OpenDoor` runs (`OnSiegeWeaponDoorOpen`).
-```c#
+```csharp
 private object? OnSiegeWeaponDoorOpen(RPCMessage rpc) { return null; }
 ```
 
 #### `OnSiegeWeaponFire`
 Intercepts/can cancel `Catapult.SERVER_WantsFire` runs (`OnSiegeWeaponFire`).
-```c#
+```csharp
 private object? OnSiegeWeaponFire(RPCMessage msg) { return null; }
 ```
 
 #### `OnSiegeWeaponFire`
 Intercepts/can cancel `BatteringRam.SERVER_WantsAttack` runs (`OnSiegeWeaponFire`).
-```c#
+```csharp
 private object? OnSiegeWeaponFire(RPCMessage msg) { return null; }
 ```
 
 #### `OnSiegeWeaponPull`
 Intercepts/can cancel `BaseSiegeWeapon.SERVER_StartPulling` runs (`OnSiegeWeaponPull`).
-```c#
+```csharp
 private object? OnSiegeWeaponPull(RPCMessage msg) { return null; }
 ```
 
@@ -4597,25 +4597,25 @@ private object? OnSiegeWeaponPull(RPCMessage msg) { return null; }
 
 #### `OnConnectionDequeue`
 Intercepts/can cancel `ConnectionQueue.RemoveConnection` runs (`OnConnectionDequeue`).
-```c#
+```csharp
 private object? OnConnectionDequeue(Connection connection) { return null; }
 ```
 
 #### `OnConnectionQueue`
 Intercepts/can cancel `ConnectionQueue.Join` runs (`OnConnectionQueue`).
-```c#
+```csharp
 private object? OnConnectionQueue(Connection connection) { return null; }
 ```
 
 #### `OnQueueCycle`
 Intercepts/can cancel `ConnectionQueue.Cycle` runs (`OnQueueCycle`).
-```c#
+```csharp
 private object? OnQueueCycle(Int32 availableSlots) { return null; }
 ```
 
 #### `OnQueueUpdate`
 Intercepts/can cancel `ConnectionQueue.SendQueueUpdate` runs (`OnQueueUpdate`).
-```c#
+```csharp
 private object? OnQueueUpdate(Connection c, Int32 position) { return null; }
 ```
 
@@ -4623,145 +4623,145 @@ private object? OnQueueUpdate(Connection c, Int32 position) { return null; }
 
 #### `OnBoomboxIsStationValid`
 Notifies when `BoomBox.IsStationValid` runs (`OnBoomboxIsStationValid`).
-```c#
+```csharp
 private void OnBoomboxIsStationValid(String url) {  }
 ```
 
 #### `OnBoomboxPlayToggle`
 Notifies when `BoomBox.ServerTogglePlay` runs (`OnBoomboxPlayToggle`).
-```c#
+```csharp
 private void OnBoomboxPlayToggle(Boolean play) {  }
 ```
 
 #### `OnBoomboxRadioIPUpdate`
 Notifies when `BoomBox.Server_UpdateRadioIP` runs (`OnBoomboxRadioIPUpdate`).
-```c#
+```csharp
 private void OnBoomboxRadioIPUpdate(RPCMessage msg) {  }
 ```
 
 #### `OnBoomboxStationUpdate`
 Intercepts/can cancel `BoomBox.Server_UpdateRadioIP` runs (`OnBoomboxStationUpdate`).
-```c#
+```csharp
 private object? OnBoomboxStationUpdate(RPCMessage msg) { return null; }
 ```
 
 #### `OnBoomboxStationUpdated`
 Notifies when `BoomBox.Server_UpdateRadioIP` runs (`OnBoomboxStationUpdated`).
-```c#
+```csharp
 private void OnBoomboxStationUpdated(RPCMessage msg) {  }
 ```
 
 #### `OnBoomboxStationValidate`
 Intercepts/can cancel `BoomBox.IsStationValid` runs (`OnBoomboxStationValidate`).
-```c#
+```csharp
 private object? OnBoomboxStationValidate(String url) { return null; }
 ```
 
 #### `OnBoomboxToggle`
 Intercepts/can cancel `BoomBox.ServerTogglePlay` runs (`OnBoomboxToggle`).
-```c#
+```csharp
 private object? OnBoomboxToggle(RPCMessage msg, Boolean bypassPower) { return null; }
 ```
 
 #### `OnRfBroadcasterAdd`
 Intercepts/can cancel `RFManager.AddBroadcaster` runs (`OnRfBroadcasterAdd`).
-```c#
+```csharp
 private object? OnRfBroadcasterAdd(Int32 frequency, IRFObject obj) { return null; }
 ```
 
 #### `OnRfBroadcasterAdded`
 Notifies when `RFManager.AddBroadcaster` runs (`OnRfBroadcasterAdded`).
-```c#
+```csharp
 private void OnRfBroadcasterAdded(Int32 frequency, IRFObject obj) {  }
 ```
 
 #### `OnRfBroadcasterRemove`
 Intercepts/can cancel `RFManager.RemoveBroadcaster` runs (`OnRfBroadcasterRemove`).
-```c#
+```csharp
 private object? OnRfBroadcasterRemove(Int32 frequency, IRFObject obj) { return null; }
 ```
 
 #### `OnRfBroadcasterRemoved`
 Notifies when `RFManager.RemoveBroadcaster` runs (`OnRfBroadcasterRemoved`).
-```c#
+```csharp
 private void OnRfBroadcasterRemoved(Int32 frequency, IRFObject obj) {  }
 ```
 
 #### `OnRfFrequencyChange`
 Intercepts/can cancel `RFBroadcaster.ServerSetFrequency` runs (`OnRfFrequencyChange`).
-```c#
+```csharp
 private object? OnRfFrequencyChange(RPCMessage msg) { return null; }
 ```
 
 #### `OnRfFrequencyChange`
 Intercepts/can cancel `RFReceiver.ServerSetFrequency` runs (`OnRfFrequencyChange`).
-```c#
+```csharp
 private object? OnRfFrequencyChange(RPCMessage msg) { return null; }
 ```
 
 #### `OnRfFrequencyChange`
 Intercepts/can cancel `Detonator.ServerSetFrequency` runs (`OnRfFrequencyChange`).
-```c#
+```csharp
 private object? OnRfFrequencyChange(BasePlayer player, Int32 freq) { return null; }
 ```
 
 #### `OnRfFrequencyChange`
 Intercepts/can cancel `PagerEntity.ServerSetFrequency` runs (`OnRfFrequencyChange`).
-```c#
+```csharp
 private object? OnRfFrequencyChange(RPCMessage msg) { return null; }
 ```
 
 #### `OnRfFrequencyChanged`
 Notifies when `RFBroadcaster.ServerSetFrequency` runs (`OnRfFrequencyChanged`).
-```c#
+```csharp
 private void OnRfFrequencyChanged(RPCMessage msg) {  }
 ```
 
 #### `OnRfFrequencyChanged`
 Notifies when `RFReceiver.ServerSetFrequency` runs (`OnRfFrequencyChanged`).
-```c#
+```csharp
 private void OnRfFrequencyChanged(RPCMessage msg) {  }
 ```
 
 #### `OnRfFrequencyChanged`
 Notifies when `Detonator.ServerSetFrequency` runs (`OnRfFrequencyChanged`).
-```c#
+```csharp
 private void OnRfFrequencyChanged(BasePlayer player, Int32 freq) {  }
 ```
 
 #### `OnRfFrequencyChanged`
 Notifies when `PagerEntity.ServerSetFrequency` runs (`OnRfFrequencyChanged`).
-```c#
+```csharp
 private void OnRfFrequencyChanged(RPCMessage msg) {  }
 ```
 
 #### `OnRfListenerAdd`
 Intercepts/can cancel `RFManager.AddListener` runs (`OnRfListenerAdd`).
-```c#
+```csharp
 private object? OnRfListenerAdd(Int32 frequency, IRFObject obj) { return null; }
 ```
 
 #### `OnRfListenerAdded`
 Notifies when `RFManager.AddListener` runs (`OnRfListenerAdded`).
-```c#
+```csharp
 private void OnRfListenerAdded(Int32 frequency, IRFObject obj) {  }
 ```
 
 #### `OnRfListenerRemove`
 Intercepts/can cancel `RFManager.RemoveListener` runs (`OnRfListenerRemove`).
-```c#
+```csharp
 private object? OnRfListenerRemove(Int32 frequency, IRFObject obj) { return null; }
 ```
 
 #### `OnRfListenerRemoved`
 Notifies when `RFManager.RemoveListener` runs (`OnRfListenerRemoved`).
-```c#
+```csharp
 private void OnRfListenerRemoved(Int32 frequency, IRFObject obj) {  }
 ```
 
 #### `OnRfListenerRemoved`
 Notifies when `RFManager.RemoveListener` runs (`OnRfListenerRemoved`).
-```c#
+```csharp
 private void OnRfListenerRemoved(Int32 frequency, IRFObject obj) {  }
 ```
 
@@ -4769,175 +4769,175 @@ private void OnRfListenerRemoved(Int32 frequency, IRFObject obj) {  }
 
 #### `OnCoalingTowerGather`
 Notifies when `CoalingTower.EmptyTenPercent` runs (`OnCoalingTowerGather`).
-```c#
+```csharp
 private void OnCoalingTowerGather() {  }
 ```
 
 #### `OnCoalingTowerStart`
 Intercepts/can cancel `CoalingTower.RPC_Unload` runs (`OnCoalingTowerStart`).
-```c#
+```csharp
 private object? OnCoalingTowerStart(RPCMessage msg) { return null; }
 ```
 
 #### `OnCollectiblePickedup`
 Notifies when `CollectibleEntity.DoPickup` runs (`OnCollectiblePickedup`).
-```c#
+```csharp
 private void OnCollectiblePickedup(BasePlayer reciever, Boolean eat) {  }
 ```
 
 #### `OnCollectiblePickup`
 Intercepts/can cancel `CollectibleEntity.DoPickup` runs (`OnCollectiblePickup`).
-```c#
+```csharp
 private object? OnCollectiblePickup(BasePlayer reciever, Boolean eat) { return null; }
 ```
 
 #### `OnDispenserBonus`
 Intercepts/can cancel `ResourceDispenser.AssignFinishBonus` runs (`OnDispenserBonus`).
-```c#
+```csharp
 private object? OnDispenserBonus(BasePlayer player, Single fraction, AttackEntity weapon) { return null; }
 ```
 
 #### `OnDispenserBonusReceived`
 Notifies when `ResourceDispenser.AssignFinishBonus` runs (`OnDispenserBonusReceived`).
-```c#
+```csharp
 private void OnDispenserBonusReceived(BasePlayer player, Single fraction, AttackEntity weapon) {  }
 ```
 
 #### `OnDispenserGather`
 Intercepts/can cancel `ResourceDispenser.GiveResourceFromItem` runs (`OnDispenserGather`).
-```c#
+```csharp
 private object? OnDispenserGather(BasePlayer entity, ItemAmount itemAmt, Single gatherDamage, Single destroyFraction, AttackEntity attackWeapon) { return null; }
 ```
 
 #### `OnDispenserGathered`
 Notifies when `ResourceDispenser.GiveResourceFromItem` runs (`OnDispenserGathered`).
-```c#
+```csharp
 private void OnDispenserGathered(BasePlayer entity, ItemAmount itemAmt, Single gatherDamage, Single destroyFraction, AttackEntity attackWeapon) {  }
 ```
 
 #### `OnExcavatorGather`
 Intercepts/can cancel `ExcavatorArm.ProduceResources` runs (`OnExcavatorGather`).
-```c#
+```csharp
 private object? OnExcavatorGather() { return null; }
 ```
 
 #### `OnExcavatorMiningToggled`
 Notifies when `ExcavatorArm.BeginMining` runs (`OnExcavatorMiningToggled`).
-```c#
+```csharp
 private void OnExcavatorMiningToggled() {  }
 ```
 
 #### `OnExcavatorMiningToggled`
 Notifies when `ExcavatorArm.StopMining` runs (`OnExcavatorMiningToggled`).
-```c#
+```csharp
 private void OnExcavatorMiningToggled() {  }
 ```
 
 #### `OnExcavatorResourceSet`
 Intercepts/can cancel `ExcavatorArm.RPC_SetResourceTarget` runs (`OnExcavatorResourceSet`).
-```c#
+```csharp
 private object? OnExcavatorResourceSet(RPCMessage msg) { return null; }
 ```
 
 #### `OnGrowableGather`
 Intercepts/can cancel `GrowableEntity.PickFruit` runs (`OnGrowableGather`).
-```c#
+```csharp
 private object? OnGrowableGather(BasePlayer player, Boolean eat) { return null; }
 ```
 
 #### `OnGrowableGathered`
 Notifies when `GrowableEntity.GiveFruit` runs (`OnGrowableGathered`).
-```c#
+```csharp
 private void OnGrowableGathered(BasePlayer player, Int32 amount, Boolean applyCondition, Boolean eat) {  }
 ```
 
 #### `OnGrowableStateChange`
 Intercepts/can cancel `GrowableEntity.ChangeState` runs (`OnGrowableStateChange`).
-```c#
+```csharp
 private object? OnGrowableStateChange(State state, Boolean resetAge, Boolean loading) { return null; }
 ```
 
 #### `OnLootSpawn`
 Intercepts/can cancel `LootContainer.SpawnLoot` runs (`OnLootSpawn`).
-```c#
+```csharp
 private object? OnLootSpawn() { return null; }
 ```
 
 #### `OnLootSpawn`
 Intercepts/can cancel `LootFill.DelayFill` runs (`OnLootSpawn`).
-```c#
+```csharp
 private object? OnLootSpawn() { return null; }
 ```
 
 #### `OnQuarryConsumeFuel`
 Intercepts/can cancel `MiningQuarry.FuelCheck` runs (`OnQuarryConsumeFuel`).
-```c#
+```csharp
 private object? OnQuarryConsumeFuel() { return null; }
 ```
 
 #### `OnQuarryGather`
 Notifies when `MiningQuarry.ProcessResources` runs (`OnQuarryGather`).
-```c#
+```csharp
 private void OnQuarryGather() {  }
 ```
 
 #### `OnQuarryToggle`
 Intercepts/can cancel `EngineSwitch.StartEngine` runs (`OnQuarryToggle`).
-```c#
+```csharp
 private object? OnQuarryToggle(RPCMessage msg) { return null; }
 ```
 
 #### `OnQuarryToggle`
 Intercepts/can cancel `EngineSwitch.StopEngine` runs (`OnQuarryToggle`).
-```c#
+```csharp
 private object? OnQuarryToggle(RPCMessage msg) { return null; }
 ```
 
 #### `OnQuarryToggled`
 Notifies when `EngineSwitch.StopEngine` runs (`OnQuarryToggled`).
-```c#
+```csharp
 private void OnQuarryToggled(RPCMessage msg) {  }
 ```
 
 #### `OnQuarryToggled`
 Notifies when `EngineSwitch.StopEngine` runs (`OnQuarryToggled`).
-```c#
+```csharp
 private void OnQuarryToggled(RPCMessage msg) {  }
 ```
 
 #### `OnQuarryToggled`
 Notifies when `EngineSwitch.StartEngine` runs (`OnQuarryToggled`).
-```c#
+```csharp
 private void OnQuarryToggled(RPCMessage msg) {  }
 ```
 
 #### `OnQuarryToggled`
 Notifies when `EngineSwitch.StartEngine` runs (`OnQuarryToggled`).
-```c#
+```csharp
 private void OnQuarryToggled(RPCMessage msg) {  }
 ```
 
 #### `OnRandomItemAward`
 Notifies when `RandomItemDispenser.TryAward` runs (`OnRandomItemAward`).
-```c#
+```csharp
 private void OnRandomItemAward(RandomItemChance itemChance, BasePlayer forPlayer, Vector3 distributorPosition) {  }
 ```
 
 #### `OnRemoveDying`
 Intercepts/can cancel `GrowableEntity.RemoveDying` runs (`OnRemoveDying`).
-```c#
+```csharp
 private object? OnRemoveDying(BasePlayer receiver) { return null; }
 ```
 
 #### `OnResourceDepositCreated`
 Notifies when `ResourceDepositManager.CreateFromPosition` runs (`OnResourceDepositCreated`).
-```c#
+```csharp
 private void OnResourceDepositCreated(Vector3 pos) {  }
 ```
 
 #### `OnSurveyGather`
 Notifies when `SurveyCharge.Explode` runs (`OnSurveyGather`).
-```c#
+```csharp
 private void OnSurveyGather() {  }
 ```
 
@@ -4945,55 +4945,55 @@ private void OnSurveyGather() {  }
 
 #### `CanBeAwardedAdventGift`
 Notifies when `AdventCalendar.WasAwardedTodaysGift` runs (`CanBeAwardedAdventGift`).
-```c#
+```csharp
 private void CanBeAwardedAdventGift(BasePlayer player) {  }
 ```
 
 #### `OnAdventGiftAward`
 Intercepts/can cancel `AdventCalendar.AwardGift` runs (`OnAdventGiftAward`).
-```c#
+```csharp
 private object? OnAdventGiftAward(BasePlayer player) { return null; }
 ```
 
 #### `OnAdventGiftAwarded`
 Notifies when `AdventCalendar.AwardGift` runs (`OnAdventGiftAwarded`).
-```c#
+```csharp
 private void OnAdventGiftAwarded(BasePlayer player) {  }
 ```
 
 #### `OnEventCollectablePickup`
 Intercepts/can cancel `CollectableEasterEgg.RPC_PickUp` runs (`OnEventCollectablePickup`).
-```c#
+```csharp
 private object? OnEventCollectablePickup(RPCMessage msg) { return null; }
 ```
 
 #### `OnHuntEventEnd`
 Intercepts/can cancel `EggHuntEvent.Update` runs (`OnHuntEventEnd`).
-```c#
+```csharp
 private object? OnHuntEventEnd() { return null; }
 ```
 
 #### `OnHuntEventStart`
 Intercepts/can cancel `EggHuntEvent.StartEvent` runs (`OnHuntEventStart`).
-```c#
+```csharp
 private object? OnHuntEventStart() { return null; }
 ```
 
 #### `OnXmasGiftsDistribute`
 Notifies when `XMasRefill.DistributeGiftsForPlayer` runs (`OnXmasGiftsDistribute`).
-```c#
+```csharp
 private void OnXmasGiftsDistribute(BasePlayer player) {  }
 ```
 
 #### `OnXmasLootDistribute`
 Intercepts/can cancel `XMasRefill.ServerInit` runs (`OnXmasLootDistribute`).
-```c#
+```csharp
 private object? OnXmasLootDistribute() { return null; }
 ```
 
 #### `OnXmasStockingFill`
 Intercepts/can cancel `Stocking.SpawnLoot` runs (`OnXmasStockingFill`).
-```c#
+```csharp
 private object? OnXmasStockingFill() { return null; }
 ```
 
@@ -5001,151 +5001,151 @@ private object? OnXmasStockingFill() { return null; }
 
 #### `InitLogging`
 Notifies when `Bootstrap.StartupShared` runs (`InitLogging`).
-```c#
+```csharp
 private void InitLogging() {  }
 ```
 
 #### `IOnRconInitialize`
 Intercepts/can cancel `Facepunch.RCon.Initialize` runs (`IOnRconInitialize`).
-```c#
+```csharp
 private object? IOnRconInitialize() { return null; }
 ```
 
 #### `IOnServerInitialized`
 Notifies when `ServerMgr.OpenConnection` runs (`IOnServerInitialized`).
-```c#
+```csharp
 private void IOnServerInitialized(Boolean useSteamServer) {  }
 ```
 
 #### `IOnServerShutdown`
 Notifies when `ServerMgr.Shutdown` runs (`IOnServerShutdown`).
-```c#
+```csharp
 private void IOnServerShutdown() {  }
 ```
 
 #### `OnBroadcastCommand`
 Intercepts/can cancel `ConsoleNetwork.BroadcastToAllClients` runs (`OnBroadcastCommand`).
-```c#
+```csharp
 private object? OnBroadcastCommand(String strCommand, Object[] args) { return null; }
 ```
 
 #### `OnMessagePlayer`
 Intercepts/can cancel `BasePlayer.ChatMessage` runs (`OnMessagePlayer`).
-```c#
+```csharp
 private object? OnMessagePlayer(String msg) { return null; }
 ```
 
 #### `OnNewSave`
 Notifies when `SaveRestore.Load` runs (`OnNewSave`).
-```c#
+```csharp
 private void OnNewSave(String strFilename, Boolean allowOutOfDateSaves) {  }
 ```
 
 #### `OnPlayerActionBroadcast`
 Intercepts/can cancel `ConVar.Chat.BroadcastPlayerAction` runs (`OnPlayerActionBroadcast`).
-```c#
+```csharp
 private object? OnPlayerActionBroadcast(BasePlayer subject, String action) { return null; }
 ```
 
 #### `OnPlayerActionBroadcast`
 Intercepts/can cancel `ConVar.Chat.BroadcastPlayerAction` runs (`OnPlayerActionBroadcast`).
-```c#
+```csharp
 private object? OnPlayerActionBroadcast(BasePlayer subjectA, String middle, BasePlayer subjectB, String suffix) { return null; }
 ```
 
 #### `OnRconConnection`
 Notifies when `Facepunch.RCon/RConListener.ProcessConnections` runs (`OnRconConnection`).
-```c#
+```csharp
 private void OnRconConnection() {  }
 ```
 
 #### `OnSaveLoad`
 Intercepts/can cancel `SaveRestore.Load` runs (`OnSaveLoad`).
-```c#
+```csharp
 private object? OnSaveLoad(String strFilename, Boolean allowOutOfDateSaves) { return null; }
 ```
 
 #### `OnSendCommand`
 Intercepts/can cancel `ConsoleNetwork.SendClientCommand` runs (`OnSendCommand`).
-```c#
+```csharp
 private object? OnSendCommand(Connection cn, String strCommand, Object[] args) { return null; }
 ```
 
 #### `OnSendCommand`
 Intercepts/can cancel `ConsoleNetwork.SendClientCommand` runs (`OnSendCommand`).
-```c#
+```csharp
 private object? OnSendCommand(Connection cn, String strCommand, Object[] args) { return null; }
 ```
 
 #### `OnServerInformationUpdated`
 Notifies when `ServerMgr.UpdateServerInformation` runs (`OnServerInformationUpdated`).
-```c#
+```csharp
 private void OnServerInformationUpdated() {  }
 ```
 
 #### `OnServerInitialize`
 Notifies when `ServerMgr.Initialize` runs (`OnServerInitialize`).
-```c#
+```csharp
 private void OnServerInitialize(Boolean loadSave, String saveFile, Boolean allowOutOfDateSaves, Boolean skipInitialSpawn) {  }
 ```
 
 #### `OnServerMessage`
 Intercepts/can cancel `ConVar.Chat.Broadcast` runs (`OnServerMessage`).
-```c#
+```csharp
 private object? OnServerMessage(String message, String username, String color, UInt64 userid) { return null; }
 ```
 
 #### `OnServerRestart`
 Intercepts/can cancel `ServerMgr.RestartServer` runs (`OnServerRestart`).
-```c#
+```csharp
 private object? OnServerRestart(String strNotice, Int32 iSeconds) { return null; }
 ```
 
 #### `OnServerRestartInterrupt`
 Intercepts/can cancel `ServerMgr.RestartServer` runs (`OnServerRestartInterrupt`).
-```c#
+```csharp
 private object? OnServerRestartInterrupt(String strNotice, Int32 iSeconds) { return null; }
 ```
 
 #### `OnServerSave`
 Notifies when `SaveRestore.DoAutomatedSave` runs (`OnServerSave`).
-```c#
+```csharp
 private void OnServerSave(Boolean AndWait) {  }
 ```
 
 #### `OnServerUserRemove`
 Notifies when `ServerUsers.Remove` runs (`OnServerUserRemove`).
-```c#
+```csharp
 private void OnServerUserRemove(UInt64 uid) {  }
 ```
 
 #### `OnServerUserSet`
 Notifies when `ServerUsers.Set` runs (`OnServerUserSet`).
-```c#
+```csharp
 private void OnServerUserSet(UInt64 uid, UserGroup group, String username, String notes, Int64 expiry) {  }
 ```
 
 #### `OnShutdown`
 Notifies when `ServerMgr.Shutdown` runs (`OnShutdown`).
-```c#
+```csharp
 private void OnShutdown() {  }
 ```
 
 #### `OnStartup`
 Notifies when `ServerMgr.OpenConnection` runs (`OnStartup`).
-```c#
+```csharp
 private void OnStartup(Boolean useSteamServer) {  }
 ```
 
 #### `OnTick`
 Notifies when `ServerMgr.Update` runs (`OnTick`).
-```c#
+```csharp
 private void OnTick() {  }
 ```
 
 #### `OnTick`
 Notifies when `ServerMgr.DoTick` runs (`OnTick`).
-```c#
+```csharp
 private void OnTick() {  }
 ```
 
@@ -5153,19 +5153,19 @@ private void OnTick() {  }
 
 #### `OnShopAcceptClick`
 Intercepts/can cancel `ShopFront.AcceptClicked` runs (`OnShopAcceptClick`).
-```c#
+```csharp
 private object? OnShopAcceptClick(RPCMessage msg) { return null; }
 ```
 
 #### `OnShopCancelClick`
 Intercepts/can cancel `ShopFront.CancelClicked` runs (`OnShopCancelClick`).
-```c#
+```csharp
 private object? OnShopCancelClick(RPCMessage msg) { return null; }
 ```
 
 #### `OnShopCompleteTrade`
 Intercepts/can cancel `ShopFront.CompleteTrade` runs (`OnShopCompleteTrade`).
-```c#
+```csharp
 private object? OnShopCompleteTrade() { return null; }
 ```
 
@@ -5173,253 +5173,253 @@ private object? OnShopCompleteTrade() { return null; }
 
 #### `CanAffordToPlace`
 Intercepts/can cancel `Planner.CanAffordToPlace` runs (`CanAffordToPlace`).
-```c#
+```csharp
 private object? CanAffordToPlace(Construction component) { return null; }
 ```
 
 #### `CanAffordUpgrade`
 Intercepts/can cancel `BuildingBlock.CanAffordUpgrade` runs (`CanAffordUpgrade`).
-```c#
+```csharp
 private object? CanAffordUpgrade(Enum iGrade, UInt64 iSkin, BasePlayer player) { return null; }
 ```
 
 #### `CanBuild`
 Intercepts/can cancel `Planner.DoBuild` runs (`CanBuild`).
-```c#
+```csharp
 private object? CanBuild(CreateBuilding msg) { return null; }
 ```
 
 #### `CanChangeGrade`
 Intercepts/can cancel `BuildingBlock.CanChangeToGrade` runs (`CanChangeGrade`).
-```c#
+```csharp
 private object? CanChangeGrade(Enum iGrade, UInt64 iSkin, BasePlayer player) { return null; }
 ```
 
 #### `CanDemolish`
 Intercepts/can cancel `DecayEntity.CanDemolish` runs (`CanDemolish`).
-```c#
+```csharp
 private object? CanDemolish(BasePlayer player) { return null; }
 ```
 
 #### `IOnCupboardAuthorize`
 Intercepts/can cancel `BuildingPrivlidge.AddAuthorize` runs (`IOnCupboardAuthorize`).
-```c#
+```csharp
 private object? IOnCupboardAuthorize(RPCMessage rpc) { return null; }
 ```
 
 #### `OnBuildingMerge`
 Notifies when `ServerBuildingManager.Merge` runs (`OnBuildingMerge`).
-```c#
+```csharp
 private void OnBuildingMerge(Building building1, Building building2) {  }
 ```
 
 #### `OnBuildingSplit`
 Notifies when `ServerBuildingManager.Split` runs (`OnBuildingSplit`).
-```c#
+```csharp
 private void OnBuildingSplit(Building oldBuilding, DecayEntity removed, List`1 pieces) {  }
 ```
 
 #### `OnCodeChanged`
 Notifies when `CodeLock.RPC_ChangeCode` runs (`OnCodeChanged`).
-```c#
+```csharp
 private void OnCodeChanged(RPCMessage rpc) {  }
 ```
 
 #### `OnCodeEntered`
 Intercepts/can cancel `CodeLock.UnlockWithCode` runs (`OnCodeEntered`).
-```c#
+```csharp
 private object? OnCodeEntered(RPCMessage rpc) { return null; }
 ```
 
 #### `OnConstructionPlace`
 Notifies when `Planner.DoPlacement` runs (`OnConstructionPlace`).
-```c#
+```csharp
 private void OnConstructionPlace(Target placement, Construction component) {  }
 ```
 
 #### `OnCupboardAuthorize`
 Intercepts/can cancel `ItemModDeployable.OnDeployed` runs (`OnCupboardAuthorize`).
-```c#
+```csharp
 private object? OnCupboardAuthorize(BaseEntity ent, BasePlayer player) { return null; }
 ```
 
 #### `OnCupboardAuthorize`
 Notifies when `BuildingPrivlidge.AddAuthorize` runs (`OnCupboardAuthorize`).
-```c#
+```csharp
 private void OnCupboardAuthorize(RPCMessage rpc) {  }
 ```
 
 #### `OnCupboardClearList`
 Intercepts/can cancel `BuildingPrivlidge.ClearList` runs (`OnCupboardClearList`).
-```c#
+```csharp
 private object? OnCupboardClearList(RPCMessage rpc) { return null; }
 ```
 
 #### `OnCupboardDeauthorize`
 Intercepts/can cancel `BuildingPrivlidge.RemoveSelfAuthorize` runs (`OnCupboardDeauthorize`).
-```c#
+```csharp
 private object? OnCupboardDeauthorize(RPCMessage rpc) { return null; }
 ```
 
 #### `OnCupboardProtectionCalculated`
 Notifies when `BuildingPrivlidge.GetProtectedMinutes` runs (`OnCupboardProtectionCalculated`).
-```c#
+```csharp
 private void OnCupboardProtectionCalculated(Boolean force) {  }
 ```
 
 #### `OnDoorClosed`
 Notifies when `Door.RPC_CloseDoor` runs (`OnDoorClosed`).
-```c#
+```csharp
 private void OnDoorClosed(RPCMessage rpc) {  }
 ```
 
 #### `OnDoorKnocked`
 Notifies when `Door.RPC_KnockDoor` runs (`OnDoorKnocked`).
-```c#
+```csharp
 private void OnDoorKnocked(RPCMessage rpc) {  }
 ```
 
 #### `OnDoorKnocked`
 Notifies when `DoorKnocker.Knock` runs (`OnDoorKnocked`).
-```c#
+```csharp
 private void OnDoorKnocked(BasePlayer player) {  }
 ```
 
 #### `OnDoorOpened`
 Notifies when `Door.RPC_OpenDoor` runs (`OnDoorOpened`).
-```c#
+```csharp
 private void OnDoorOpened(RPCMessage rpc) {  }
 ```
 
 #### `OnEntityBuilt`
 Notifies when `Planner.DoBuild` runs (`OnEntityBuilt`).
-```c#
+```csharp
 private void OnEntityBuilt(Target target, Construction component) {  }
 ```
 
 #### `OnHammerHit`
 Intercepts/can cancel `Hammer.DoAttackShared` runs (`OnHammerHit`).
-```c#
+```csharp
 private object? OnHammerHit(HitInfo info) { return null; }
 ```
 
 #### `OnLockerSwap`
 Intercepts/can cancel `Locker.RPC_Equip` runs (`OnLockerSwap`).
-```c#
+```csharp
 private object? OnLockerSwap(RPCMessage msg) { return null; }
 ```
 
 #### `OnPlayerPveDamage`
 Intercepts/can cancel `BuildingBlock.Hurt` runs (`OnPlayerPveDamage`).
-```c#
+```csharp
 private object? OnPlayerPveDamage(HitInfo info) { return null; }
 ```
 
 #### `OnPoweredLightsPointAdd`
 Intercepts/can cancel `StringLights.SERVER_AddPoint` runs (`OnPoweredLightsPointAdd`).
-```c#
+```csharp
 private object? OnPoweredLightsPointAdd(RPCMessage msg) { return null; }
 ```
 
 #### `OnPvePlayerDamage`
 Intercepts/can cancel `BuildingBlock.Hurt` runs (`OnPvePlayerDamage`).
-```c#
+```csharp
 private object? OnPvePlayerDamage(HitInfo info) { return null; }
 ```
 
 #### `OnRemoveWallpaper`
 Intercepts/can cancel `BuildingBlock.RemoveWallpaper` runs (`OnRemoveWallpaper`).
-```c#
+```csharp
 private object? OnRemoveWallpaper() { return null; }
 ```
 
 #### `OnSetWallpaper`
 Intercepts/can cancel `BuildingBlock.SetWallpaper` runs (`OnSetWallpaper`).
-```c#
+```csharp
 private object? OnSetWallpaper(System.UInt64) { return null; }
 ```
 
 #### `OnSignContentCopied`
 Notifies when `SignContent.CopyInfoToSign` runs (`OnSignContentCopied`).
-```c#
+```csharp
 private void OnSignContentCopied(ISignage s, IUGCBrowserEntity b) {  }
 ```
 
 #### `OnSignLocked`
 Notifies when `Signage.LockSign` runs (`OnSignLocked`).
-```c#
+```csharp
 private void OnSignLocked(RPCMessage msg) {  }
 ```
 
 #### `OnSignLocked`
 Notifies when `PhotoFrame.LockSign` runs (`OnSignLocked`).
-```c#
+```csharp
 private void OnSignLocked(RPCMessage msg) {  }
 ```
 
 #### `OnSignUpdated`
 Notifies when `Signage.UpdateSign` runs (`OnSignUpdated`).
-```c#
+```csharp
 private void OnSignUpdated(RPCMessage msg) {  }
 ```
 
 #### `OnSignUpdated`
 Notifies when `PhotoFrame.UpdateSign` runs (`OnSignUpdated`).
-```c#
+```csharp
 private void OnSignUpdated(RPCMessage msg) {  }
 ```
 
 #### `OnSignUpdated`
 Notifies when `CarvablePumpkin.UpdateSign` runs (`OnSignUpdated`).
-```c#
+```csharp
 private void OnSignUpdated(RPCMessage msg) {  }
 ```
 
 #### `OnStructureDemolish`
 Intercepts/can cancel `DecayEntity.DoImmediateDemolish` runs (`OnStructureDemolish`).
-```c#
+```csharp
 private object? OnStructureDemolish(RPCMessage msg) { return null; }
 ```
 
 #### `OnStructureDemolish`
 Intercepts/can cancel `DecayEntity.DoDemolish` runs (`OnStructureDemolish`).
-```c#
+```csharp
 private object? OnStructureDemolish(RPCMessage msg) { return null; }
 ```
 
 #### `OnStructureRepair`
 Intercepts/can cancel `BaseCombatEntity.DoRepair` runs (`OnStructureRepair`).
-```c#
+```csharp
 private object? OnStructureRepair(BasePlayer player) { return null; }
 ```
 
 #### `OnStructureRotate`
 Intercepts/can cancel `BuildingBlock.DoRotation` runs (`OnStructureRotate`).
-```c#
+```csharp
 private object? OnStructureRotate(RPCMessage msg) { return null; }
 ```
 
 #### `OnStructureUpgrade`
 Intercepts/can cancel `BuildingBlock.TryUpgradeToGrade` runs (`OnStructureUpgrade`).
-```c#
+```csharp
 private object? OnStructureUpgrade(ConstructionGrade g, BasePlayer player, Boolean requireOwnedSkin) { return null; }
 ```
 
 #### `OnStructureUpgraded`
 Notifies when `BuildingBlock.TryUpgradeToGrade` runs (`OnStructureUpgraded`).
-```c#
+```csharp
 private void OnStructureUpgraded(ConstructionGrade g, BasePlayer player, Boolean requireOwnedSkin) {  }
 ```
 
 #### `OnWallpaperRemove`
 Intercepts/can cancel `BuildingBlock.RemoveWallpaper` runs (`OnWallpaperRemove`).
-```c#
+```csharp
 private object? OnWallpaperRemove(Int32 side) { return null; }
 ```
 
 #### `OnWallpaperSet`
 Intercepts/can cancel `BuildingBlock.SetWallpaper` runs (`OnWallpaperSet`).
-```c#
+```csharp
 private object? OnWallpaperSet(UInt64 id, Int32 side, Single rotation) { return null; }
 ```
 
@@ -5427,79 +5427,79 @@ private object? OnWallpaperSet(UInt64 id, Int32 side, Single rotation) { return 
 
 #### `OnTeamAcceptInvite`
 Intercepts/can cancel `RelationshipManager.acceptinvite` runs (`OnTeamAcceptInvite`).
-```c#
+```csharp
 private object? OnTeamAcceptInvite(Arg arg) { return null; }
 ```
 
 #### `OnTeamCreate`
 Intercepts/can cancel `RelationshipManager.TryCreateTeam` runs (`OnTeamCreate`).
-```c#
+```csharp
 private object? OnTeamCreate(RPCMessage rpc) { return null; }
 ```
 
 #### `OnTeamCreated`
 Notifies when `RelationshipManager.TryCreateTeam` runs (`OnTeamCreated`).
-```c#
+```csharp
 private void OnTeamCreated(RPCMessage rpc) {  }
 ```
 
 #### `OnTeamDisband`
 Intercepts/can cancel `RelationshipManager.DisbandTeam` runs (`OnTeamDisband`).
-```c#
+```csharp
 private object? OnTeamDisband(PlayerTeam teamToDisband) { return null; }
 ```
 
 #### `OnTeamDisbanded`
 Notifies when `RelationshipManager.DisbandTeam` runs (`OnTeamDisbanded`).
-```c#
+```csharp
 private void OnTeamDisbanded(PlayerTeam teamToDisband) {  }
 ```
 
 #### `OnTeamKick`
 Intercepts/can cancel `RelationshipManager.kickmember` runs (`OnTeamKick`).
-```c#
+```csharp
 private object? OnTeamKick(Arg arg) { return null; }
 ```
 
 #### `OnTeamLeave`
 Intercepts/can cancel `RelationshipManager.leaveteam` runs (`OnTeamLeave`).
-```c#
+```csharp
 private object? OnTeamLeave(Arg arg) { return null; }
 ```
 
 #### `OnTeamMemberInvite`
 Intercepts/can cancel `RelationshipManager.sendofflineinvite` runs (`OnTeamMemberInvite`).
-```c#
+```csharp
 private object? OnTeamMemberInvite(Arg arg) { return null; }
 ```
 
 #### `OnTeamMemberInvite`
 Notifies when `RelationshipManager.sendinvite` runs (`OnTeamMemberInvite`).
-```c#
+```csharp
 private void OnTeamMemberInvite(Arg arg) {  }
 ```
 
 #### `OnTeamMemberPromote`
 Intercepts/can cancel `RelationshipManager/PlayerTeam.SetTeamLeader` runs (`OnTeamMemberPromote`).
-```c#
+```csharp
 private object? OnTeamMemberPromote(System.UInt64) { return null; }
 ```
 
 #### `OnTeamRejectInvite`
 Intercepts/can cancel `RelationshipManager.rejectinvite` runs (`OnTeamRejectInvite`).
-```c#
+```csharp
 private object? OnTeamRejectInvite(Arg arg) { return null; }
 ```
 
 #### `OnTeamUpdate`
 Intercepts/can cancel `BasePlayer.UpdateTeam` runs (`OnTeamUpdate`).
-```c#
+```csharp
 private object? OnTeamUpdate(UInt64 newTeam) { return null; }
 ```
 
 #### `OnTeamUpdated`
 Intercepts/can cancel `BasePlayer.TeamUpdate` runs (`OnTeamUpdated`).
-```c#
+```csharp
 private object? OnTeamUpdated(Boolean fullTeamUpdate) { return null; }
 ```
 
@@ -5507,13 +5507,13 @@ private object? OnTeamUpdated(Boolean fullTeamUpdate) { return null; }
 
 #### `OnTechTreeNodeUnlock`
 Intercepts/can cancel `Workbench.RPC_TechTreeUnlock` runs (`OnTechTreeNodeUnlock`).
-```c#
+```csharp
 private object? OnTechTreeNodeUnlock(RPCMessage msg) { return null; }
 ```
 
 #### `OnTechTreeNodeUnlocked`
 Notifies when `Workbench.RPC_TechTreeUnlock` runs (`OnTechTreeNodeUnlocked`).
-```c#
+```csharp
 private void OnTechTreeNodeUnlocked(RPCMessage msg) {  }
 ```
 
@@ -5521,43 +5521,43 @@ private void OnTechTreeNodeUnlocked(RPCMessage msg) {  }
 
 #### `OnTrapArm`
 Intercepts/can cancel `BearTrap.RPC_Arm` runs (`OnTrapArm`).
-```c#
+```csharp
 private object? OnTrapArm(RPCMessage rpc) { return null; }
 ```
 
 #### `OnTrapDisarm`
 Intercepts/can cancel `Landmine.RPC_Disarm` runs (`OnTrapDisarm`).
-```c#
+```csharp
 private object? OnTrapDisarm(RPCMessage rpc) { return null; }
 ```
 
 #### `OnTrapSnapped`
 Notifies when `BaseTrapTrigger.OnObjectAdded` runs (`OnTrapSnapped`).
-```c#
+```csharp
 private void OnTrapSnapped(GameObject obj, Collider col) {  }
 ```
 
 #### `OnTrapTrigger`
 Intercepts/can cancel `BearTrap.ObjectEntered` runs (`OnTrapTrigger`).
-```c#
+```csharp
 private object? OnTrapTrigger(GameObject obj) { return null; }
 ```
 
 #### `OnTrapTrigger`
 Intercepts/can cancel `Landmine.ObjectEntered` runs (`OnTrapTrigger`).
-```c#
+```csharp
 private object? OnTrapTrigger(GameObject obj) { return null; }
 ```
 
 #### `OnWildlifeTrap`
 Intercepts/can cancel `WildlifeTrap.TrapWildlife` runs (`OnWildlifeTrap`).
-```c#
+```csharp
 private object? OnWildlifeTrap(TrappableWildlife trapped) { return null; }
 ```
 
 #### `OnWildlifeTrap`
 Intercepts/can cancel `SurvivalFishTrap.TrapThink` runs (`OnWildlifeTrap`).
-```c#
+```csharp
 private object? OnWildlifeTrap() { return null; }
 ```
 
@@ -5565,109 +5565,109 @@ private object? OnWildlifeTrap() { return null; }
 
 #### `OnInterferenceUpdate`
 Intercepts/can cancel `AutoTurret.RecalculateInterference` runs (`OnInterferenceUpdate`).
-```c#
+```csharp
 private object? OnInterferenceUpdate() { return null; }
 ```
 
 #### `OnNearbyTurretsScan`
 Notifies when `AutoTurret.AddNearbyTurrets` runs (`OnNearbyTurretsScan`).
-```c#
+```csharp
 private void OnNearbyTurretsScan() {  }
 ```
 
 #### `OnTurretAssign`
 Intercepts/can cancel `AutoTurret.AssignToFriend` runs (`OnTurretAssign`).
-```c#
+```csharp
 private object? OnTurretAssign(RPCMessage msg) { return null; }
 ```
 
 #### `OnTurretAssigned`
 Notifies when `AutoTurret.AssignToFriend` runs (`OnTurretAssigned`).
-```c#
+```csharp
 private void OnTurretAssigned(RPCMessage msg) {  }
 ```
 
 #### `OnTurretAuthorize`
 Intercepts/can cancel `AutoTurret.AddSelfAuthorize` runs (`OnTurretAuthorize`).
-```c#
+```csharp
 private object? OnTurretAuthorize(RPCMessage rpc) { return null; }
 ```
 
 #### `OnTurretCheckHostile`
 Intercepts/can cancel `AutoTurret.IsEntityHostile` runs (`OnTurretCheckHostile`).
-```c#
+```csharp
 private object? OnTurretCheckHostile(BaseCombatEntity ent) { return null; }
 ```
 
 #### `OnTurretCheckHostile`
 Intercepts/can cancel `NPCAutoTurret.IsEntityHostile` runs (`OnTurretCheckHostile`).
-```c#
+```csharp
 private object? OnTurretCheckHostile(BaseCombatEntity ent) { return null; }
 ```
 
 #### `OnTurretClearList`
 Intercepts/can cancel `AutoTurret.ClearList` runs (`OnTurretClearList`).
-```c#
+```csharp
 private object? OnTurretClearList(RPCMessage rpc) { return null; }
 ```
 
 #### `OnTurretDeauthorize`
 Intercepts/can cancel `AutoTurret.RemoveSelfAuthorize` runs (`OnTurretDeauthorize`).
-```c#
+```csharp
 private object? OnTurretDeauthorize(RPCMessage rpc) { return null; }
 ```
 
 #### `OnTurretIdentifierSet`
 Intercepts/can cancel `AutoTurret.SetID` runs (`OnTurretIdentifierSet`).
-```c#
+```csharp
 private object? OnTurretIdentifierSet(BasePlayer player, String oldID, String newID, Boolean bypassChecks) { return null; }
 ```
 
 #### `OnTurretModeToggle`
 Intercepts/can cancel `AutoTurret.SERVER_Peacekeeper` runs (`OnTurretModeToggle`).
-```c#
+```csharp
 private object? OnTurretModeToggle(RPCMessage rpc) { return null; }
 ```
 
 #### `OnTurretModeToggle`
 Intercepts/can cancel `AutoTurret.SERVER_AttackAll` runs (`OnTurretModeToggle`).
-```c#
+```csharp
 private object? OnTurretModeToggle(RPCMessage rpc) { return null; }
 ```
 
 #### `OnTurretRotate`
 Intercepts/can cancel `AutoTurret.FlipAim` runs (`OnTurretRotate`).
-```c#
+```csharp
 private object? OnTurretRotate(RPCMessage rpc) { return null; }
 ```
 
 #### `OnTurretShouldTarget`
 Intercepts/can cancel `AutoTurret.ShouldTarget` runs (`OnTurretShouldTarget`).
-```c#
+```csharp
 private object? OnTurretShouldTarget(BaseCombatEntity targ) { return null; }
 ```
 
 #### `OnTurretShutdown`
 Intercepts/can cancel `AutoTurret.InitiateShutdown` runs (`OnTurretShutdown`).
-```c#
+```csharp
 private object? OnTurretShutdown() { return null; }
 ```
 
 #### `OnTurretStartup`
 Intercepts/can cancel `AutoTurret.InitiateStartup` runs (`OnTurretStartup`).
-```c#
+```csharp
 private object? OnTurretStartup() { return null; }
 ```
 
 #### `OnTurretTarget`
 Intercepts/can cancel `AutoTurret.SetTarget` runs (`OnTurretTarget`).
-```c#
+```csharp
 private object? OnTurretTarget(BaseCombatEntity targ) { return null; }
 ```
 
 #### `OnTurretToggle`
 Intercepts/can cancel `AutoTurret.SetIsOnline` runs (`OnTurretToggle`).
-```c#
+```csharp
 private object? OnTurretToggle(Boolean online) { return null; }
 ```
 
@@ -5675,589 +5675,589 @@ private object? OnTurretToggle(Boolean online) { return null; }
 
 #### `CanBradleyApcTarget`
 Intercepts/can cancel `BradleyAPC.VisibilityTest` runs (`CanBradleyApcTarget`).
-```c#
+```csharp
 private object? CanBradleyApcTarget(BaseEntity ent) { return null; }
 ```
 
 #### `CanDestroyLock`
 Intercepts/can cancel `ModularCar.PlayerCanDestroyLock` runs (`CanDestroyLock`).
-```c#
+```csharp
 private object? CanDestroyLock(BasePlayer player, BaseVehicleModule viaModule) { return null; }
 ```
 
 #### `CanHelicopterDropCrate`
 Intercepts/can cancel `CH47HelicopterAIController.CanDropCrate` runs (`CanHelicopterDropCrate`).
-```c#
+```csharp
 private object? CanHelicopterDropCrate() { return null; }
 ```
 
 #### `CanHelicopterStrafe`
 Intercepts/can cancel `PatrolHelicopterAI.CanStrafe` runs (`CanHelicopterStrafe`).
-```c#
+```csharp
 private object? CanHelicopterStrafe() { return null; }
 ```
 
 #### `CanHelicopterStrafeTarget`
 Intercepts/can cancel `PatrolHelicopterAI.ValidRocketTarget` runs (`CanHelicopterStrafeTarget`).
-```c#
+```csharp
 private object? CanHelicopterStrafeTarget(BasePlayer ply) { return null; }
 ```
 
 #### `CanHelicopterTarget`
 Intercepts/can cancel `PatrolHelicopterAI.PlayerVisible` runs (`CanHelicopterTarget`).
-```c#
+```csharp
 private object? CanHelicopterTarget(BasePlayer ply) { return null; }
 ```
 
 #### `CanHelicopterUseNapalm`
 Intercepts/can cancel `PatrolHelicopterAI.CanUseNapalm` runs (`CanHelicopterUseNapalm`).
-```c#
+```csharp
 private object? CanHelicopterUseNapalm() { return null; }
 ```
 
 #### `CanLock`
 Intercepts/can cancel `ModularCarCodeLock.HasLockPermission` runs (`CanLock`).
-```c#
+```csharp
 private object? CanLock(UInt64 steamId) { return null; }
 ```
 
 #### `CanTrainCarCouple`
 Intercepts/can cancel `TrainCoupling.TryCouple` runs (`CanTrainCarCouple`).
-```c#
+```csharp
 private object? CanTrainCarCouple(TrainCoupling theirCoupling, Boolean reflect) { return null; }
 ```
 
 #### `CanUseHelicopter`
 Intercepts/can cancel `CH47HelicopterAIController.AttemptMount` runs (`CanUseHelicopter`).
-```c#
+```csharp
 private object? CanUseHelicopter(BasePlayer player, Boolean doMountChecks) { return null; }
 ```
 
 #### `OnBaseSubmarineAntiHackVelocity`
 Notifies when `BaseSubmarine.AntiHackVelocity` runs (`OnBaseSubmarineAntiHackVelocity`).
-```c#
+```csharp
 private void OnBaseSubmarineAntiHackVelocity() {  }
 ```
 
 #### `OnBaseSubmarineDoServerDestroy`
 Notifies when `BaseSubmarine.DoServerDestroy` runs (`OnBaseSubmarineDoServerDestroy`).
-```c#
+```csharp
 private void OnBaseSubmarineDoServerDestroy() {  }
 ```
 
 #### `OnBaseSubmarineOnChildAdded`
 Notifies when `BaseSubmarine.OnChildAdded` runs (`OnBaseSubmarineOnChildAdded`).
-```c#
+```csharp
 private void OnBaseSubmarineOnChildAdded(BaseEntity child) {  }
 ```
 
 #### `OnBaseSubmarineOnCollisionEnter`
 Notifies when `BaseSubmarine.OnCollisionEnter` runs (`OnBaseSubmarineOnCollisionEnter`).
-```c#
+```csharp
 private void OnBaseSubmarineOnCollisionEnter(Collision collision) {  }
 ```
 
 #### `OnBaseSubmarineServerFlagsChanged`
 Notifies when `BaseSubmarine.ServerFlagsChanged` runs (`OnBaseSubmarineServerFlagsChanged`).
-```c#
+```csharp
 private void OnBaseSubmarineServerFlagsChanged(Flags old, Flags next) {  }
 ```
 
 #### `OnBoatPathGenerate`
 Intercepts/can cancel `BaseBoat.GenerateOceanPatrolPath` runs (`OnBoatPathGenerate`).
-```c#
+```csharp
 private object? OnBoatPathGenerate(Single minDistanceFromShore, Single minWaterDepth) { return null; }
 ```
 
 #### `OnBradleyApcHunt`
 Intercepts/can cancel `BradleyAPC.UpdateMovement_Hunt` runs (`OnBradleyApcHunt`).
-```c#
+```csharp
 private object? OnBradleyApcHunt() { return null; }
 ```
 
 #### `OnBradleyApcInitialize`
 Intercepts/can cancel `BradleyAPC.Initialize` runs (`OnBradleyApcInitialize`).
-```c#
+```csharp
 private object? OnBradleyApcInitialize() { return null; }
 ```
 
 #### `OnBradleyApcPatrol`
 Intercepts/can cancel `BradleyAPC.UpdateMovement_Patrol` runs (`OnBradleyApcPatrol`).
-```c#
+```csharp
 private object? OnBradleyApcPatrol() { return null; }
 ```
 
 #### `OnBradleyApcThink`
 Intercepts/can cancel `BradleyAPC.DoSimpleAI` runs (`OnBradleyApcThink`).
-```c#
+```csharp
 private object? OnBradleyApcThink() { return null; }
 ```
 
 #### `OnCatapultFire`
 Intercepts/can cancel `Catapult.Fire` runs (`OnCatapultFire`).
-```c#
+```csharp
 private object? OnCatapultFire(BasePlayer shooter, Single force) { return null; }
 ```
 
 #### `OnCodeChange`
 Intercepts/can cancel `ModularCarGarage.RPC_RequestNewCode` runs (`OnCodeChange`).
-```c#
+```csharp
 private object? OnCodeChange(RPCMessage msg) { return null; }
 ```
 
 #### `OnCupboardAuthorize`
 Intercepts/can cancel `VehiclePrivilege.AddSelfAuthorize` runs (`OnCupboardAuthorize`).
-```c#
+```csharp
 private object? OnCupboardAuthorize(RPCMessage rpc) { return null; }
 ```
 
 #### `OnCupboardClearList`
 Intercepts/can cancel `VehiclePrivilege.ClearList` runs (`OnCupboardClearList`).
-```c#
+```csharp
 private object? OnCupboardClearList(RPCMessage rpc) { return null; }
 ```
 
 #### `OnCupboardDeauthorize`
 Intercepts/can cancel `VehiclePrivilege.RemoveSelfAuthorize` runs (`OnCupboardDeauthorize`).
-```c#
+```csharp
 private object? OnCupboardDeauthorize(RPCMessage rpc) { return null; }
 ```
 
 #### `OnEngineLoadoutRefresh`
 Intercepts/can cancel `Rust.Modular.EngineStorage.RefreshLoadoutData` runs (`OnEngineLoadoutRefresh`).
-```c#
+```csharp
 private object? OnEngineLoadoutRefresh() { return null; }
 ```
 
 #### `OnEngineStart`
 Notifies when `MotorRowboat.EngineToggle` runs (`OnEngineStart`).
-```c#
+```csharp
 private void OnEngineStart(Boolean wantsOn) {  }
 ```
 
 #### `OnEngineStart`
 Notifies when `VehicleEngineController`1.TryStartEngine` runs (`OnEngineStart`).
-```c#
+```csharp
 private void OnEngineStart(BasePlayer player) {  }
 ```
 
 #### `OnEngineStarted`
 Notifies when `VehicleEngineController`1.TryStartEngine` runs (`OnEngineStarted`).
-```c#
+```csharp
 private void OnEngineStarted(BasePlayer player) {  }
 ```
 
 #### `OnEngineStarted`
 Notifies when `MotorRowboat.EngineToggle` runs (`OnEngineStarted`).
-```c#
+```csharp
 private void OnEngineStarted(Boolean wantsOn) {  }
 ```
 
 #### `OnEngineStartFinished`
 Notifies when `VehicleEngineController`1.FinishStartingEngine` runs (`OnEngineStartFinished`).
-```c#
+```csharp
 private void OnEngineStartFinished() {  }
 ```
 
 #### `OnEngineStatsRefresh`
 Intercepts/can cancel `VehicleModuleEngine.RefreshPerformanceStats` runs (`OnEngineStatsRefresh`).
-```c#
+```csharp
 private object? OnEngineStatsRefresh(EngineStorage engineStorage) { return null; }
 ```
 
 #### `OnEngineStatsRefreshed`
 Notifies when `VehicleModuleEngine.RefreshPerformanceStats` runs (`OnEngineStatsRefreshed`).
-```c#
+```csharp
 private void OnEngineStatsRefreshed(EngineStorage engineStorage) {  }
 ```
 
 #### `OnEngineStop`
 Notifies when `VehicleEngineController`1.StopEngine` runs (`OnEngineStop`).
-```c#
+```csharp
 private void OnEngineStop() {  }
 ```
 
 #### `OnEngineStopped`
 Notifies when `VehicleEngineController`1.StopEngine` runs (`OnEngineStopped`).
-```c#
+```csharp
 private void OnEngineStopped() {  }
 ```
 
 #### `OnHelicopterAttack`
 Intercepts/can cancel `CH47HelicopterAIController.OnAttacked` runs (`OnHelicopterAttack`).
-```c#
+```csharp
 private object? OnHelicopterAttack(HitInfo info) { return null; }
 ```
 
 #### `OnHelicopterDropCrate`
 Notifies when `CH47HelicopterAIController.DropCrate` runs (`OnHelicopterDropCrate`).
-```c#
+```csharp
 private void OnHelicopterDropCrate() {  }
 ```
 
 #### `OnHelicopterDropDoorOpen`
 Intercepts/can cancel `CH47HelicopterAIController.SetDropDoorOpen` runs (`OnHelicopterDropDoorOpen`).
-```c#
+```csharp
 private object? OnHelicopterDropDoorOpen(Boolean open) { return null; }
 ```
 
 #### `OnHelicopterOutOfCrates`
 Intercepts/can cancel `CH47HelicopterAIController.OutOfCrates` runs (`OnHelicopterOutOfCrates`).
-```c#
+```csharp
 private object? OnHelicopterOutOfCrates() { return null; }
 ```
 
 #### `OnHelicopterRetire`
 Intercepts/can cancel `PatrolHelicopterAI.Retire` runs (`OnHelicopterRetire`).
-```c#
+```csharp
 private object? OnHelicopterRetire() { return null; }
 ```
 
 #### `OnHelicopterStrafeEnter`
 Intercepts/can cancel `PatrolHelicopterAI.StartStrafe` runs (`OnHelicopterStrafeEnter`).
-```c#
+```csharp
 private object? OnHelicopterStrafeEnter(BasePlayer strafeTarget, Boolean shouldUseNapalm) { return null; }
 ```
 
 #### `OnHelicopterTarget`
 Intercepts/can cancel `HelicopterTurret.SetTarget` runs (`OnHelicopterTarget`).
-```c#
+```csharp
 private object? OnHelicopterTarget(BaseCombatEntity newTarget) { return null; }
 ```
 
 #### `OnHotAirBalloonCanModifyEquipment`
 Notifies when `HotAirBalloon.CanModifyEquipment` runs (`OnHotAirBalloonCanModifyEquipment`).
-```c#
+```csharp
 private void OnHotAirBalloonCanModifyEquipment() {  }
 ```
 
 #### `OnHotAirBalloonDelayNextUpgrade`
 Notifies when `HotAirBalloon.DelayNextUpgrade` runs (`OnHotAirBalloonDelayNextUpgrade`).
-```c#
+```csharp
 private void OnHotAirBalloonDelayNextUpgrade(Single delay) {  }
 ```
 
 #### `OnHotAirBalloonGetEquipmentCount`
 Notifies when `HotAirBalloon.GetEquipmentCount` runs (`OnHotAirBalloonGetEquipmentCount`).
-```c#
+```csharp
 private void OnHotAirBalloonGetEquipmentCount(ItemModHABEquipment item) {  }
 ```
 
 #### `OnHotAirBalloonInitShared`
 Notifies when `HotAirBalloon.InitShared` runs (`OnHotAirBalloonInitShared`).
-```c#
+```csharp
 private void OnHotAirBalloonInitShared() {  }
 ```
 
 #### `OnHotAirBalloonRemoveItemsOfType`
 Notifies when `HotAirBalloon.RemoveItemsOfType` runs (`OnHotAirBalloonRemoveItemsOfType`).
-```c#
+```csharp
 private void OnHotAirBalloonRemoveItemsOfType(ItemModHABEquipment item) {  }
 ```
 
 #### `OnLockRemove`
 Intercepts/can cancel `ModularCarGarage.RPC_RequestRemoveLock` runs (`OnLockRemove`).
-```c#
+```csharp
 private object? OnLockRemove(RPCMessage msg) { return null; }
 ```
 
 #### `OnMlrsFire`
 Intercepts/can cancel `MLRS.Fire` runs (`OnMlrsFire`).
-```c#
+```csharp
 private object? OnMlrsFire(BasePlayer owner) { return null; }
 ```
 
 #### `OnMlrsFired`
 Notifies when `MLRS.Fire` runs (`OnMlrsFired`).
-```c#
+```csharp
 private void OnMlrsFired(BasePlayer owner) {  }
 ```
 
 #### `OnMlrsFiringEnded`
 Notifies when `MLRS.EndFiring` runs (`OnMlrsFiringEnded`).
-```c#
+```csharp
 private void OnMlrsFiringEnded() {  }
 ```
 
 #### `OnMlrsRocketFired`
 Notifies when `MLRS.FireNextRocket` runs (`OnMlrsRocketFired`).
-```c#
+```csharp
 private void OnMlrsRocketFired() {  }
 ```
 
 #### `OnMlrsTarget`
 Intercepts/can cancel `MLRS.SetUserTargetHitPos` runs (`OnMlrsTarget`).
-```c#
+```csharp
 private object? OnMlrsTarget(Vector3 worldPos) { return null; }
 ```
 
 #### `OnMlrsTargetSet`
 Notifies when `MLRS.SetUserTargetHitPos` runs (`OnMlrsTargetSet`).
-```c#
+```csharp
 private void OnMlrsTargetSet(Vector3 worldPos) {  }
 ```
 
 #### `OnModularCarDoServerDestroy`
 Notifies when `ModularCar.DoServerDestroy` runs (`OnModularCarDoServerDestroy`).
-```c#
+```csharp
 private void OnModularCarDoServerDestroy() {  }
 ```
 
 #### `OnModularCarGetHandbrakeInput`
 Notifies when `ModularCar.GetHandbrakeInput` runs (`OnModularCarGetHandbrakeInput`).
-```c#
+```csharp
 private void OnModularCarGetHandbrakeInput() {  }
 ```
 
 #### `OnModularCarGetSteerInput`
 Notifies when `ModularCar.GetSteerInput` runs (`OnModularCarGetSteerInput`).
-```c#
+```csharp
 private void OnModularCarGetSteerInput() {  }
 ```
 
 #### `OnModularCarGetSteerMaxMult`
 Notifies when `ModularCar.GetSteerMaxMult` runs (`OnModularCarGetSteerMaxMult`).
-```c#
+```csharp
 private void OnModularCarGetSteerMaxMult(Single speed) {  }
 ```
 
 #### `OnModularCarGetSteerSpeedMod`
 Notifies when `ModularCar.GetSteerSpeedMod` runs (`OnModularCarGetSteerSpeedMod`).
-```c#
+```csharp
 private void OnModularCarGetSteerSpeedMod(Single speed) {  }
 ```
 
 #### `OnMotorRowboatDoServerDestroy`
 Notifies when `MotorRowboat.DoServerDestroy` runs (`OnMotorRowboatDoServerDestroy`).
-```c#
+```csharp
 private void OnMotorRowboatDoServerDestroy() {  }
 ```
 
 #### `OnMotorRowboatGetFuelSystem`
 Notifies when `MotorRowboat.GetFuelSystem` runs (`OnMotorRowboatGetFuelSystem`).
-```c#
+```csharp
 private void OnMotorRowboatGetFuelSystem() {  }
 ```
 
 #### `OnMotorRowboatInitShared`
 Notifies when `MotorRowboat.InitShared` runs (`OnMotorRowboatInitShared`).
-```c#
+```csharp
 private void OnMotorRowboatInitShared() {  }
 ```
 
 #### `OnMotorRowboatOnChildAdded`
 Notifies when `MotorRowboat.OnChildAdded` runs (`OnMotorRowboatOnChildAdded`).
-```c#
+```csharp
 private void OnMotorRowboatOnChildAdded(BaseEntity child) {  }
 ```
 
 #### `OnMotorRowboatStartingFuelUnits`
 Notifies when `MotorRowboat.StartingFuelUnits` runs (`OnMotorRowboatStartingFuelUnits`).
-```c#
+```csharp
 private void OnMotorRowboatStartingFuelUnits() {  }
 ```
 
 #### `OnRHIBDriverInput`
 Notifies when `RHIB.DriverInput` runs (`OnRHIBDriverInput`).
-```c#
+```csharp
 private void OnRHIBDriverInput(InputState inputState, BasePlayer player) {  }
 ```
 
 #### `OnRHIBEngineOn`
 Notifies when `RHIB.EngineOn` runs (`OnRHIBEngineOn`).
-```c#
+```csharp
 private void OnRHIBEngineOn() {  }
 ```
 
 #### `OnRHIBLightToggle`
 Notifies when `RHIB.LightToggle` runs (`OnRHIBLightToggle`).
-```c#
+```csharp
 private void OnRHIBLightToggle(BasePlayer player) {  }
 ```
 
 #### `OnRHIBServer_Release`
 Notifies when `RHIB.Server_Release` runs (`OnRHIBServer_Release`).
-```c#
+```csharp
 private void OnRHIBServer_Release(RPCMessage msg) {  }
 ```
 
 #### `OnRHIBVehicleFixedUpdate`
 Notifies when `RHIB.VehicleFixedUpdate` runs (`OnRHIBVehicleFixedUpdate`).
-```c#
+```csharp
 private void OnRHIBVehicleFixedUpdate() {  }
 ```
 
 #### `OnScrapTransportHelicopterDelayedNetworking`
 Notifies when `ScrapTransportHelicopter.DelayedNetworking` runs (`OnScrapTransportHelicopterDelayedNetworking`).
-```c#
+```csharp
 private void OnScrapTransportHelicopterDelayedNetworking() {  }
 ```
 
 #### `OnScrapTransportHelicopterGetDamageMultiplier`
 Notifies when `ScrapTransportHelicopter.GetDamageMultiplier` runs (`OnScrapTransportHelicopterGetDamageMultiplier`).
-```c#
+```csharp
 private void OnScrapTransportHelicopterGetDamageMultiplier(BaseEntity ent) {  }
 ```
 
 #### `OnScrapTransportHelicopterOnFlagsChanged`
 Notifies when `ScrapTransportHelicopter.OnFlagsChanged` runs (`OnScrapTransportHelicopterOnFlagsChanged`).
-```c#
+```csharp
 private void OnScrapTransportHelicopterOnFlagsChanged(Flags old, Flags next) {  }
 ```
 
 #### `OnScrapTransportHelicopterOnHealthChanged`
 Notifies when `ScrapTransportHelicopter.OnHealthChanged` runs (`OnScrapTransportHelicopterOnHealthChanged`).
-```c#
+```csharp
 private void OnScrapTransportHelicopterOnHealthChanged(Single oldvalue, Single newvalue) {  }
 ```
 
 #### `OnScrapTransportHelicopterOnHurtTriggerOccupant`
 Notifies when `ScrapTransportHelicopter.OnHurtTriggerOccupant` runs (`OnScrapTransportHelicopterOnHurtTriggerOccupant`).
-```c#
+```csharp
 private void OnScrapTransportHelicopterOnHurtTriggerOccupant(BaseEntity hurtEntity, DamageType damageType, Single damageTotal) {  }
 ```
 
 #### `OnTrainCarUncouple`
 Intercepts/can cancel `TrainCar.RPC_WantsUncouple` runs (`OnTrainCarUncouple`).
-```c#
+```csharp
 private object? OnTrainCarUncouple(RPCMessage msg) { return null; }
 ```
 
 #### `OnTrainEngineGetFuelSystem`
 Notifies when `TrainEngine.GetFuelSystem` runs (`OnTrainEngineGetFuelSystem`).
-```c#
+```csharp
 private void OnTrainEngineGetFuelSystem() {  }
 ```
 
 #### `OnTrainEngineLightToggle`
 Notifies when `TrainEngine.LightToggle` runs (`OnTrainEngineLightToggle`).
-```c#
+```csharp
 private void OnTrainEngineLightToggle(BasePlayer player) {  }
 ```
 
 #### `OnTrainEngineOnAttacked`
 Notifies when `TrainEngine.OnAttacked` runs (`OnTrainEngineOnAttacked`).
-```c#
+```csharp
 private void OnTrainEngineOnAttacked(HitInfo info) {  }
 ```
 
 #### `OnTrainEngineOnChildAdded`
 Notifies when `TrainEngine.OnChildAdded` runs (`OnTrainEngineOnChildAdded`).
-```c#
+```csharp
 private void OnTrainEngineOnChildAdded(BaseEntity child) {  }
 ```
 
 #### `OnTrainEngineVehicleFixedUpdate`
 Notifies when `TrainEngine.VehicleFixedUpdate` runs (`OnTrainEngineVehicleFixedUpdate`).
-```c#
+```csharp
 private void OnTrainEngineVehicleFixedUpdate() {  }
 ```
 
 #### `OnTugboatAntiHackVelocity`
 Notifies when `Tugboat.AntiHackVelocity` runs (`OnTugboatAntiHackVelocity`).
-```c#
+```csharp
 private void OnTugboatAntiHackVelocity() {  }
 ```
 
 #### `OnTugboatBoatDecay`
 Notifies when `Tugboat.BoatDecay` runs (`OnTugboatBoatDecay`).
-```c#
+```csharp
 private void OnTugboatBoatDecay() {  }
 ```
 
 #### `OnTugboatLightToggle`
 Notifies when `Tugboat.LightToggle` runs (`OnTugboatLightToggle`).
-```c#
+```csharp
 private void OnTugboatLightToggle(BasePlayer player) {  }
 ```
 
 #### `OnTugboatStartingFuelUnits`
 Notifies when `Tugboat.StartingFuelUnits` runs (`OnTugboatStartingFuelUnits`).
-```c#
+```csharp
 private void OnTugboatStartingFuelUnits() {  }
 ```
 
 #### `OnTugboatVehicleFixedUpdate`
 Notifies when `Tugboat.VehicleFixedUpdate` runs (`OnTugboatVehicleFixedUpdate`).
-```c#
+```csharp
 private void OnTugboatVehicleFixedUpdate() {  }
 ```
 
 #### `OnVehicleHornPressed`
 Notifies when `VehicleModuleSeating.PlayerServerInput` runs (`OnVehicleHornPressed`).
-```c#
+```csharp
 private void OnVehicleHornPressed(InputState inputState, BasePlayer player) {  }
 ```
 
 #### `OnVehicleLockableCheck`
 Intercepts/can cancel `ModularCarCodeLock.CanHaveALock` runs (`OnVehicleLockableCheck`).
-```c#
+```csharp
 private object? OnVehicleLockableCheck() { return null; }
 ```
 
 #### `OnVehicleLockRequest`
 Intercepts/can cancel `ModularCarGarage.RPC_RequestAddLock` runs (`OnVehicleLockRequest`).
-```c#
+```csharp
 private object? OnVehicleLockRequest(RPCMessage msg) { return null; }
 ```
 
 #### `OnVehicleModuleDeselected`
 Notifies when `ModularCarGarage.RPC_DeselectedLootItem` runs (`OnVehicleModuleDeselected`).
-```c#
+```csharp
 private void OnVehicleModuleDeselected(RPCMessage msg) {  }
 ```
 
 #### `OnVehicleModuleMove`
 Intercepts/can cancel `BaseModularVehicle.CanMoveFrom` runs (`OnVehicleModuleMove`).
-```c#
+```csharp
 private object? OnVehicleModuleMove(BasePlayer player, Item item) { return null; }
 ```
 
 #### `OnVehicleModulesAssign`
 Intercepts/can cancel `ModularCar.SpawnPreassignedModules` runs (`OnVehicleModulesAssign`).
-```c#
+```csharp
 private object? OnVehicleModulesAssign() { return null; }
 ```
 
 #### `OnVehicleModulesAssigned`
 Notifies when `ModularCar.SpawnPreassignedModules` runs (`OnVehicleModulesAssigned`).
-```c#
+```csharp
 private void OnVehicleModulesAssigned() {  }
 ```
 
 #### `OnVehicleModuleSelect`
 Intercepts/can cancel `ModularCarGarage.RPC_SelectedLootItem` runs (`OnVehicleModuleSelect`).
-```c#
+```csharp
 private object? OnVehicleModuleSelect(RPCMessage msg) { return null; }
 ```
 
 #### `OnVehicleModuleSelected`
 Notifies when `ModularCarGarage.RPC_SelectedLootItem` runs (`OnVehicleModuleSelected`).
-```c#
+```csharp
 private void OnVehicleModuleSelected(RPCMessage msg) {  }
 ```
 
 #### `OnVehicleModuleSelectedFix`
 Notifies when `ModularCarGarage.RPC_SelectedLootItem` runs (`OnVehicleModuleSelectedFix`).
-```c#
+```csharp
 private void OnVehicleModuleSelectedFix(RPCMessage msg) {  }
 ```
 
 #### `OnVehicleNewLockRequest`
 Intercepts/can cancel `ModularCarGarage.RPC_RequestNewCode` runs (`OnVehicleNewLockRequest`).
-```c#
+```csharp
 private object? OnVehicleNewLockRequest(RPCMessage msg) { return null; }
 ```
 
 #### `OnVehiclePush`
 Intercepts/can cancel `BaseVehicle.RPC_WantsPush` runs (`OnVehiclePush`).
-```c#
+```csharp
 private object? OnVehiclePush(RPCMessage msg) { return null; }
 ```
 
 #### `OnVehicleRemoveLockRequest`
 Intercepts/can cancel `ModularCarGarage.RPC_RequestRemoveLock` runs (`OnVehicleRemoveLockRequest`).
-```c#
+```csharp
 private object? OnVehicleRemoveLockRequest(RPCMessage msg) { return null; }
 ```
 
@@ -6265,145 +6265,145 @@ private object? OnVehicleRemoveLockRequest(RPCMessage msg) { return null; }
 
 #### `CanAccessVendingMachine`
 Intercepts/can cancel `MarketTerminal.<GetDeliveryEligibleVendingMachines>g__IsEligible|27_0` runs (`CanAccessVendingMachine`).
-```c#
+```csharp
 private object? CanAccessVendingMachine(VendingMachine vendingMachine, Vector3 offset, Int32 n) { return null; }
 ```
 
 #### `CanAdministerVending`
 Intercepts/can cancel `VendingMachine.CanPlayerAdmin` runs (`CanAdministerVending`).
-```c#
+```csharp
 private object? CanAdministerVending(BasePlayer player) { return null; }
 ```
 
 #### `CanAdministerVending`
 Intercepts/can cancel `NPCVendingMachine.CanPlayerAdmin` runs (`CanAdministerVending`).
-```c#
+```csharp
 private object? CanAdministerVending(BasePlayer player) { return null; }
 ```
 
 #### `CanPurchaseItem`
 Intercepts/can cancel `VendingMachine.DoTransaction` runs (`CanPurchaseItem`).
-```c#
+```csharp
 private object? CanPurchaseItem(BasePlayer buyer, Int32 sellOrderId, Int32 numberOfTransactions, ItemContainer targetContainer, Action`2 onCurrencyRemoved, Action`2 onItemPurchased, MarketTerminal droneMarketTerminal) { return null; }
 ```
 
 #### `CanUseVending`
 Intercepts/can cancel `VendingMachine.CanOpenLootPanel` runs (`CanUseVending`).
-```c#
+```csharp
 private object? CanUseVending(BasePlayer player, String panelName) { return null; }
 ```
 
 #### `CanVendingAcceptItem`
 Intercepts/can cancel `VendingMachine.CanAcceptItem` runs (`CanVendingAcceptItem`).
-```c#
+```csharp
 private object? CanVendingAcceptItem(BasePlayer player, Item item, Int32 targetSlot) { return null; }
 ```
 
 #### `OnAddVendingOffer`
 Notifies when `VendingMachine.AddSellOrder` runs (`OnAddVendingOffer`).
-```c#
+```csharp
 private void OnAddVendingOffer(Int32 itemToSellID, Int32 itemToSellAmount, Int32 currencyToUseID, Int32 currencyAmount, Byte bpState, UInt64 sellSkinId, UInt64 costSkinId) {  }
 ```
 
 #### `OnBuyVendingItem`
 Intercepts/can cancel `VendingMachine.BuyItem` runs (`OnBuyVendingItem`).
-```c#
+```csharp
 private object? OnBuyVendingItem(RPCMessage rpc) { return null; }
 ```
 
 #### `OnDeleteVendingOffer`
 Notifies when `VendingMachine.RPC_DeleteSellOrder` runs (`OnDeleteVendingOffer`).
-```c#
+```csharp
 private void OnDeleteVendingOffer(RPCMessage msg) {  }
 ```
 
 #### `OnGiveSoldItem`
 Intercepts/can cancel `VendingMachine.GiveSoldItem` runs (`OnGiveSoldItem`).
-```c#
+```csharp
 private object? OnGiveSoldItem(Item soldItem, BasePlayer buyer) { return null; }
 ```
 
 #### `OnOpenVendingAdmin`
 Notifies when `VendingMachine.RPC_OpenAdmin` runs (`OnOpenVendingAdmin`).
-```c#
+```csharp
 private void OnOpenVendingAdmin(RPCMessage msg) {  }
 ```
 
 #### `OnRefreshVendingStock`
 Notifies when `VendingMachine.RefreshSellOrderStockLevel` runs (`OnRefreshVendingStock`).
-```c#
+```csharp
 private void OnRefreshVendingStock(ItemDefinition itemDef) {  }
 ```
 
 #### `OnRotateVendingMachine`
 Intercepts/can cancel `VendingMachine.RPC_RotateVM` runs (`OnRotateVendingMachine`).
-```c#
+```csharp
 private object? OnRotateVendingMachine(RPCMessage msg) { return null; }
 ```
 
 #### `OnTakeCurrencyItem`
 Intercepts/can cancel `VendingMachine.TakeCurrencyItem` runs (`OnTakeCurrencyItem`).
-```c#
+```csharp
 private object? OnTakeCurrencyItem(Item takenCurrencyItem) { return null; }
 ```
 
 #### `OnTakeCurrencyItem`
 Intercepts/can cancel `NPCVendingMachine.TakeCurrencyItem` runs (`OnTakeCurrencyItem`).
-```c#
+```csharp
 private object? OnTakeCurrencyItem(Item takenCurrencyItem) { return null; }
 ```
 
 #### `OnToggleVendingBroadcast`
 Notifies when `VendingMachine.RPC_Broadcast` runs (`OnToggleVendingBroadcast`).
-```c#
+```csharp
 private void OnToggleVendingBroadcast(RPCMessage msg) {  }
 ```
 
 #### `OnVendingShopOpen`
 Intercepts/can cancel `VendingMachine.RPC_OpenShop` runs (`OnVendingShopOpen`).
-```c#
+```csharp
 private object? OnVendingShopOpen(RPCMessage msg) { return null; }
 ```
 
 #### `OnVendingShopOpen`
 Intercepts/can cancel `NPCTalking.OnConversationAction` runs (`OnVendingShopOpen`).
-```c#
+```csharp
 private object? OnVendingShopOpen(BasePlayer player, String action) { return null; }
 ```
 
 #### `OnVendingShopOpen`
 Intercepts/can cancel `TravellingVendor.SV_OpenMenu` runs (`OnVendingShopOpen`).
-```c#
+```csharp
 private object? OnVendingShopOpen(RPCMessage msg) { return null; }
 ```
 
 #### `OnVendingShopOpened`
 Notifies when `VendingMachine.RPC_OpenShop` runs (`OnVendingShopOpened`).
-```c#
+```csharp
 private void OnVendingShopOpened(RPCMessage msg) {  }
 ```
 
 #### `OnVendingShopOpened`
 Notifies when `NPCTalking.OnConversationAction` runs (`OnVendingShopOpened`).
-```c#
+```csharp
 private void OnVendingShopOpened(BasePlayer player, String action) {  }
 ```
 
 #### `OnVendingShopOpened`
 Notifies when `TravellingVendor.SV_OpenMenu` runs (`OnVendingShopOpened`).
-```c#
+```csharp
 private void OnVendingShopOpened(RPCMessage msg) {  }
 ```
 
 #### `OnVendingShopRename`
 Intercepts/can cancel `VendingMachine.RPC_UpdateShopName` runs (`OnVendingShopRename`).
-```c#
+```csharp
 private object? OnVendingShopRename(RPCMessage msg) { return null; }
 ```
 
 #### `OnVendingTransaction`
 Intercepts/can cancel `VendingMachine.DoTransaction` runs (`OnVendingTransaction`).
-```c#
+```csharp
 private object? OnVendingTransaction(BasePlayer buyer, Int32 sellOrderId, Int32 numberOfTransactions, ItemContainer targetContainer, Action`2 onCurrencyRemoved, Action`2 onItemPurchased, MarketTerminal droneMarketTerminal) { return null; }
 ```
 
@@ -6411,175 +6411,175 @@ private object? OnVendingTransaction(BasePlayer buyer, Int32 sellOrderId, Int32 
 
 #### `CanBeHomingTargeted`
 Intercepts/can cancel `BaseHelicopter.IsValidHomingTarget` runs (`CanBeHomingTargeted`).
-```c#
+```csharp
 private object? CanBeHomingTargeted() { return null; }
 ```
 
 #### `CanBeHomingTargeted`
 Intercepts/can cancel `CH47Helicopter.IsValidHomingTarget` runs (`CanBeHomingTargeted`).
-```c#
+```csharp
 private object? CanBeHomingTargeted() { return null; }
 ```
 
 #### `CanBeHomingTargeted`
 Intercepts/can cancel `PlayerHelicopter.IsValidHomingTarget` runs (`CanBeHomingTargeted`).
-```c#
+```csharp
 private object? CanBeHomingTargeted() { return null; }
 ```
 
 #### `CanBeHomingTargeted`
 Intercepts/can cancel `PatrolHelicopter.IsValidHomingTarget` runs (`CanBeHomingTargeted`).
-```c#
+```csharp
 private object? CanBeHomingTargeted() { return null; }
 ```
 
 #### `CanBeHomingTargeted`
 Intercepts/can cancel `HeliPilotFlare.IsValidHomingTarget` runs (`CanBeHomingTargeted`).
-```c#
+```csharp
 private object? CanBeHomingTargeted() { return null; }
 ```
 
 #### `CanCreateWorldProjectile`
 Intercepts/can cancel `BasePlayer.CreateWorldProjectile` runs (`CanCreateWorldProjectile`).
-```c#
+```csharp
 private object? CanCreateWorldProjectile(HitInfo info, ItemDefinition itemDef, ItemModProjectile itemMod, Projectile projectilePrefab, Item recycleItem) { return null; }
 ```
 
 #### `CanFireLiquidWeapon`
 Intercepts/can cancel `LiquidWeapon.CanFire` runs (`CanFireLiquidWeapon`).
-```c#
+```csharp
 private object? CanFireLiquidWeapon(BasePlayer player) { return null; }
 ```
 
 #### `OnAmmoSwitch`
 Intercepts/can cancel `BaseProjectile.SwitchAmmoTo` runs (`OnAmmoSwitch`).
-```c#
+```csharp
 private object? OnAmmoSwitch(RPCMessage msg) { return null; }
 ```
 
 #### `OnAmmoUnload`
 Intercepts/can cancel `BaseProjectile.UnloadAmmo` runs (`OnAmmoUnload`).
-```c#
+```csharp
 private object? OnAmmoUnload(Item item, BasePlayer player) { return null; }
 ```
 
 #### `OnExplosiveDropped`
 Notifies when `ThrownWeapon.DoDrop` runs (`OnExplosiveDropped`).
-```c#
+```csharp
 private void OnExplosiveDropped(RPCMessage msg) {  }
 ```
 
 #### `OnExplosiveDud`
 Notifies when `DudTimedExplosive.Explode` runs (`OnExplosiveDud`).
-```c#
+```csharp
 private void OnExplosiveDud() {  }
 ```
 
 #### `OnExplosiveFuseSet`
 Intercepts/can cancel `TimedExplosive.SetFuse` runs (`OnExplosiveFuseSet`).
-```c#
+```csharp
 private object? OnExplosiveFuseSet(Single fuseLength) { return null; }
 ```
 
 #### `OnExplosiveThrown`
 Notifies when `ThrownWeapon.DoThrow` runs (`OnExplosiveThrown`).
-```c#
+```csharp
 private void OnExplosiveThrown(RPCMessage msg) {  }
 ```
 
 #### `OnFireBallDamage`
 Notifies when `FireBall.DoRadialDamage` runs (`OnFireBallDamage`).
-```c#
+```csharp
 private void OnFireBallDamage() {  }
 ```
 
 #### `OnFireBallSpread`
 Notifies when `FireBall.TryToSpread` runs (`OnFireBallSpread`).
-```c#
+```csharp
 private void OnFireBallSpread() {  }
 ```
 
 #### `OnFlameExplosion`
 Notifies when `FlameExplosive.FlameExplode` runs (`OnFlameExplosion`).
-```c#
+```csharp
 private void OnFlameExplosion(Vector3 surfaceNormal) {  }
 ```
 
 #### `OnFlameThrowerBurn`
 Notifies when `FlameThrower.FlameTick` runs (`OnFlameThrowerBurn`).
-```c#
+```csharp
 private void OnFlameThrowerBurn() {  }
 ```
 
 #### `OnImpactEffectCreate`
 Intercepts/can cancel `Effect/server.ImpactEffect` runs (`OnImpactEffectCreate`).
-```c#
+```csharp
 private object? OnImpactEffectCreate(HitInfo, System.String) { return null; }
 ```
 
 #### `OnLiquidWeaponFired`
 Notifies when `LiquidWeapon.StartFiring` runs (`OnLiquidWeaponFired`).
-```c#
+```csharp
 private void OnLiquidWeaponFired(RPCMessage msg) {  }
 ```
 
 #### `OnLiquidWeaponFiringStopped`
 Notifies when `LiquidWeapon.StopFiring` runs (`OnLiquidWeaponFiringStopped`).
-```c#
+```csharp
 private void OnLiquidWeaponFiringStopped() {  }
 ```
 
 #### `OnMagazineReload`
 Intercepts/can cancel `BaseProjectile.TryReloadMagazine` runs (`OnMagazineReload`).
-```c#
+```csharp
 private object? OnMagazineReload(IAmmoContainer ammoSource, Int32 desiredAmount, Boolean shouldUpdateShieldState) { return null; }
 ```
 
 #### `OnMeleeThrown`
 Notifies when `BaseMelee.CLProject` runs (`OnMeleeThrown`).
-```c#
+```csharp
 private void OnMeleeThrown(RPCMessage msg) {  }
 ```
 
 #### `OnProjectileRicochet`
 Intercepts/can cancel `BasePlayer.OnProjectileRicochet` runs (`OnProjectileRicochet`).
-```c#
+```csharp
 private object? OnProjectileRicochet(RPCMessage msg) { return null; }
 ```
 
 #### `OnRocketLaunched`
 Notifies when `BaseLauncher.SV_Launch` runs (`OnRocketLaunched`).
-```c#
+```csharp
 private void OnRocketLaunched(RPCMessage msg) {  }
 ```
 
 #### `OnTimedExplosiveExplode`
 Intercepts/can cancel `TimedExplosive.Explode` runs (`OnTimedExplosiveExplode`).
-```c#
+```csharp
 private object? OnTimedExplosiveExplode(Vector3 explosionFxPos) { return null; }
 ```
 
 #### `OnWeaponFired`
 Notifies when `BaseProjectile.ProcessCLProject` runs (`OnWeaponFired`).
-```c#
+```csharp
 private void OnWeaponFired(RPCMessage msg, Boolean verified, BaseMountable mount) {  }
 ```
 
 #### `OnWeaponModChange`
 Intercepts/can cancel `BaseProjectile.DelayedModsChanged` runs (`OnWeaponModChange`).
-```c#
+```csharp
 private object? OnWeaponModChange() { return null; }
 ```
 
 #### `OnWeaponReload`
 Intercepts/can cancel `BaseProjectile.ProcessStartReload` runs (`OnWeaponReload`).
-```c#
+```csharp
 private object? OnWeaponReload(RPCMessage msg, Boolean verified) { return null; }
 ```
 
 #### `OnWorldProjectileCreate`
 Intercepts/can cancel `BasePlayer.CreateWorldProjectile` runs (`OnWorldProjectileCreate`).
-```c#
+```csharp
 private object? OnWorldProjectileCreate(HitInfo info, ItemDefinition itemDef, ItemModProjectile itemMod, Projectile projectilePrefab, Item recycleItem) { return null; }
 ```
 
@@ -6587,49 +6587,49 @@ private object? OnWorldProjectileCreate(HitInfo info, ItemDefinition itemDef, It
 
 #### `OnTerrainCreate`
 Notifies when `TerrainGenerator.CreateTerrain` runs (`OnTerrainCreate`).
-```c#
+```csharp
 private void OnTerrainCreate(Int32 heightmapResolution, Int32 alphamapResolution) {  }
 ```
 
 #### `OnTerrainInitialized`
 Notifies when `TerrainMeta.PostSetupComponents` runs (`OnTerrainInitialized`).
-```c#
+```csharp
 private void OnTerrainInitialized() {  }
 ```
 
 #### `OnWorldPrefabSpawned`
 Notifies when `World.SpawnPrefab` runs (`OnWorldPrefabSpawned`).
-```c#
+```csharp
 private void OnWorldPrefabSpawned(String category, Prefab prefab, Vector3 position, Quaternion rotation, Vector3 scale) {  }
 ```
 
 #### `OnZiplineMountableAntiHackVelocity`
 Notifies when `ZiplineMountable.AntiHackVelocity` runs (`OnZiplineMountableAntiHackVelocity`).
-```c#
+```csharp
 private void OnZiplineMountableAntiHackVelocity() {  }
 ```
 
 #### `OnZiplineMountableGetLineEndPoint`
 Notifies when `ZiplineMountable.GetLineEndPoint` runs (`OnZiplineMountableGetLineEndPoint`).
-```c#
+```csharp
 private void OnZiplineMountableGetLineEndPoint(Boolean applyDismountOffset) {  }
 ```
 
 #### `OnZiplineMountableGetNextLinePoint`
 Notifies when `ZiplineMountable.GetNextLinePoint` runs (`OnZiplineMountableGetNextLinePoint`).
-```c#
+```csharp
 private void OnZiplineMountableGetNextLinePoint(Transform forTransform) {  }
 ```
 
 #### `OnZiplineMountableProcessBezierMovement`
 Notifies when `ZiplineMountable.ProcessBezierMovement` runs (`OnZiplineMountableProcessBezierMovement`).
-```c#
+```csharp
 private void OnZiplineMountableProcessBezierMovement(Single distanceToTravel) {  }
 ```
 
 #### `OnZiplineMountableSetDestination`
 Notifies when `ZiplineMountable.SetDestination` runs (`OnZiplineMountableSetDestination`).
-```c#
+```csharp
 private void OnZiplineMountableSetDestination(List`1 targetLinePoints, Vector3 lineStartPos, Quaternion lineStartRot) {  }
 ```
 

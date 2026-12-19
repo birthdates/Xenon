@@ -142,7 +142,7 @@ public static class AssemblyInspector
 
                 sb.AppendLine($"#### `{h.HookName}`");
                 sb.AppendLine(desc);
-                sb.AppendLine("```c#");
+                sb.AppendLine("```csharp");
                 sb.AppendLine($"private {retType} {h.HookName}({paramStr}) {{ {body} }}");
                 sb.AppendLine("```");
                 sb.AppendLine();
