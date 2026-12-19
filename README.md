@@ -35,7 +35,7 @@ Drop existing Oxide `.cs` plugins right into `xenon/plugins/`:
 - **Base Classes &amp; Interfaces**: `RustPlugin`, `CovalencePlugin`, `CSharpPlugin`, `IPlugin`, `IPlayer`, `IPlayerManager`, `IServer`, `GenericPosition`, `CommandType`
 - **Attributes**: `[Info]`, `[Description]`, `[HookMethod]`, `[PluginReference]`, `[ChatCommand]`, `[ConsoleCommand]`, `[Command]`
 - **Services &amp; Helpers**: `permission`, `lang`, `timer` (`Once`, `Every`, `Repeat`), `webrequest` (`Enqueue`), `Interface.Oxide.DataFileSystem` (`ReadObject<T>`, `WriteObject<T>`), `SendReply`, `PrintToChat`, `Puts`, `PrintWarning`, `PrintError`, `NextTick`
-- **Complete Hook &amp; Visibility Catalog**: Includes `909` `Assembly-CSharp.dll` hooks and `1,517` visibility modifiers imported from `Oxide.Rust` (plus Xenon's `OnStartup`, `OnTick`, `OnShutdown`).
+- **Complete Hook &amp; Visibility Catalog**: Includes `1,089` `Assembly-CSharp.dll` hooks and `1,518` visibility modifiers (from `Oxide.Rust` + modern Rust systems like `IndustrialCrafter`, `ClanManager`, `RidableHorse`, `Tugboat`, etc.). See **[docs/HOOKS.md](./docs/HOOKS.md)** for the full reference.
 
 ### 2. Zero-Boilerplate Configs, Data &amp; Logs
 - Every plugin has a built-in `Config` (`Dictionary<string, object?>`) with `IncludeFields = true`, `GetConfig<T>(key, defaultValue)`, and automatic `configs/*.json` hot-reload (`OnConfigReloaded()`).
