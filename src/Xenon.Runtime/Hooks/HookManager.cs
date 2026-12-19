@@ -52,6 +52,7 @@ public sealed class HookManager
 {
     public int MaxConsecutiveErrors { get; set; } = 10;
     public bool ProfilingEnabled { get; set; }
+    public double ProfilerSpikeThresholdMs { get; set; } = 10.0;
 
     // Copy-on-write immutable arrays per hook name for lock-free, zero-allocation hot-path reads
     private readonly ConcurrentDictionary<string, HookSubscriber[]> _hooks = new(StringComparer.Ordinal);
@@ -271,11 +272,13 @@ public sealed class HookManager
         {
             sub.Metrics.CircuitTripped = true;
             sub.Plugin.LogError($"Circuit breaker tripped for '{hookName}' after {sub.Metrics.ConsecutiveErrors} consecutive errors. Reload plugin to reset.");
+            if (!string.Equals(hookName, "OnCircuitBreakerTripped", StringComparison.Ordinal))
+                CallHook("OnCircuitBreakerTripped", sub.Plugin.Name, hookName, sub.Metrics.ConsecutiveErrors);
         }
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    private static void RecordTiming(HookMetrics metrics, long elapsedTicks, long allocBytes)
+    private void RecordTiming(HookMetrics metrics, long elapsedTicks, long allocBytes)
     {
         metrics.CallCount++;
         metrics.TotalTicks += elapsedTicks;
@@ -286,6 +289,13 @@ public sealed class HookManager
         metrics.TotalAllocBytes += allocBytes;
         if (allocBytes > metrics.MaxAllocBytes)
             metrics.MaxAllocBytes = allocBytes;
+
+        if (ProfilerSpikeThresholdMs > 0 && !string.Equals(metrics.HookName, "OnProfilerSpike", StringComparison.Ordinal))
+        {
+            var ms = elapsedTicks * 1000.0 / Stopwatch.Frequency;
+            if (ms >= ProfilerSpikeThresholdMs)
+                CallHook("OnProfilerSpike", metrics.PluginName, metrics.HookName, ms);
+        }
     }
 
     private static Action<Plugin> CompileZeroArgVoid(Type pluginType, MethodInfo method)

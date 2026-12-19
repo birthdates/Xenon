@@ -173,6 +173,8 @@ public sealed class PluginManager : IDisposable
                 foreach (var finding in scan.Findings)
                     Console.WriteLine($"  - {finding}");
 
+                _hooks.CallHook("OnSecurityWarning", name, scan.Findings);
+
                 if (_config.RequireExplicitApproval)
                 {
                     info.Status = PluginStatus.Error;
