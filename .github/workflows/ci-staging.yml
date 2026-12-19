@@ -43,11 +43,20 @@ jobs:
 
       - name: Package Release Artifacts
         run: |
+          mkdir -p "${{ runner.temp }}/pkg-linux/RustDedicated_Data/Managed"
+          mkdir -p "${{ runner.temp }}/pkg-windows/RustDedicated_Data/Managed"
           mkdir -p "${{ runner.temp }}/artifacts"
-          cp "${{ runner.temp }}/patch-work/rust-linux/RustDedicated_Data/Managed/Assembly-CSharp.patched.dll" "${{ runner.temp }}/artifacts/xenon-linux-Assembly-CSharp.patched.dll"
-          cp "${{ runner.temp }}/patch-work/rust-windows/RustDedicated_Data/Managed/Assembly-CSharp.patched.dll" "${{ runner.temp }}/artifacts/xenon-windows-Assembly-CSharp.patched.dll"
-          cp src/Xenon.Runtime/bin/Release/netstandard2.1/Xenon.Runtime.dll "${{ runner.temp }}/artifacts/"
-          cp xenon.patches.json "${{ runner.temp }}/artifacts/"
+
+          cp "${{ runner.temp }}/patch-work/runtime-pub/"*.dll "${{ runner.temp }}/pkg-linux/RustDedicated_Data/Managed/"
+          cp "${{ runner.temp }}/patch-work/rust-linux/RustDedicated_Data/Managed/Assembly-CSharp.patched.dll" \
+             "${{ runner.temp }}/pkg-linux/RustDedicated_Data/Managed/Assembly-CSharp.dll"
+
+          cp "${{ runner.temp }}/patch-work/runtime-pub/"*.dll "${{ runner.temp }}/pkg-windows/RustDedicated_Data/Managed/"
+          cp "${{ runner.temp }}/patch-work/rust-windows/RustDedicated_Data/Managed/Assembly-CSharp.patched.dll" \
+             "${{ runner.temp }}/pkg-windows/RustDedicated_Data/Managed/Assembly-CSharp.dll"
+
+          (cd "${{ runner.temp }}/pkg-linux" && zip -r "${{ runner.temp }}/artifacts/xenon-linux.zip" RustDedicated_Data)
+          (cd "${{ runner.temp }}/pkg-windows" && zip -r "${{ runner.temp }}/artifacts/xenon-windows.zip" RustDedicated_Data)
 
       - name: Upload Build Artifacts
         uses: actions/upload-artifact@v4
@@ -101,13 +110,12 @@ jobs:
           body: |
             Automated Xenon v1.0.0 release (verified on live Linux `RustDedicated` boot).
 
+            ### Installation
+            Extract the zip for your OS directly into your Rust Dedicated Server root directory (overwriting `RustDedicated_Data/Managed/Assembly-CSharp.dll`).
+
             ### Included Files
-            - `xenon-linux-Assembly-CSharp.patched.dll` — Patched Rust Dedicated Server DLL (Linux)
-            - `xenon-windows-Assembly-CSharp.patched.dll` — Patched Rust Dedicated Server DLL (Windows)
-            - `Xenon.Runtime.dll` — Xenon Runtime (`netstandard2.1` for Unity Mono)
-            - `xenon.patches.json` — Full patch manifest (1,089 hooks, 1,518 visibility modifiers)
+            - `xenon-linux.zip` — Patched `Assembly-CSharp.dll` + `Xenon.Runtime.dll` & dependencies (Linux)
+            - `xenon-windows.zip` — Patched `Assembly-CSharp.dll` + `Xenon.Runtime.dll` & dependencies (Windows)
           files: |
-            ${{ runner.temp }}/release-files/xenon-linux-Assembly-CSharp.patched.dll
-            ${{ runner.temp }}/release-files/xenon-windows-Assembly-CSharp.patched.dll
-            ${{ runner.temp }}/release-files/Xenon.Runtime.dll
-            ${{ runner.temp }}/release-files/xenon.patches.json
+            ${{ runner.temp }}/release-files/xenon-linux.zip
+            ${{ runner.temp }}/release-files/xenon-windows.zip
