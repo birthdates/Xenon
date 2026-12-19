@@ -1,3 +1,5 @@
+using Oxide.Core.Libraries;
+using Xenon.Runtime.Commands;
 using Xenon.Runtime.Core;
 using Xenon.Runtime.Permissions;
 using Xenon.Runtime.Storage;
@@ -38,6 +40,8 @@ public abstract class Plugin : Oxide.Core.Plugins.IPlugin
     public virtual object? CallHook(string hook, params object?[] args) => null;
 
     private Dictionary<string, object?>? _config;
+    private Timers? _timers;
+    private WebRequests? _webrequest;
 
     protected PermissionManager Permissions { get; private set; } = null!;
     protected ConfigManager Configs { get; private set; } = null!;
@@ -45,6 +49,8 @@ public abstract class Plugin : Oxide.Core.Plugins.IPlugin
     protected DataManager Data { get; private set; } = null!;
     protected XenonLogger? Logger { get; private set; }
     protected MainThreadDispatcher MainThread { get; private set; } = null!;
+    protected Timers timer => _timers ??= new Timers(MainThread);
+    protected WebRequests webrequest => _webrequest ??= new WebRequests(MainThread);
     protected Dictionary<string, object?> Config => _config ??= LoadConfig<Dictionary<string, object?>>();
 
     internal void AttachServices(

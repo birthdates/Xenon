@@ -9,14 +9,10 @@ namespace Oxide.Core.Plugins
     {
         private Permission? _permission;
         private Lang? _lang;
-        private Timers? _timers;
-        private WebRequests? _webrequest;
         private IPlayerManager? _players;
 
         protected Permission permission => _permission ??= new Permission(Permissions);
         protected Lang lang => _lang ??= new Lang(Lang);
-        protected Timers timer => _timers ??= new Timers(MainThread);
-        protected WebRequests webrequest => _webrequest ??= new WebRequests(MainThread);
         protected IPlayerManager players => _players ??= new RustPlayerManager(Permissions);
         protected IServer? server { get; set; }
 
