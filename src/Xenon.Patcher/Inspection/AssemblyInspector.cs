@@ -123,8 +123,6 @@ public static class AssemblyInspector
         {
             sb.AppendLine($"### {group.Key} ({group.Count()})");
             sb.AppendLine();
-            sb.AppendLine("| Hook | Target | Parameters | Return / Behavior | Injection | Description |");
-            sb.AppendLine("| :--- | :--- | :--- | :--- | :--- | :--- |");
 
             foreach (var h in group.OrderBy(x => x.HookName))
             {
@@ -137,16 +135,19 @@ public static class AssemblyInspector
                     ? string.Join(", ", method.Parameters.Select(p => $"{p.ParameterType.Name} {p.Name}"))
                     : (h.Parameters is not null ? string.Join(", ", h.Parameters) : "");
 
-                var retStr = h.ReturnBehavior != 0
-                    ? "`object` (non-null overrides/cancels)"
-                    : (method is not null ? $"`{method.ReturnType.Name}` (void hook)" : "`void`");
+                var canCancel = h.ReturnBehavior != 0;
+                var retType = canCancel ? "object?" : "void";
+                var body = canCancel ? "return null;" : "";
+                var inj = h.InjectionIndex is int idx ? $"@{idx}" : h.InjectionPoint;
+                var desc = DescribeHook(h.HookName, h.TypeName, h.MethodName, canCancel);
 
-                var inj = h.InjectionIndex is int idx ? $"`@{idx}`" : $"`{h.InjectionPoint}`";
-                var desc = DescribeHook(h.HookName, h.TypeName, h.MethodName, h.ReturnBehavior != 0);
-
-                sb.AppendLine($"| `{h.HookName}` | `{h.TypeName}.{h.MethodName}` | `{EscapeMd(paramStr)}` | {retStr} | {inj} | {desc} |");
+                sb.AppendLine($"#### `{h.HookName}`");
+                sb.AppendLine($"{desc} (`{h.TypeName}.{h.MethodName}` · `{inj}`)");
+                sb.AppendLine("```csharp");
+                sb.AppendLine($"private {retType} {h.HookName}({paramStr}) {{ {body} }}");
+                sb.AppendLine("```");
+                sb.AppendLine();
             }
-            sb.AppendLine();
         }
 
         sb.AppendLine("## Visibility Modifiers");
