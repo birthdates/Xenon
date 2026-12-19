@@ -41,10 +41,34 @@ fn read_manifest(path: String) -> Result<String, String> {
     fs::read_to_string(&resolved).map_err(|e| format!("Failed to read {}: {e}", resolved.display()))
 }
 
+fn trigger_docs_regen(manifest_path: &Path) {
+    let root = find_xenon_root();
+    let patcher_proj = root.join("src").join("Xenon.Patcher");
+    let docs_path = root.join("docs").join("HOOKS.md");
+    let dll_path = resolve_path("../RustDedicated_Data/Managed/Assembly-CSharp.dll");
+    let manifest_str = manifest_path.to_string_lossy().to_string();
+
+    tauri::async_runtime::spawn_blocking(move || {
+        let _ = Command::new("dotnet")
+            .current_dir(&root)
+            .args([
+                "run", "--no-build", "--project",
+                &patcher_proj.to_string_lossy(),
+                "--", "generate-docs",
+                &manifest_str,
+                &docs_path.to_string_lossy(),
+                &dll_path.to_string_lossy(),
+            ])
+            .output();
+    });
+}
+
 #[tauri::command]
 fn save_manifest(path: String, content: String) -> Result<(), String> {
     let resolved = resolve_path(&path);
-    fs::write(&resolved, content).map_err(|e| format!("Failed to write {}: {e}", resolved.display()))
+    fs::write(&resolved, content).map_err(|e| format!("Failed to write {}: {e}", resolved.display()))?;
+    trigger_docs_regen(&resolved);
+    Ok(())
 }
 
 #[tauri::command]
@@ -249,6 +273,7 @@ fn add_visibility_patch(
         .map_err(|e| format!("Failed to serialize manifest: {e}"))?;
     fs::write(&resolved, updated)
         .map_err(|e| format!("Failed to write {}: {e}", resolved.display()))?;
+    trigger_docs_regen(&resolved);
 
     Ok(format!("Added visibility patch: {type_name}.{member_name} ({member_kind}) -> {accessibility}"))
 }
