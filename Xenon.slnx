@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Xenon.ExamplePlugin/Xenon.ExamplePlugin.csproj" />
+    <Project Path="src/Xenon.Patcher/Xenon.Patcher.csproj" />
+    <Project Path="src/Xenon.Runtime/Xenon.Runtime.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Xenon.Tests/Xenon.Tests.csproj" />
+  </Folder>
+</Solution>

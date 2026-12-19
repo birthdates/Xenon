@@ -1,0 +1,47 @@
+name: Xenon CI & Linux Patch
+
+on:
+  push:
+    branches:
+      - master
+      - staging
+  pull_request:
+    branches:
+      - master
+
+jobs:
+  build-test-and-patch:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore & Build Solution (Release)
+        run: dotnet build Xenon.slnx -c Release
+
+      - name: Run Xenon.Tests
+        run: dotnet test tests/Xenon.Tests/Xenon.Tests.csproj -c Release --no-build
+
+      - name: Download Linux Rust Managed DLLs & Patch Assembly-CSharp.dll
+        run: |
+          chmod +x scripts/download-and-patch-linux.sh
+          ./scripts/download-and-patch-linux.sh "${{ runner.temp }}/linux-rust"
+
+      - name: Package Release Artifacts
+        run: |
+          mkdir -p "${{ runner.temp }}/artifacts"
+          cp "${{ runner.temp }}/linux-rust/rust/RustDedicated_Data/Managed/Assembly-CSharp.patched.dll" "${{ runner.temp }}/artifacts/"
+          cp src/Xenon.Runtime/bin/Release/net10.0/Xenon.Runtime.dll "${{ runner.temp }}/artifacts/"
+          cp xenon.patches.json "${{ runner.temp }}/artifacts/"
+
+      - name: Upload Linux Patched Assembly-CSharp.dll
+        uses: actions/upload-artifact@v4
+        with:
+          name: xenon-linux-patched
+          path: ${{ runner.temp }}/artifacts/

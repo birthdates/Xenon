@@ -1,0 +1,10 @@
+bin/
+obj/
+target/
+node_modules/
+dist/
+.linux-rust/
+RustDedicated_Data/
+*.patched.dll
+*.bak
+.DS_Store

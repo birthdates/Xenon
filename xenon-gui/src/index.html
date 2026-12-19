@@ -1,0 +1,1424 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Xenon Patcher</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #07090f;
+        --panel: #0d121d;
+        --panel-top: #121929;
+        --border: #1e2a42;
+        --text: #f3f6fc;
+        --muted: #8b9bb8;
+        --accent: #1261b0;
+        --accent-bright: #1e88e5;
+        --accent-glow: rgba(18, 97, 176, 0.45);
+        --ok: #22c55e;
+        --radius: 12px;
+      }
+
+      * {
+        box-sizing: border-box;
+        font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+      }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(900px 420px at 85% -10%, rgba(18, 97, 176, 0.28), transparent 60%),
+          radial-gradient(600px 360px at 10% 100%, rgba(30, 136, 229, 0.14), transparent 60%),
+          var(--bg);
+        color: var(--text);
+        padding: 20px 24px;
+        min-height: 100vh;
+      }
+
+      ::-webkit-scrollbar { width: 8px; height: 8px; }
+      ::-webkit-scrollbar-track { background: #07090f; }
+      ::-webkit-scrollbar-thumb { background: #1e2a42; border-radius: 99px; }
+      ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(30, 136, 229, 0.35);
+        border-radius: 16px;
+        padding: 20px 22px;
+        margin-bottom: 18px;
+        background:
+          linear-gradient(100deg, rgba(7, 9, 15, 0.94) 0%, rgba(10, 16, 28, 0.78) 55%, rgba(18, 97, 176, 0.48) 100%),
+          url("banner.jpeg") center/cover no-repeat;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5), 0 0 28px rgba(18, 97, 176, 0.2);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .brand img {
+        width: 52px;
+        height: 52px;
+        object-fit: contain;
+        border-radius: 12px;
+        background: rgba(7, 9, 15, 0.85);
+        padding: 5px;
+        border: 1px solid rgba(30, 136, 229, 0.5);
+        box-shadow: 0 0 24px var(--accent-glow);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: -0.3px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .badge {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--accent), var(--accent-bright));
+        color: #fff;
+        box-shadow: 0 2px 10px var(--accent-glow);
+      }
+
+      .chips {
+        display: flex;
+        gap: 8px;
+        margin-top: 6px;
+        flex-wrap: wrap;
+      }
+
+      .chip {
+        font-size: 11px;
+        font-weight: 600;
+        color: #b7ccf0;
+        background: rgba(18, 97, 176, 0.16);
+        border: 1px solid rgba(30, 136, 229, 0.28);
+        padding: 2px 8px;
+        border-radius: 6px;
+      }
+
+      .actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .tabs {
+        display: inline-flex;
+        gap: 4px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        padding: 4px;
+        border-radius: 10px;
+        margin-bottom: 16px;
+      }
+
+      .tab {
+        background: transparent;
+        border: none;
+        color: var(--muted);
+        padding: 8px 18px;
+        border-radius: 7px;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 700;
+        transition: all 0.15s ease;
+      }
+
+      .tab:hover { color: var(--text); }
+      .tab.active {
+        background: linear-gradient(135deg, var(--accent), var(--accent-bright));
+        color: #fff;
+        box-shadow: 0 4px 14px var(--accent-glow);
+      }
+
+      .hidden { display: none; }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      @media (max-width: 900px) {
+        .grid { grid-template-columns: 1fr; }
+      }
+
+      .card {
+        background: linear-gradient(180deg, var(--panel-top) 0%, var(--panel) 100%);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 16px;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      }
+
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid rgba(30, 42, 66, 0.7);
+      }
+
+      .card h2 {
+        margin: 0;
+        font-size: 12px;
+        color: #9ec5ff;
+        text-transform: uppercase;
+        letter-spacing: 0.9px;
+        font-weight: 800;
+      }
+
+      label {
+        display: block;
+        font-size: 11px;
+        color: var(--muted);
+        margin-bottom: 5px;
+        font-weight: 600;
+      }
+
+      input, select, textarea, button {
+        background: #06080d;
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 9px 11px;
+        font-size: 13px;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+      }
+
+      input:focus, textarea:focus {
+        outline: none;
+        border-color: var(--accent-bright);
+        box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.25);
+      }
+
+      input, select, textarea { width: 100%; }
+
+      textarea {
+        font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px;
+        line-height: 1.5;
+        min-height: 240px;
+        resize: vertical;
+        color: #cfe0ff;
+      }
+
+      button {
+        background: linear-gradient(135deg, var(--accent), var(--accent-bright));
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: #fff;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      button:hover {
+        filter: brightness(1.1);
+        box-shadow: 0 4px 18px var(--accent-glow);
+        transform: translateY(-1px);
+      }
+
+      button:active { transform: translateY(0); }
+
+      button.secondary {
+        background: #172033;
+        border-color: #273654;
+        color: #dbe7ff;
+      }
+
+      button.secondary:hover {
+        background: #1f2b45;
+        border-color: var(--accent);
+        box-shadow: 0 0 12px rgba(18, 97, 176, 0.25);
+      }
+
+      button.success {
+        background: linear-gradient(135deg, #15803d, #22c55e);
+        box-shadow: 0 4px 14px rgba(34, 197, 94, 0.25);
+      }
+
+      .row {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 10px;
+        align-items: center;
+      }
+
+      .row > * { flex: 1; }
+
+      .pill-row {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+
+      .pill-row button {
+        padding: 6px 12px;
+        font-size: 12px;
+        border-radius: 999px;
+      }
+
+      pre {
+        background: #06080d;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 12px;
+        font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px;
+        line-height: 1.5;
+        max-height: 260px;
+        overflow: auto;
+        margin: 0;
+        white-space: pre-wrap;
+        color: #d6e4ff;
+      }
+
+      #logOutput {
+        border-left: 3px solid var(--accent-bright);
+      }
+
+      .dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--muted);
+        margin-right: 6px;
+      }
+
+      .dot.online {
+        background: var(--ok);
+        box-shadow: 0 0 10px rgba(34, 197, 94, 0.85);
+      }
+
+      .spinner {
+        width: 15px;
+        height: 15px;
+        border: 2px solid rgba(255, 255, 255, 0.25);
+        border-top-color: var(--accent-bright);
+        border-radius: 50%;
+        animation: spin 0.7s linear infinite;
+        display: inline-block;
+        vertical-align: middle;
+      }
+
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+
+      .inspector-list {
+        background: #06080d;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 10px;
+        max-height: 440px;
+        overflow-y: auto;
+        display: block;
+      }
+
+      .type-card {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: #0b101b;
+        margin-bottom: 8px;
+      }
+
+      .type-card summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 8px 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 700;
+        font-size: 13px;
+        background: #0f1626;
+      }
+
+      .type-card summary:hover {
+        background: #141e33;
+      }
+
+      .member-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 6px 10px;
+        border-top: 1px solid rgba(30, 42, 66, 0.5);
+        font-size: 12px;
+      }
+
+      .member-info {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+        flex: 1;
+      }
+
+      .member-sig {
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 11px;
+        color: #b7ccf0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .tag {
+        font-size: 10px;
+        font-weight: 700;
+        padding: 2px 6px;
+        border-radius: 4px;
+        text-transform: uppercase;
+        flex-shrink: 0;
+      }
+
+      .tag-method { background: rgba(30, 136, 229, 0.2); color: #64b5f6; }
+      .tag-field { background: rgba(168, 85, 247, 0.2); color: #d8b4fe; }
+      .tag-public { background: rgba(34, 197, 94, 0.18); color: #4ade80; }
+      .tag-private { background: rgba(239, 68, 68, 0.18); color: #f87171; }
+      .tag-protected { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
+      .tag-internal { background: rgba(148, 163, 184, 0.18); color: #cbd5e1; }
+
+      .mini-btn {
+        padding: 3px 8px;
+        font-size: 11px;
+        border-radius: 5px;
+      }
+
+      .vis-menu {
+        position: fixed;
+        z-index: 9999;
+        min-width: 140px;
+        background: #0d121d;
+        border: 1px solid rgba(30, 136, 229, 0.45);
+        border-radius: 10px;
+        padding: 5px;
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65), 0 0 18px rgba(18, 97, 176, 0.28);
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        animation: popIn 0.12s ease-out;
+      }
+
+      @keyframes popIn {
+        from { opacity: 0; transform: translateY(-4px) scale(0.97); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+
+      .vis-menu-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        width: 100%;
+        background: transparent;
+        border: none;
+        border-radius: 7px;
+        padding: 7px 10px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text);
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .vis-menu-item:hover {
+        background: rgba(18, 97, 176, 0.25);
+        box-shadow: none;
+        transform: none;
+      }
+
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(4, 6, 10, 0.8);
+        backdrop-filter: blur(4px);
+        z-index: 10000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+
+      .modal-backdrop.hidden { display: none; }
+
+      .modal {
+        width: 92vw;
+        max-width: 1400px;
+        height: 84vh;
+        min-width: 520px;
+        min-height: 360px;
+        resize: both;
+        overflow: hidden;
+        background: var(--panel);
+        border: 1px solid rgba(30, 136, 229, 0.4);
+        border-radius: 14px;
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75);
+      }
+
+      .modal-split {
+        display: flex;
+        flex: 1;
+        min-height: 0;
+        gap: 0;
+        overflow: hidden;
+      }
+
+      .modal-pane {
+        display: flex;
+        flex-direction: column;
+        min-width: 160px;
+        min-height: 0;
+        overflow: hidden;
+      }
+
+      .modal-pane pre {
+        flex: 1;
+        max-height: none;
+        white-space: pre;
+        overflow: auto;
+        tab-size: 4;
+      }
+
+      .splitter {
+        width: 10px;
+        flex-shrink: 0;
+        cursor: col-resize;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .splitter::after {
+        content: "";
+        width: 3px;
+        height: 44px;
+        border-radius: 99px;
+        background: #283652;
+        transition: background 0.15s ease, height 0.15s ease;
+      }
+
+      .splitter:hover::after,
+      .splitter.dragging::after {
+        background: var(--accent-bright);
+        height: 68px;
+      }
+
+      .tok-kw { color: #569cd6; font-weight: 600; }
+      .tok-ctrl { color: #c586c0; font-weight: 600; }
+      .tok-type { color: #4ec9b0; font-weight: 500; }
+      .tok-fn { color: #dcdcaa; }
+      .tok-prop { color: #9cdcfe; }
+      .tok-str { color: #ce9178; }
+      .tok-num { color: #b5cea8; }
+      .tok-cmt { color: #6a9955; font-style: italic; }
+      .tok-idx { color: #dcdcaa; font-weight: 700; }
+      .tok-off { color: #6b7a99; }
+      .tok-op { color: #64b5f6; font-weight: 600; }
+
+      .il-line {
+        display: block;
+        padding: 1px 6px;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+
+      .il-line:hover {
+        background: rgba(30, 136, 229, 0.22);
+      }
+
+      .il-line.has-hook {
+        background: rgba(34, 197, 94, 0.14);
+        border-left: 3px solid #22c55e;
+      }
+
+      .il-hook-pill {
+        display: inline-block;
+        margin-left: 8px;
+        padding: 1px 6px;
+        border-radius: 4px;
+        font-size: 10px;
+        font-weight: 700;
+        background: rgba(34, 197, 94, 0.22);
+        color: #4ade80;
+        border: 1px solid rgba(34, 197, 94, 0.45);
+      }
+
+      .manifest-table-wrap {
+        background: #06080d;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        max-height: 320px;
+        overflow-y: auto;
+      }
+
+      .manifest-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 7px 10px;
+        border-bottom: 1px solid rgba(30, 42, 66, 0.55);
+        font-size: 12px;
+      }
+
+      .manifest-row:last-child { border-bottom: none; }
+
+      .danger-btn {
+        background: rgba(239, 68, 68, 0.18);
+        border: 1px solid rgba(239, 68, 68, 0.35);
+        color: #fca5a5;
+      }
+
+      .danger-btn:hover {
+        background: rgba(239, 68, 68, 0.35);
+        box-shadow: none;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="brand">
+        <img src="logo.png" alt="Xenon" />
+        <div>
+          <h1>Xenon Patcher <span class="badge">v1.0</span></h1>
+          <div class="chips">
+            <span class="chip">909 Hooks</span>
+            <span class="chip">1,517 Modifiers</span>
+            <span class="chip">Oxide Compat</span>
+            <span class="chip">Live Profiler</span>
+          </div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="secondary" id="loadManifestBtn">Load Manifest</button>
+        <button class="secondary" id="restoreBackupBtn">Restore Backup</button>
+        <button class="secondary" id="updateRustBtn">Update Rust DLLs</button>
+        <button class="secondary" id="wipeDayBtn">Wipe-Day Re-Patch</button>
+        <button class="success" id="applyPatchBtn">Apply Patches</button>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active" id="tabPatcher">Patch Manifest</button>
+      <button class="tab" id="tabInspector">Assembly Inspector</button>
+      <button class="tab" id="tabRcon">Live RCON (xen)</button>
+    </div>
+
+    <div id="panelPatcher">
+      <div class="card">
+        <div class="card-header">
+          <h2>Patch Manifest</h2>
+          <div class="pill-row" style="margin:0;">
+            <button class="tab active mini-btn" id="viewVisualBtn" type="button">Visual Table</button>
+            <button class="tab mini-btn" id="viewJsonBtn" type="button">Raw JSON</button>
+          </div>
+        </div>
+        <label for="manifestPath">Manifest File</label>
+        <div class="row">
+          <input id="manifestPath" value="../xenon.patches.json" placeholder="Path to xenon.patches.json" />
+          <button style="flex:0 0 88px;" class="secondary" id="saveManifestBtn">Save</button>
+        </div>
+        <label>Quick Add Hook (auto-captures IL ContextPattern)</label>
+        <div class="row">
+          <input id="hookName" placeholder="HookName" />
+          <input id="hookType" placeholder="TypeName" />
+          <input id="hookMethod" placeholder="MethodName" />
+          <input id="hookIndex" type="number" min="0" placeholder="IL Idx" style="flex:0 0 82px;" />
+          <button style="flex:0 0 96px;" id="addHookBtn">Add Hook</button>
+        </div>
+        <div id="visualManifestPanel">
+          <div class="row" style="margin-bottom:8px;">
+            <input id="manifestSearch" placeholder="Filter hooks or visibility modifiers..." />
+            <div class="pill-row" style="margin:0; flex:0 0 auto;">
+              <button class="tab active mini-btn" id="mTabHooks" type="button">Hooks</button>
+              <button class="tab mini-btn" id="mTabVis" type="button">Modifiers</button>
+            </div>
+          </div>
+          <div id="manifestTable" class="manifest-table-wrap">
+            <div style="color:var(--muted); font-size:12px; padding:10px;">Click "Load Manifest" to browse hooks and visibility patches.</div>
+          </div>
+        </div>
+        <textarea id="manifestEditor" class="hidden" spellcheck="false" style="min-height:320px;" placeholder="Click 'Load Manifest' to view or edit xenon.patches.json..."></textarea>
+      </div>
+    </div>
+
+    <div id="panelInspector" class="hidden">
+      <div class="card">
+        <div class="card-header">
+          <h2>Assembly Inspector</h2>
+          <span id="inspectSpinner" class="hidden" style="display:none; align-items:center; gap:6px; font-size:12px; color:#8cc4ff;">
+            <span class="spinner"></span> Inspecting...
+          </span>
+        </div>
+        <label for="dllPath">Target Assembly</label>
+        <div class="row">
+          <input id="dllPath" value="../RustDedicated_Data/Managed/Assembly-CSharp.dll" placeholder="Path to Assembly-CSharp.dll" />
+        </div>
+        <label for="searchTerm">Search Assembly (Types, Methods, or Fields)</label>
+        <div class="row">
+          <input id="searchTerm" placeholder="e.g. ServerMgr, BasePlayer, Bootstrap" />
+          <button style="flex:0 0 96px;" id="inspectBtn">Inspect</button>
+        </div>
+        <div class="row" style="margin-bottom:8px;">
+          <input id="memberFilter" placeholder="Filter loaded members by name/signature..." />
+          <div class="pill-row" style="margin:0; flex:0 0 auto;">
+            <button class="tab active mini-btn" id="filterAll" type="button">All</button>
+            <button class="tab mini-btn" id="filterMethod" type="button">Methods</button>
+            <button class="tab mini-btn" id="filterField" type="button">Fields</button>
+          </div>
+        </div>
+        <div id="inspectOutput" class="inspector-list">
+          <div style="color:var(--muted); font-size:12px; padding:6px;">Click "Inspect" to browse types, methods, and fields visually.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="panelRcon" class="hidden">
+      <div class="card">
+        <div class="card-header">
+          <h2>WebSocket RCON Console</h2>
+          <span class="sub" id="rconStatus"><span class="dot" id="rconDot"></span>Disconnected</span>
+        </div>
+        <div class="row">
+          <input id="rconUrl" value="ws://127.0.0.1:28016/rcon" placeholder="ws://host:port/password" />
+          <button style="flex:0 0 110px;" id="rconConnectBtn">Connect</button>
+        </div>
+        <div class="pill-row">
+          <button class="secondary" onclick="sendRcon('xen plugins')">xen plugins</button>
+          <button class="secondary" onclick="sendRcon('xen profiler')">xen profiler</button>
+          <button class="secondary" onclick="sendRcon('xen stats')">xen stats</button>
+          <button class="secondary" onclick="sendRcon('xen hooks')">xen hooks</button>
+          <button class="secondary" onclick="sendRcon('xen group list')">xen group list</button>
+          <button class="secondary" onclick="sendRcon('xen sandbox')">xen sandbox</button>
+        </div>
+        <div class="row">
+          <input id="rconCmd" placeholder="Enter xen or server command..." />
+          <button style="flex:0 0 96px;" id="rconSendBtn">Send</button>
+        </div>
+        <pre id="rconOutput">Waiting for RCON connection...</pre>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <div class="card-header">
+        <h2>Output Log</h2>
+      </div>
+      <pre id="logOutput">Ready.</pre>
+    </div>
+
+    <div id="decompModal" class="modal-backdrop hidden">
+      <div class="modal">
+        <div class="card-header" style="margin-bottom:0;">
+          <h2 id="decompTitle">Decompile</h2>
+          <button class="secondary mini-btn" id="closeDecompBtn">Close</button>
+        </div>
+        <div class="modal-split" id="decompSplit">
+          <div class="modal-pane" id="paneLeft" style="flex: 1 1 50%;">
+            <label>Decompiled C#</label>
+            <pre id="decompCSharp">Loading...</pre>
+          </div>
+          <div class="splitter" id="decompSplitter" title="Drag to resize panes"></div>
+          <div class="modal-pane" id="paneRight" style="flex: 1 1 50%;">
+            <label>IL Instructions (use [Index] for InjectionIndex)</label>
+            <pre id="decompIL">Loading...</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const invoke = (cmd, args) => {
+        const fn = window.__TAURI__?.core?.invoke ?? window.__TAURI__?.invoke;
+        if (!fn) {
+          throw new Error("Tauri IPC not ready. Stop (Ctrl+C) and re-run 'npm run dev' so tauri.conf.json reloads.");
+        }
+        return fn(cmd, args);
+      };
+      const log = (msg) => { document.getElementById("logOutput").textContent = msg; };
+
+      const tabPatcher = document.getElementById("tabPatcher");
+      const tabInspector = document.getElementById("tabInspector");
+      const tabRcon = document.getElementById("tabRcon");
+      const panelPatcher = document.getElementById("panelPatcher");
+      const panelInspector = document.getElementById("panelInspector");
+      const panelRcon = document.getElementById("panelRcon");
+
+      const switchTab = (activeTab, activePanel) => {
+        [tabPatcher, tabInspector, tabRcon].forEach(t => t.classList.remove("active"));
+        [panelPatcher, panelInspector, panelRcon].forEach(p => p.classList.add("hidden"));
+        activeTab.classList.add("active");
+        activePanel.classList.remove("hidden");
+      };
+
+      tabPatcher.onclick = () => switchTab(tabPatcher, panelPatcher);
+      tabInspector.onclick = () => switchTab(tabInspector, panelInspector);
+      tabRcon.onclick = () => switchTab(tabRcon, panelRcon);
+
+      let loadedManifestJson = null;
+      let manifestTableMode = "hooks";
+
+      const renderManifestTable = () => {
+        const container = document.getElementById("manifestTable");
+        container.textContent = "";
+        if (!loadedManifestJson) {
+          container.textContent = "Click 'Load Manifest' to browse hooks and visibility patches.";
+          return;
+        }
+        const q = document.getElementById("manifestSearch").value.trim().toLowerCase();
+        const items = manifestTableMode === "hooks"
+          ? (loadedManifestJson.HookPatches || [])
+          : (loadedManifestJson.VisibilityPatches || []);
+
+        const filtered = items
+          .map((item, idx) => ({ item, idx }))
+          .filter(({ item }) => {
+            if (!q) return true;
+            return JSON.stringify(item).toLowerCase().includes(q);
+          });
+
+        if (filtered.length === 0) {
+          const empty = document.createElement("div");
+          empty.style.padding = "10px";
+          empty.style.fontSize = "12px";
+          empty.style.color = "var(--muted)";
+          empty.textContent = "No matching entries.";
+          container.appendChild(empty);
+          return;
+        }
+
+        filtered.slice(0, 300).forEach(({ item, idx }) => {
+          const row = document.createElement("div");
+          row.className = "manifest-row";
+
+          const left = document.createElement("div");
+          left.className = "member-info";
+
+          if (manifestTableMode === "hooks") {
+            const b1 = document.createElement("span");
+            b1.className = "tag tag-method";
+            b1.textContent = item.HookName;
+            const b2 = document.createElement("span");
+            b2.className = "tag tag-internal";
+            b2.textContent = item.InjectionIndex !== null && item.InjectionIndex !== undefined
+              ? `@${item.InjectionIndex}`
+              : (item.InjectionPoint || "Prefix");
+            const sig = document.createElement("span");
+            sig.className = "member-sig";
+            sig.textContent = `${item.TypeName}.${item.MethodName} (${item.Category || "General"})`;
+            left.appendChild(b1);
+            left.appendChild(b2);
+            left.appendChild(sig);
+          } else {
+            const b1 = document.createElement("span");
+            b1.className = `tag tag-${(item.Accessibility || "public").toLowerCase()}`;
+            b1.textContent = item.Accessibility;
+            const b2 = document.createElement("span");
+            b2.className = "tag tag-field";
+            b2.textContent = item.MemberKind;
+            const sig = document.createElement("span");
+            sig.className = "member-sig";
+            sig.textContent = `${item.TypeName}.${item.MemberName}`;
+            left.appendChild(b1);
+            left.appendChild(b2);
+            left.appendChild(sig);
+          }
+
+          const delBtn = document.createElement("button");
+          delBtn.className = "danger-btn mini-btn";
+          delBtn.textContent = "Remove";
+          delBtn.onclick = async () => {
+            if (manifestTableMode === "hooks") loadedManifestJson.HookPatches.splice(idx, 1);
+            else loadedManifestJson.VisibilityPatches.splice(idx, 1);
+
+            const path = document.getElementById("manifestPath").value;
+            const text = JSON.stringify(loadedManifestJson, null, 2);
+            document.getElementById("manifestEditor").value = text;
+            await invoke("save_manifest", { path, content: text });
+            await loadManifestLookup();
+            renderManifestTable();
+            log("Removed entry and saved manifest.");
+          };
+
+          row.appendChild(left);
+          row.appendChild(delBtn);
+          container.appendChild(row);
+        });
+      };
+
+      document.getElementById("viewVisualBtn").onclick = () => {
+        document.getElementById("viewVisualBtn").classList.add("active");
+        document.getElementById("viewJsonBtn").classList.remove("active");
+        document.getElementById("visualManifestPanel").classList.remove("hidden");
+        document.getElementById("manifestEditor").classList.add("hidden");
+      };
+      document.getElementById("viewJsonBtn").onclick = () => {
+        document.getElementById("viewJsonBtn").classList.add("active");
+        document.getElementById("viewVisualBtn").classList.remove("active");
+        document.getElementById("visualManifestPanel").classList.add("hidden");
+        document.getElementById("manifestEditor").classList.remove("hidden");
+      };
+      document.getElementById("mTabHooks").onclick = () => {
+        manifestTableMode = "hooks";
+        document.getElementById("mTabHooks").classList.add("active");
+        document.getElementById("mTabVis").classList.remove("active");
+        renderManifestTable();
+      };
+      document.getElementById("mTabVis").onclick = () => {
+        manifestTableMode = "vis";
+        document.getElementById("mTabVis").classList.add("active");
+        document.getElementById("mTabHooks").classList.remove("active");
+        renderManifestTable();
+      };
+      document.getElementById("manifestSearch").oninput = renderManifestTable;
+
+      document.getElementById("loadManifestBtn").onclick = async () => {
+        const path = document.getElementById("manifestPath").value;
+        try {
+          const text = await invoke("read_manifest", { path });
+          document.getElementById("manifestEditor").value = text;
+          loadedManifestJson = JSON.parse(text);
+          renderManifestTable();
+          log(`Loaded manifest: ${path}`);
+        } catch (e) { log(`Error loading manifest: ${e}`); }
+      };
+
+      document.getElementById("saveManifestBtn").onclick = async () => {
+        const path = document.getElementById("manifestPath").value;
+        const content = document.getElementById("manifestEditor").value;
+        try {
+          await invoke("save_manifest", { path, content });
+          loadedManifestJson = JSON.parse(content);
+          renderManifestTable();
+          log(`Saved manifest: ${path}`);
+        } catch (e) { log(`Error saving manifest: ${e}`); }
+      };
+
+      document.getElementById("restoreBackupBtn").onclick = async () => {
+        const dllPath = document.getElementById("dllPath").value;
+        try {
+          log(await invoke("restore_backup", { dllPath }));
+        } catch (e) { log(`Restore error: ${e}`); }
+      };
+
+      document.getElementById("updateRustBtn").onclick = async () => {
+        const manifestPath = document.getElementById("manifestPath").value;
+        try {
+          log("Checking & downloading Rust Managed/*.dll via DepotDownloader, then re-patching...");
+          log(await invoke("check_and_update_rust", { manifestPath }));
+        } catch (e) { log(`Update error: ${e}`); }
+      };
+
+      let lastInspectedTypes = [];
+      let activeKindFilter = "All";
+      let manifestVisMap = new Map();
+      let manifestHookMap = new Map();
+
+      const loadManifestLookup = async () => {
+        manifestVisMap = new Map();
+        manifestHookMap = new Map();
+        try {
+          const raw = await invoke("read_manifest", { path: document.getElementById("manifestPath").value });
+          const json = JSON.parse(raw);
+          for (const v of (json.VisibilityPatches || [])) {
+            manifestVisMap.set(`${v.TypeName}\0${v.MemberKind}\0${v.MemberName}`, v.Accessibility);
+          }
+          for (const h of (json.HookPatches || [])) {
+            const key = `${h.TypeName}\0${h.MethodName}`;
+            const list = manifestHookMap.get(key) || [];
+            const loc = h.InjectionIndex !== null && h.InjectionIndex !== undefined ? `@${h.InjectionIndex}` : `@${h.InjectionPoint || "Prefix"}`;
+            list.push(`${h.HookName} ${loc}`);
+            manifestHookMap.set(key, list);
+          }
+        } catch { /* ignore if manifest unreadable */ }
+      };
+
+      const renderInspector = () => {
+        const container = document.getElementById("inspectOutput");
+        const query = document.getElementById("memberFilter").value.trim().toLowerCase();
+        container.textContent = "";
+
+        if (!Array.isArray(lastInspectedTypes) || lastInspectedTypes.length === 0) {
+          container.textContent = "No matching types or members found.";
+          return;
+        }
+
+        let renderedTypes = 0;
+        lastInspectedTypes.forEach((t, idx) => {
+          const filteredMembers = (t.Members || []).filter((m) => {
+            if (activeKindFilter !== "All" && m.Kind !== activeKindFilter) return false;
+            if (!query) return true;
+            return (m.Name && m.Name.toLowerCase().includes(query)) ||
+                   (m.Signature && m.Signature.toLowerCase().includes(query));
+          });
+
+          if (filteredMembers.length === 0 && query) return;
+          renderedTypes++;
+
+          const details = document.createElement("details");
+          details.className = "type-card";
+          if (idx === 0 || query) details.open = true;
+
+          const summary = document.createElement("summary");
+          const left = document.createElement("span");
+          left.textContent = t.FullName;
+
+          const right = document.createElement("span");
+          right.style.display = "flex";
+          right.style.gap = "6px";
+          right.style.alignItems = "center";
+
+          const visTag = document.createElement("span");
+          visTag.className = `tag tag-${(t.Visibility || "internal").toLowerCase()}`;
+          visTag.textContent = t.Visibility;
+
+          const countSpan = document.createElement("span");
+          countSpan.style.fontSize = "11px";
+          countSpan.style.color = "var(--muted)";
+          countSpan.textContent = `${filteredMembers.length} shown`;
+
+          right.appendChild(visTag);
+          right.appendChild(countSpan);
+          summary.appendChild(left);
+          summary.appendChild(right);
+          details.appendChild(summary);
+
+          const toShow = filteredMembers.slice(0, 3000);
+          toShow.forEach((m) => {
+            const row = document.createElement("div");
+            row.className = "member-row";
+
+            const info = document.createElement("div");
+            info.className = "member-info";
+
+            const kindTag = document.createElement("span");
+            kindTag.className = `tag ${m.Kind === "Method" ? "tag-method" : "tag-field"}`;
+            kindTag.textContent = m.Kind;
+
+            const patchedVis = manifestVisMap.get(`${t.FullName}\0${m.Kind}\0${m.Name}`);
+            const effectiveVis = patchedVis || m.Visibility || "internal";
+            const mVisTag = document.createElement("span");
+            const visKey = effectiveVis.toLowerCase();
+            mVisTag.className = `tag tag-${["public","private","protected","internal"].includes(visKey) ? visKey : "internal"}`;
+            mVisTag.textContent = patchedVis ? `${effectiveVis} ★` : effectiveVis;
+            if (patchedVis) mVisTag.title = `Original: ${m.Visibility} -> Patched: ${patchedVis}`;
+
+            const sig = document.createElement("span");
+            sig.className = "member-sig";
+            sig.title = m.Signature;
+            sig.textContent = m.Signature;
+
+            info.appendChild(kindTag);
+            info.appendChild(mVisTag);
+            info.appendChild(sig);
+            row.appendChild(info);
+
+            const existingHooks = m.Kind === "Method" ? (manifestHookMap.get(`${t.FullName}\0${m.Name}`) || []) : [];
+            for (const hName of existingHooks) {
+              const hookBadge = document.createElement("span");
+              hookBadge.className = "tag tag-method";
+              hookBadge.textContent = `Hook: ${hName}`;
+              row.appendChild(hookBadge);
+            }
+
+              if (m.Kind === "Method") {
+                const btnWrap = document.createElement("span");
+                btnWrap.style.display = "inline-flex";
+                btnWrap.style.gap = "4px";
+                btnWrap.style.flexShrink = "0";
+
+                const decompBtn = document.createElement("button");
+                decompBtn.className = "secondary mini-btn";
+                decompBtn.textContent = "Decompile";
+                decompBtn.onclick = () => openDecompileModal(t.FullName, m.Name);
+
+                const hookBtn = document.createElement("button");
+                hookBtn.className = "secondary mini-btn";
+                hookBtn.textContent = "+ Hook";
+                hookBtn.onclick = () => {
+                  document.getElementById("hookName").value = `On${m.Name}`;
+                  document.getElementById("hookType").value = t.FullName;
+                  document.getElementById("hookMethod").value = m.Name;
+                  switchTab(tabPatcher, panelPatcher);
+                  log(`Pre-filled hook form for ${t.FullName}.${m.Name}`);
+                };
+
+                btnWrap.appendChild(decompBtn);
+                btnWrap.appendChild(hookBtn);
+                row.appendChild(btnWrap);
+              } else if (m.Kind === "Field") {
+                const modBtn = document.createElement("button");
+                modBtn.className = "secondary mini-btn";
+                modBtn.textContent = "+ Modify ▾";
+                modBtn.onclick = (ev) => {
+                  ev.stopPropagation();
+                  openVisibilityMenu(modBtn, t.FullName, "Field", m.Name);
+                };
+                row.appendChild(modBtn);
+              }
+
+            details.appendChild(row);
+          });
+
+          if (filteredMembers.length > 3000) {
+            const more = document.createElement("div");
+            more.style.padding = "8px 10px";
+            more.style.fontSize = "11px";
+            more.style.color = "var(--muted)";
+            more.textContent = `Showing first 3000 of ${filteredMembers.length} members — use the filter box above to narrow down.`;
+            details.appendChild(more);
+          }
+
+          container.appendChild(details);
+        });
+
+        if (renderedTypes === 0) {
+          container.textContent = "No members match your filter.";
+        }
+      };
+
+      let activeVisMenu = null;
+      const closeVisibilityMenu = () => {
+        if (activeVisMenu) {
+          activeVisMenu.remove();
+          activeVisMenu = null;
+        }
+      };
+      document.addEventListener("click", closeVisibilityMenu);
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeVisibilityMenu(); });
+
+      const openVisibilityMenu = (anchorBtn, typeName, memberKind, memberName) => {
+        closeVisibilityMenu();
+
+        const menu = document.createElement("div");
+        menu.className = "vis-menu";
+        menu.onclick = (e) => e.stopPropagation();
+
+        const options = [
+          { label: "Public", tagClass: "tag-public" },
+          { label: "Private", tagClass: "tag-private" },
+          { label: "Protected", tagClass: "tag-protected" },
+          { label: "Internal", tagClass: "tag-internal" }
+        ];
+
+        options.forEach(({ label, tagClass }) => {
+          const item = document.createElement("button");
+          item.className = "vis-menu-item";
+          const txt = document.createElement("span");
+          txt.textContent = `Set ${label}`;
+          const badge = document.createElement("span");
+          badge.className = `tag ${tagClass}`;
+          badge.textContent = label;
+          item.appendChild(txt);
+          item.appendChild(badge);
+
+          item.onclick = async () => {
+            closeVisibilityMenu();
+            const manifestPath = document.getElementById("manifestPath").value;
+            anchorBtn.disabled = true;
+            anchorBtn.textContent = "Saving...";
+            try {
+              const raw = await invoke("read_manifest", { path: manifestPath });
+              const json = JSON.parse(raw);
+              json.VisibilityPatches = json.VisibilityPatches || [];
+              const existing = json.VisibilityPatches.find(v =>
+                v.TypeName === typeName && v.MemberKind === memberKind && v.MemberName === memberName
+              );
+              let out;
+              if (existing) {
+                existing.Accessibility = label;
+                out = `Updated visibility patch: ${typeName}.${memberName} (${memberKind}) -> ${label}`;
+              } else {
+                json.VisibilityPatches.push({
+                  TypeName: typeName,
+                  MemberKind: memberKind,
+                  MemberName: memberName,
+                  Accessibility: label
+                });
+                out = `Added visibility patch: ${typeName}.${memberName} (${memberKind}) -> ${label}`;
+              }
+              await invoke("save_manifest", { path: manifestPath, content: JSON.stringify(json, null, 2) });
+              manifestVisMap.set(`${typeName}\0${memberKind}\0${memberName}`, label);
+              document.getElementById("manifestEditor").value = await invoke("read_manifest", { path: manifestPath });
+              renderInspector();
+              log(out);
+            } catch (e) {
+              anchorBtn.textContent = "Error";
+              anchorBtn.disabled = false;
+              log(`Modify error: ${e}`);
+            }
+          };
+
+          menu.appendChild(item);
+        });
+
+        document.body.appendChild(menu);
+        const rect = anchorBtn.getBoundingClientRect();
+        const menuW = 152;
+        const left = Math.min(rect.right - menuW, window.innerWidth - menuW - 12);
+        const top = Math.min(rect.bottom + 6, window.innerHeight - 165);
+        menu.style.left = `${Math.max(12, left)}px`;
+        menu.style.top = `${top}px`;
+        activeVisMenu = menu;
+      };
+
+      document.getElementById("closeDecompBtn").onclick = () => {
+        document.getElementById("decompModal").classList.add("hidden");
+      };
+
+      const escHtml = (s) => s
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+
+      const highlightCSharp = (code) => {
+        const escaped = escHtml(code);
+        const tokenRe = /(\/\/[^\n]*)|("(?:[^"\\]|\\.)*")|\b(if|else|for|foreach|while|switch|case|break|continue|return|try|catch|finally|throw|async|await|yield)\b|\b(new)\s+([A-Z][A-Za-z0-9_]*)|\b(using|namespace|public|private|protected|internal|static|readonly|sealed|abstract|override|virtual|void|class|struct|interface|enum|new|null|true|false|this|base|var|bool|int|float|double|string|ulong|long|byte|object)\b|(\b[A-Za-z_][A-Za-z0-9_]*)(?=\s*\()|(\.[A-Za-z_][A-Za-z0-9_]*)|\b([A-Z][A-Za-z0-9_]*)\b|\b(\d+(?:\.\d+)?)\b/g;
+        return escaped.replace(tokenRe, (m, cmt, str, ctrl, newKw, newType, kw, fn, prop, pascalType, num) => {
+          if (cmt) return `<span class="tok-cmt">${cmt}</span>`;
+          if (str) return `<span class="tok-str">${str}</span>`;
+          if (ctrl) return `<span class="tok-ctrl">${ctrl}</span>`;
+          if (newKw && newType) return `<span class="tok-kw">${newKw}</span> <span class="tok-type">${newType}</span>`;
+          if (kw) return `<span class="tok-kw">${kw}</span>`;
+          if (fn) return `<span class="tok-fn">${fn}</span>`;
+          if (prop) return `.<span class="tok-prop">${prop.slice(1)}</span>`;
+          if (pascalType) return `<span class="tok-type">${pascalType}</span>`;
+          if (num) return `<span class="tok-num">${num}</span>`;
+          return m;
+        });
+      };
+
+      const highlightIL = (il) => {
+        return escHtml(il).split("\n").map((line) => {
+          const match = line.match(/^\[\s*(\d+)\]/);
+          const idxAttr = match ? ` data-idx="${match[1]}" title="Click to hook at InjectionIndex ${match[1]}"` : "";
+          const colored = line
+            .replace(/^(\[\s*\d+\])\s+(IL_[0-9A-Fa-f]+:)\s+(\S+)/, '<span class="tok-idx">$1</span> <span class="tok-off">$2</span> <span class="tok-op">$3</span>')
+            .replace(/([A-Za-z0-9_.`+/]+::[A-Za-z0-9_.<>`]+(?:\([^)]*\))?)/g, '<span class="tok-type">$1</span>');
+          return `<span class="il-line"${idxAttr}>${colored}</span>`;
+        }).join("");
+      };
+
+      (() => {
+        const splitter = document.getElementById("decompSplitter");
+        const split = document.getElementById("decompSplit");
+        const left = document.getElementById("paneLeft");
+        const right = document.getElementById("paneRight");
+        let dragging = false;
+
+        splitter.addEventListener("mousedown", (e) => {
+          e.preventDefault();
+          dragging = true;
+          splitter.classList.add("dragging");
+        });
+        window.addEventListener("mousemove", (e) => {
+          if (!dragging) return;
+          const rect = split.getBoundingClientRect();
+          const pct = Math.min(82, Math.max(18, ((e.clientX - rect.left) / rect.width) * 100));
+          left.style.flex = `0 0 ${pct}%`;
+          right.style.flex = `1 1 ${100 - pct}%`;
+        });
+        window.addEventListener("mouseup", () => {
+          if (!dragging) return;
+          dragging = false;
+          splitter.classList.remove("dragging");
+        });
+      })();
+
+      const openDecompileModal = async (typeName, methodName) => {
+        const modal = document.getElementById("decompModal");
+        const title = document.getElementById("decompTitle");
+        const csEl = document.getElementById("decompCSharp");
+        const ilEl = document.getElementById("decompIL");
+        const dllPath = document.getElementById("dllPath").value;
+
+        title.textContent = `${typeName}.${methodName}`;
+        csEl.textContent = "Decompiling C#...";
+        ilEl.textContent = "Reading IL...";
+        modal.classList.remove("hidden");
+
+        try {
+          if (!loadedManifestJson) {
+            try {
+              loadedManifestJson = JSON.parse(await invoke("read_manifest", { path: document.getElementById("manifestPath").value }));
+            } catch { /* ignore */ }
+          }
+
+          const raw = await invoke("decompile_method", { dllPath, typeName, methodName });
+          const data = JSON.parse(raw);
+
+          const methodHooks = (loadedManifestJson?.HookPatches || []).filter(
+            h => h.TypeName === typeName && h.MethodName === methodName
+          );
+
+          const ilLines = ilEl;
+          csEl.innerHTML = highlightCSharp(data.CSharp || "// No C# output");
+          if (methodHooks.length > 0) {
+            const summaryBanner = document.createElement("div");
+            summaryBanner.style.cssText = "margin-bottom:10px;padding:6px 10px;border-radius:6px;background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.35);color:#86efac;font-size:11px;font-weight:600;white-space:normal;";
+            summaryBanner.textContent = "Existing Hooks: " + methodHooks.map(h =>
+              `${h.HookName} (${h.InjectionIndex !== null && h.InjectionIndex !== undefined ? "@" + h.InjectionIndex : h.InjectionPoint || "Prefix"})`
+            ).join(" · ");
+            csEl.prepend(summaryBanner);
+          }
+
+          ilLines.innerHTML = highlightIL(data.IL || "// No IL instructions");
+          const allIlRows = Array.from(ilLines.querySelectorAll(".il-line[data-idx]"));
+          allIlRows.forEach((lineEl, rowPos) => {
+            const idx = parseInt(lineEl.getAttribute("data-idx"), 10);
+            const matchedHooks = methodHooks.filter(h => {
+              if (h.InjectionIndex !== null && h.InjectionIndex !== undefined) return h.InjectionIndex === idx;
+              if ((h.InjectionPoint || "Prefix").toLowerCase() === "postfix") return rowPos === allIlRows.length - 1;
+              return idx === 0;
+            });
+            for (const mh of matchedHooks) {
+              lineEl.classList.add("has-hook");
+              const pill = document.createElement("span");
+              pill.className = "il-hook-pill";
+              pill.textContent = `Hook: ${mh.HookName}`;
+              lineEl.appendChild(pill);
+            }
+
+            lineEl.onclick = () => {
+              document.getElementById("hookName").value = `On${methodName}`;
+              document.getElementById("hookType").value = typeName;
+              document.getElementById("hookMethod").value = methodName;
+              document.getElementById("hookIndex").value = idx;
+              modal.classList.add("hidden");
+              switchTab(tabPatcher, panelPatcher);
+              log(`Pre-filled hook ${typeName}.${methodName} at InjectionIndex ${idx}`);
+            };
+          });
+        } catch (e) {
+          csEl.textContent = `Decompile error: ${e}`;
+          ilEl.textContent = "";
+        }
+      };
+
+      const setKindFilter = (kind, btnId) => {
+        activeKindFilter = kind;
+        ["filterAll", "filterMethod", "filterField"].forEach(id => document.getElementById(id).classList.remove("active"));
+        document.getElementById(btnId).classList.add("active");
+        renderInspector();
+      };
+
+      document.getElementById("filterAll").onclick = () => setKindFilter("All", "filterAll");
+      document.getElementById("filterMethod").onclick = () => setKindFilter("Method", "filterMethod");
+      document.getElementById("filterField").onclick = () => setKindFilter("Field", "filterField");
+      document.getElementById("memberFilter").oninput = renderInspector;
+
+      document.getElementById("inspectBtn").onclick = async () => {
+        const dllPath = document.getElementById("dllPath").value;
+        const search = document.getElementById("searchTerm").value;
+        const container = document.getElementById("inspectOutput");
+        const spinner = document.getElementById("inspectSpinner");
+        const btn = document.getElementById("inspectBtn");
+
+        spinner.style.display = "inline-flex";
+        btn.disabled = true;
+        container.textContent = "";
+
+        try {
+          const [raw] = await Promise.all([
+            invoke("inspect_assembly", { dllPath, search }),
+            loadManifestLookup()
+          ]);
+          lastInspectedTypes = JSON.parse(raw);
+          renderInspector();
+        } catch (e) {
+          container.textContent = `Error: ${e}`;
+        } finally {
+          spinner.style.display = "none";
+          btn.disabled = false;
+        }
+      };
+
+      document.getElementById("addHookBtn").onclick = async () => {
+        const manifestPath = document.getElementById("manifestPath").value;
+        const hookName = document.getElementById("hookName").value.trim();
+        const typeName = document.getElementById("hookType").value.trim();
+        const methodName = document.getElementById("hookMethod").value.trim();
+        const rawIdx = document.getElementById("hookIndex").value.trim();
+        const injectionIndex = rawIdx === "" ? null : parseInt(rawIdx, 10);
+        try {
+          const out = await invoke("add_hook", { manifestPath, hookName, typeName, methodName, injectionIndex });
+          document.getElementById("manifestEditor").value = await invoke("read_manifest", { path: manifestPath });
+          await loadManifestLookup();
+          renderInspector();
+          log(out);
+        } catch (e) { log(`Add hook error: ${e}`); }
+      };
+
+      document.getElementById("wipeDayBtn").onclick = async () => {
+        const manifestPath = document.getElementById("manifestPath").value;
+        const dllPath = document.getElementById("dllPath").value;
+        try {
+          log("Running Wipe-Day pattern sync & re-patch...");
+          log(await invoke("wipe_day_repatch", { manifestPath, dllPath }));
+        } catch (e) { log(`Wipe-Day error: ${e}`); }
+      };
+
+      document.getElementById("applyPatchBtn").onclick = async () => {
+        const manifestPath = document.getElementById("manifestPath").value;
+        try { log(await invoke("apply_patches", { manifestPath })); }
+        catch (e) { log(`Patch error: ${e}`); }
+      };
+
+      let ws = null;
+      const rconOut = document.getElementById("rconOutput");
+      const rconStatus = document.getElementById("rconStatus");
+      const setRconStatus = (online, text) => {
+        rconStatus.innerHTML = `<span class="dot ${online ? "online" : ""}"></span>${text}`;
+      };
+
+      window.sendRcon = (cmd) => {
+        if (!ws || ws.readyState !== WebSocket.OPEN) { rconOut.textContent += "\n[Not connected]"; return; }
+        ws.send(JSON.stringify({ Identifier: Date.now(), Message: cmd, Name: "XenonGUI" }));
+      };
+
+      document.getElementById("rconConnectBtn").onclick = () => {
+        if (ws) ws.close();
+        ws = new WebSocket(document.getElementById("rconUrl").value);
+        ws.onopen = () => { setRconStatus(true, "Connected"); rconOut.textContent = "Connected to RCON."; };
+        ws.onmessage = (ev) => {
+          try { const d = JSON.parse(ev.data); rconOut.textContent += `\n${d.Message ?? ev.data}`; }
+          catch { rconOut.textContent += `\n${ev.data}`; }
+        };
+        ws.onclose = () => { setRconStatus(false, "Disconnected"); rconOut.textContent += "\nDisconnected."; };
+      };
+
+      document.getElementById("rconSendBtn").onclick = () => {
+        const inp = document.getElementById("rconCmd");
+        if (inp.value.trim()) { sendRcon(inp.value.trim()); inp.value = ""; }
+      };
+    </script>
+  </body>
+</html>
