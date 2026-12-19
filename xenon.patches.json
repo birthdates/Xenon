@@ -28506,6 +28506,3628 @@
       ],
       "RuntimeMethod": "CallHook",
       "Category": "Industrial"
+    },
+    {
+      "HookName": "OnIndustrialCrafterOnFlagsChanged",
+      "TypeName": "IndustrialCrafter",
+      "MethodName": "OnFlagsChanged",
+      "Parameters": [
+        "BaseEntity/Flags",
+        "BaseEntity/Flags"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldarg_1",
+        "Ldarg_2",
+        "Call",
+        "Ldarg_2"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Industrial"
+    },
+    {
+      "HookName": "OnIndustrialCrafterIItemContainerEntity.get_inventory",
+      "TypeName": "IndustrialCrafter",
+      "MethodName": "IItemContainerEntity.get_inventory",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldfld",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Industrial"
+    },
+    {
+      "HookName": "OnIndustrialCrafterIItemContainerEntity.get_Transform",
+      "TypeName": "IndustrialCrafter",
+      "MethodName": "IItemContainerEntity.get_Transform",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Call",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Industrial"
+    },
+    {
+      "HookName": "OnIndustrialCrafterIItemContainerEntity.get_DropsLoot",
+      "TypeName": "IndustrialCrafter",
+      "MethodName": "IItemContainerEntity.get_DropsLoot",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldc_I4_1",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Industrial"
+    },
+    {
+      "HookName": "OnIndustrialCrafterIItemContainerEntity.get_DestroyLootPercent",
+      "TypeName": "IndustrialCrafter",
+      "MethodName": "IItemContainerEntity.get_DestroyLootPercent",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldc_R4",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Industrial"
+    },
+    {
+      "HookName": "OnClanManagerServer_CreateClan",
+      "TypeName": "ClanManager",
+      "MethodName": "Server_CreateClan",
+      "Parameters": [
+        "BaseEntity/RPCMessage"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldloca_S",
+        "Call",
+        "Stfld",
+        "Ldloca_S",
+        "Ldarg_0"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Clans"
+    },
+    {
+      "HookName": "OnClanManagerServer_GetClan",
+      "TypeName": "ClanManager",
+      "MethodName": "Server_GetClan",
+      "Parameters": [
+        "BaseEntity/RPCMessage"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldloca_S",
+        "Call",
+        "Stfld",
+        "Ldloca_S",
+        "Ldarg_0"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Clans"
+    },
+    {
+      "HookName": "OnClanManagerServer_GetLogs",
+      "TypeName": "ClanManager",
+      "MethodName": "Server_GetLogs",
+      "Parameters": [
+        "BaseEntity/RPCMessage"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldloca_S",
+        "Call",
+        "Stfld",
+        "Ldloca_S",
+        "Ldarg_0"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Clans"
+    },
+    {
+      "HookName": "OnClanManagerServer_GetScoreEvents",
+      "TypeName": "ClanManager",
+      "MethodName": "Server_GetScoreEvents",
+      "Parameters": [
+        "BaseEntity/RPCMessage"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldloca_S",
+        "Call",
+        "Stfld",
+        "Ldloca_S",
+        "Ldarg_0"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Clans"
+    },
+    {
+      "HookName": "OnClanManagerServer_GetInvitations",
+      "TypeName": "ClanManager",
+      "MethodName": "Server_GetInvitations",
+      "Parameters": [
+        "BaseEntity/RPCMessage"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldloca_S",
+        "Call",
+        "Stfld",
+        "Ldloca_S",
+        "Ldarg_0"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Clans"
+    },
+    {
+      "HookName": "OnTugboatAntiHackVelocity",
+      "TypeName": "Tugboat",
+      "MethodName": "AntiHackVelocity",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldc_R4",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Vehicle"
+    },
+    {
+      "HookName": "OnTugboatVehicleFixedUpdate",
+      "TypeName": "Tugboat",
+      "MethodName": "VehicleFixedUpdate",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldstr",
+        "Ldc_I4_0",
+        "Call",
+        "Stloc_0",
+        "Ldarg_0"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Vehicle"
+    },
+    {
+      "HookName": "OnTugboatBoatDecay",
+      "TypeName": "Tugboat",
+      "MethodName": "BoatDecay",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Call",
+        "Brfalse_S",
+        "Ret",
+        "Ldarg_0"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Vehicle"
+    },
+    {
+      "HookName": "OnTugboatStartingFuelUnits",
+      "TypeName": "Tugboat",
+      "MethodName": "StartingFuelUnits",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldc_I4_0",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Vehicle"
+    },
+    {
+      "HookName": "OnTugboatLightToggle",
+      "TypeName": "Tugboat",
+      "MethodName": "LightToggle",
+      "Parameters": [
+        "BasePlayer"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldarg_1",
+        "Call",
+        "Brtrue_S",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Vehicle"
+    },
+    {
+      "HookName": "OnModularCarDoServerDestroy",
+      "TypeName": "ModularCar",
+      "MethodName": "DoServerDestroy",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Call",
+        "Ldsfld",
+        "Ldarg_0",
+        "Callvirt"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Vehicle"
+    },
+    {
+      "HookName": "OnModularCarGetSteerInput",
+      "TypeName": "ModularCar",
+      "MethodName": "GetSteerInput",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldc_R4",
+        "Stloc_0",
+        "Ldarg_0",
+        "Ldfld",
+        "Callvirt"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Vehicle"
+    },
+    {
+      "HookName": "OnModularCarGetSteerSpeedMod",
+      "TypeName": "ModularCar",
+      "MethodName": "GetSteerSpeedMod",
+      "Parameters": [
+        "System.Single"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldfld",
+        "Callvirt",
+        "Stloc_0",
+        "Ldc_I4_0"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Vehicle"
+    },
+    {
+      "HookName": "OnModularCarGetSteerMaxMult",
+      "TypeName": "ModularCar",
+      "MethodName": "GetSteerMaxMult",
+      "Parameters": [
+        "System.Single"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldc_R4",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Vehicle"
+    },
+    {
+      "HookName": "OnModularCarGetHandbrakeInput",
+      "TypeName": "ModularCar",
+      "MethodName": "GetHandbrakeInput",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldfld",
+        "Callvirt",
+        "Stloc_0",
+        "Ldc_I4_0"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Vehicle"
+    },
+    {
+      "HookName": "OnBaseSubmarineOnChildAdded",
+      "TypeName": "BaseSubmarine",
+      "MethodName": "OnChildAdded",
+      "Parameters": [
+        "BaseEntity"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldarg_1",
+        "Call",
+        "Ldarg_0",
+        "Call"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Vehicle"
+    },
+    {
+      "HookName": "OnBaseSubmarineServerFlagsChanged",
+      "TypeName": "BaseSubmarine",
+      "MethodName": "ServerFlagsChanged",
+      "Parameters": [
+        "BaseEntity/Flags",
+        "BaseEntity/Flags"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_2",
+        "Ldc_I4_2",
+        "And",
+        "Ldc_I4_2",
+        "Bne_Un_S"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Vehicle"
+    },
+    {
+      "HookName": "OnBaseSubmarineDoServerDestroy",
+      "TypeName": "BaseSubmarine",
+      "MethodName": "DoServerDestroy",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldsfld",
+        "Brfalse_S",
+        "Ldarg_0",
+        "Ldflda",
+        "Ldarg_0"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Vehicle"
+    },
+    {
+      "HookName": "OnBaseSubmarineOnCollisionEnter",
+      "TypeName": "BaseSubmarine",
+      "MethodName": "OnCollisionEnter",
+      "Parameters": [
+        "UnityEngine.Collision"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Call",
+        "Brfalse_S",
+        "Ret",
+        "Ldarg_0"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Vehicle"
+    },
+    {
+      "HookName": "OnBaseSubmarineAntiHackVelocity",
+      "TypeName": "BaseSubmarine",
+      "MethodName": "AntiHackVelocity",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldc_R4",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Vehicle"
+    },
+    {
+      "HookName": "OnTrainEngineOnAttacked",
+      "TypeName": "TrainEngine",
+      "MethodName": "OnAttacked",
+      "Parameters": [
+        "HitInfo"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldarg_1",
+        "Call",
+        "Ldarg_0",
+        "Call"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Vehicle"
+    },
+    {
+      "HookName": "OnTrainEngineOnChildAdded",
+      "TypeName": "TrainEngine",
+      "MethodName": "OnChildAdded",
+      "Parameters": [
+        "BaseEntity"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldarg_1",
+        "Call",
+        "Ldarg_0",
+        "Call"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Vehicle"
+    },
+    {
+      "HookName": "OnTrainEngineVehicleFixedUpdate",
+      "TypeName": "TrainEngine",
+      "MethodName": "VehicleFixedUpdate",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldstr",
+        "Ldc_I4_0",
+        "Call",
+        "Stloc_0",
+        "Ldarg_0"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Vehicle"
+    },
+    {
+      "HookName": "OnTrainEngineGetFuelSystem",
+      "TypeName": "TrainEngine",
+      "MethodName": "GetFuelSystem",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldfld",
+        "Callvirt",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Vehicle"
+    },
+    {
+      "HookName": "OnTrainEngineLightToggle",
+      "TypeName": "TrainEngine",
+      "MethodName": "LightToggle",
+      "Parameters": [
+        "BasePlayer"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldarg_1",
+        "Call",
+        "Brtrue_S",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Vehicle"
+    },
+    {
+      "HookName": "OnScrapTransportHelicopterOnHealthChanged",
+      "TypeName": "ScrapTransportHelicopter",
+      "MethodName": "OnHealthChanged",
+      "Parameters": [
+        "System.Single",
+        "System.Single"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Call",
+        "Brtrue_S",
+        "Ret",
+        "Ldarg_0"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Vehicle"
+    },
+    {
+      "HookName": "OnScrapTransportHelicopterDelayedNetworking",
+      "TypeName": "ScrapTransportHelicopter",
+      "MethodName": "DelayedNetworking",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldc_I4_0",
+        "Call",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Vehicle"
+    },
+    {
+      "HookName": "OnScrapTransportHelicopterOnFlagsChanged",
+      "TypeName": "ScrapTransportHelicopter",
+      "MethodName": "OnFlagsChanged",
+      "Parameters": [
+        "BaseEntity/Flags",
+        "BaseEntity/Flags"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldarg_1",
+        "Ldarg_2",
+        "Call",
+        "Call"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Vehicle"
+    },
+    {
+      "HookName": "OnScrapTransportHelicopterGetDamageMultiplier",
+      "TypeName": "ScrapTransportHelicopter",
+      "MethodName": "GetDamageMultiplier",
+      "Parameters": [
+        "BaseEntity"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldc_R4",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Vehicle"
+    },
+    {
+      "HookName": "OnScrapTransportHelicopterOnHurtTriggerOccupant",
+      "TypeName": "ScrapTransportHelicopter",
+      "MethodName": "OnHurtTriggerOccupant",
+      "Parameters": [
+        "BaseEntity",
+        "Rust.DamageType",
+        "System.Single"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Vehicle"
+    },
+    {
+      "HookName": "OnHotAirBalloonInitShared",
+      "TypeName": "HotAirBalloon",
+      "MethodName": "InitShared",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldarg_0",
+        "Call",
+        "Ldarg_0",
+        "Ldfld"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Vehicle"
+    },
+    {
+      "HookName": "OnHotAirBalloonCanModifyEquipment",
+      "TypeName": "HotAirBalloon",
+      "MethodName": "CanModifyEquipment",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Call",
+        "Brfalse_S",
+        "Call",
+        "Ldarg_0"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Vehicle"
+    },
+    {
+      "HookName": "OnHotAirBalloonDelayNextUpgrade",
+      "TypeName": "HotAirBalloon",
+      "MethodName": "DelayNextUpgrade",
+      "Parameters": [
+        "System.Single"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Call",
+        "Ldarg_1",
+        "Add",
+        "Ldarg_0",
+        "Ldfld"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Vehicle"
+    },
+    {
+      "HookName": "OnHotAirBalloonGetEquipmentCount",
+      "TypeName": "HotAirBalloon",
+      "MethodName": "GetEquipmentCount",
+      "Parameters": [
+        "ItemModHABEquipment"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldc_I4_0",
+        "Stloc_0",
+        "Ldarg_0",
+        "Ldfld",
+        "Callvirt"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Vehicle"
+    },
+    {
+      "HookName": "OnHotAirBalloonRemoveItemsOfType",
+      "TypeName": "HotAirBalloon",
+      "MethodName": "RemoveItemsOfType",
+      "Parameters": [
+        "ItemModHABEquipment"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldfld",
+        "Callvirt",
+        "Ldc_I4_1",
+        "Sub"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Vehicle"
+    },
+    {
+      "HookName": "OnMotorRowboatInitShared",
+      "TypeName": "MotorRowboat",
+      "MethodName": "InitShared",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Call",
+        "Ldarg_0",
+        "Ldarg_0",
+        "Call"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Vehicle"
+    },
+    {
+      "HookName": "OnMotorRowboatOnChildAdded",
+      "TypeName": "MotorRowboat",
+      "MethodName": "OnChildAdded",
+      "Parameters": [
+        "BaseEntity"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldarg_1",
+        "Call",
+        "Ldarg_0",
+        "Call"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Vehicle"
+    },
+    {
+      "HookName": "OnMotorRowboatDoServerDestroy",
+      "TypeName": "MotorRowboat",
+      "MethodName": "DoServerDestroy",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldsfld",
+        "Brfalse_S",
+        "Ldarg_0",
+        "Ldflda",
+        "Ldarg_0"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Vehicle"
+    },
+    {
+      "HookName": "OnMotorRowboatGetFuelSystem",
+      "TypeName": "MotorRowboat",
+      "MethodName": "GetFuelSystem",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldfld",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Vehicle"
+    },
+    {
+      "HookName": "OnMotorRowboatStartingFuelUnits",
+      "TypeName": "MotorRowboat",
+      "MethodName": "StartingFuelUnits",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldc_I4_S",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Vehicle"
+    },
+    {
+      "HookName": "OnRHIBServer_Release",
+      "TypeName": "RHIB",
+      "MethodName": "Server_Release",
+      "Parameters": [
+        "BaseEntity/RPCMessage"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Call",
+        "Ldnull",
+        "Call",
+        "Brfalse_S"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Vehicle"
+    },
+    {
+      "HookName": "OnRHIBVehicleFixedUpdate",
+      "TypeName": "RHIB",
+      "MethodName": "VehicleFixedUpdate",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldstr",
+        "Ldc_I4_0",
+        "Call",
+        "Stloc_0",
+        "Ldarg_0"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Vehicle"
+    },
+    {
+      "HookName": "OnRHIBEngineOn",
+      "TypeName": "RHIB",
+      "MethodName": "EngineOn",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Call",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Vehicle"
+    },
+    {
+      "HookName": "OnRHIBLightToggle",
+      "TypeName": "RHIB",
+      "MethodName": "LightToggle",
+      "Parameters": [
+        "BasePlayer"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldarg_1",
+        "Call",
+        "Ldarg_0",
+        "Call"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Vehicle"
+    },
+    {
+      "HookName": "OnRHIBDriverInput",
+      "TypeName": "RHIB",
+      "MethodName": "DriverInput",
+      "Parameters": [
+        "InputState",
+        "BasePlayer"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldarg_1",
+        "Ldarg_2",
+        "Call",
+        "Ldarg_1"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Vehicle"
+    },
+    {
+      "HookName": "OnRidableHorseApplyBreed",
+      "TypeName": "RidableHorse",
+      "MethodName": "ApplyBreed",
+      "Parameters": [
+        "System.Int32"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldfld",
+        "Ldarg_1",
+        "Bne_Un_S",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Animal"
+    },
+    {
+      "HookName": "OnRidableHorseApplyBreedInternal",
+      "TypeName": "RidableHorse",
+      "MethodName": "ApplyBreedInternal",
+      "Parameters": [
+        "HorseBreed"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Call",
+        "Brfalse_S",
+        "Ldarg_0",
+        "Ldarg_0"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Animal"
+    },
+    {
+      "HookName": "OnRidableHorseGetBreed",
+      "TypeName": "RidableHorse",
+      "MethodName": "GetBreed",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldfld",
+        "Ldc_I4_M1",
+        "Beq_S",
+        "Ldarg_0"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Animal"
+    },
+    {
+      "HookName": "OnRidableHorseSetBreed",
+      "TypeName": "RidableHorse",
+      "MethodName": "SetBreed",
+      "Parameters": [
+        "System.Int32"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldarg_1",
+        "Call",
+        "Ldarg_0",
+        "Ldc_I4_0"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Animal"
+    },
+    {
+      "HookName": "OnRidableHorseItemIsSaddle",
+      "TypeName": "RidableHorse",
+      "MethodName": "ItemIsSaddle",
+      "Parameters": [
+        "Item"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_1",
+        "Brtrue_S",
+        "Ldc_I4_0",
+        "Ret",
+        "Ldarg_1"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Animal"
+    },
+    {
+      "HookName": "OnMixingTableCanAcceptItem",
+      "TypeName": "MixingTable",
+      "MethodName": "CanAcceptItem",
+      "Parameters": [
+        "BasePlayer",
+        "Item",
+        "System.Int32"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_2",
+        "Brtrue_S",
+        "Ldc_I4_0",
+        "Ret",
+        "Ldarg_0"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Crafting"
+    },
+    {
+      "HookName": "OnMixingTableOnInventoryDirty",
+      "TypeName": "MixingTable",
+      "MethodName": "OnInventoryDirty",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Call",
+        "Ldarg_0",
+        "Call",
+        "Brfalse_S"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Crafting"
+    },
+    {
+      "HookName": "OnMixingTableSV_FillInventoryForRecipe",
+      "TypeName": "MixingTable",
+      "MethodName": "SV_FillInventoryForRecipe",
+      "Parameters": [
+        "BaseEntity/RPCMessage"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_1",
+        "Ldfld",
+        "Ldnull",
+        "Call",
+        "Brfalse_S"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Crafting"
+    },
+    {
+      "HookName": "OnMixingTableTryFillInventoryForRecipe",
+      "TypeName": "MixingTable",
+      "MethodName": "TryFillInventoryForRecipe",
+      "Parameters": [
+        "Recipe",
+        "BasePlayer",
+        "System.Int32"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_1",
+        "Ldnull",
+        "Call",
+        "Brtrue_S",
+        "Ldarg_2"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Crafting"
+    },
+    {
+      "HookName": "OnMixingTableReturnInventory",
+      "TypeName": "MixingTable",
+      "MethodName": "ReturnInventory",
+      "Parameters": [
+        "BasePlayer"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_1",
+        "Ldnull",
+        "Call",
+        "Brfalse_S",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Crafting"
+    },
+    {
+      "HookName": "OnBoomBoxClearRadioByUser",
+      "TypeName": "BoomBox",
+      "MethodName": "ClearRadioByUser",
+      "Parameters": [
+        "ConsoleSystem/Arg"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldc_I4_0",
+        "Ldc_I4_0",
+        "Conv_I8",
+        "Callvirt"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Electrical"
+    },
+    {
+      "HookName": "OnBoomBoxLoadStations",
+      "TypeName": "BoomBox",
+      "MethodName": "LoadStations",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldsfld",
+        "Brfalse_S",
+        "Ret",
+        "Call",
+        "Dup"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Electrical"
+    },
+    {
+      "HookName": "OnBoomBoxGetStationData",
+      "TypeName": "BoomBox",
+      "MethodName": "GetStationData",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldsfld",
+        "Dup",
+        "Brtrue_S",
+        "Pop",
+        "Ldnull"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Electrical"
+    },
+    {
+      "HookName": "OnBoomBoxParseServerUrlList",
+      "TypeName": "BoomBox",
+      "MethodName": "ParseServerUrlList",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldsfld",
+        "Brtrue_S",
+        "Newobj",
+        "Stsfld",
+        "Ldsfld"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Electrical"
+    },
+    {
+      "HookName": "OnBoomBoxClearRadioByUserId",
+      "TypeName": "BoomBox",
+      "MethodName": "ClearRadioByUserId",
+      "Parameters": [
+        "System.UInt64"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldfld",
+        "Ldarg_1",
+        "Bne_Un_S",
+        "Ldarg_0"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Electrical"
+    },
+    {
+      "HookName": "OnTelephoneDoServerDestroy",
+      "TypeName": "Telephone",
+      "MethodName": "DoServerDestroy",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Call",
+        "Ldarg_0",
+        "Ldfld",
+        "Callvirt"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Electrical"
+    },
+    {
+      "HookName": "OnTelephoneClearCurrentUser",
+      "TypeName": "Telephone",
+      "MethodName": "ClearCurrentUser",
+      "Parameters": [
+        "BaseEntity/RPCMessage"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldfld",
+        "Ldarg_1",
+        "Callvirt",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Electrical"
+    },
+    {
+      "HookName": "OnTelephoneSetCurrentUser",
+      "TypeName": "Telephone",
+      "MethodName": "SetCurrentUser",
+      "Parameters": [
+        "BaseEntity/RPCMessage"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldfld",
+        "Ldarg_1",
+        "Callvirt",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Electrical"
+    },
+    {
+      "HookName": "OnTelephoneInitiateCall",
+      "TypeName": "Telephone",
+      "MethodName": "InitiateCall",
+      "Parameters": [
+        "BaseEntity/RPCMessage"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldfld",
+        "Ldarg_1",
+        "Callvirt",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Electrical"
+    },
+    {
+      "HookName": "OnTelephoneAnswerPhone",
+      "TypeName": "Telephone",
+      "MethodName": "AnswerPhone",
+      "Parameters": [
+        "BaseEntity/RPCMessage"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldfld",
+        "Ldarg_1",
+        "Callvirt",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Electrical"
+    },
+    {
+      "HookName": "OnElevatorConsumptionAmount",
+      "TypeName": "Elevator",
+      "MethodName": "ConsumptionAmount",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldc_I4_5",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Electrical"
+    },
+    {
+      "HookName": "OnElevatorOnDeployed",
+      "TypeName": "Elevator",
+      "MethodName": "OnDeployed",
+      "Parameters": [
+        "BaseEntity",
+        "BasePlayer",
+        "Item"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldarg_1",
+        "Ldarg_2",
+        "Ldarg_3",
+        "Call"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Electrical"
+    },
+    {
+      "HookName": "OnElevatorCallElevator",
+      "TypeName": "Elevator",
+      "MethodName": "CallElevator",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldarg_0",
+        "Ldftn",
+        "Newobj",
+        "Ldsfld"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Electrical"
+    },
+    {
+      "HookName": "OnElevatorServer_RaiseLowerElevator",
+      "TypeName": "Elevator",
+      "MethodName": "Server_RaiseLowerElevator",
+      "Parameters": [
+        "System.Int32",
+        "System.Boolean",
+        "System.Boolean\u0026"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Call",
+        "Stloc_0",
+        "Ldarg_1",
+        "Ldc_I4"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Electrical"
+    },
+    {
+      "HookName": "OnElevatorOpenLiftDoors",
+      "TypeName": "Elevator",
+      "MethodName": "OpenLiftDoors",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldc_I4_1",
+        "Call",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Electrical"
+    },
+    {
+      "HookName": "OnNeonSignConsumptionAmount",
+      "TypeName": "NeonSign",
+      "MethodName": "ConsumptionAmount",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldfld",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Electrical"
+    },
+    {
+      "HookName": "OnNeonSignUpdateHasPower",
+      "TypeName": "NeonSign",
+      "MethodName": "UpdateHasPower",
+      "Parameters": [
+        "System.Int32",
+        "System.Int32"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_2",
+        "Brtrue_S",
+        "Ldarg_0",
+        "Ldarg_1",
+        "Ldarg_2"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Electrical"
+    },
+    {
+      "HookName": "OnNeonSignUpdateFromInput",
+      "TypeName": "NeonSign",
+      "MethodName": "UpdateFromInput",
+      "Parameters": [
+        "System.Int32",
+        "System.Int32"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_2",
+        "Ldc_I4_0",
+        "Blt_S",
+        "Ldarg_2",
+        "Ldarg_0"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Electrical"
+    },
+    {
+      "HookName": "OnNeonSignDesiredPower",
+      "TypeName": "NeonSign",
+      "MethodName": "DesiredPower",
+      "Parameters": [
+        "System.Int32"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_1",
+        "Brtrue_S",
+        "Ldarg_0",
+        "Ldfld",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Electrical"
+    },
+    {
+      "HookName": "OnNeonSignSwitchToFrame",
+      "TypeName": "NeonSign",
+      "MethodName": "SwitchToFrame",
+      "Parameters": [
+        "System.Int32"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_1",
+        "Ldc_I4_0",
+        "Blt_S",
+        "Ldarg_1",
+        "Ldarg_0"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Electrical"
+    },
+    {
+      "HookName": "OnElectricSwitchWantsPower",
+      "TypeName": "ElectricSwitch",
+      "MethodName": "WantsPower",
+      "Parameters": [
+        "System.Int32"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_1",
+        "Brtrue_S",
+        "Ldarg_0",
+        "Call",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Electrical"
+    },
+    {
+      "HookName": "OnElectricSwitchConsumptionAmount",
+      "TypeName": "ElectricSwitch",
+      "MethodName": "ConsumptionAmount",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldc_I4_0",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Electrical"
+    },
+    {
+      "HookName": "OnElectricSwitchResetIOState",
+      "TypeName": "ElectricSwitch",
+      "MethodName": "ResetIOState",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldc_I4_2",
+        "Call",
+        "Stloc_0",
+        "Ldloca_S"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Electrical"
+    },
+    {
+      "HookName": "OnElectricSwitchGetPassthroughAmount",
+      "TypeName": "ElectricSwitch",
+      "MethodName": "GetPassthroughAmount",
+      "Parameters": [
+        "System.Int32"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Call",
+        "Brtrue_S",
+        "Ldc_I4_0",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Electrical"
+    },
+    {
+      "HookName": "OnElectricSwitchCalculateCurrentEnergy",
+      "TypeName": "ElectricSwitch",
+      "MethodName": "CalculateCurrentEnergy",
+      "Parameters": [
+        "System.Int32",
+        "System.Int32"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_2",
+        "Brfalse_S",
+        "Ldarg_0",
+        "Ldfld",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Electrical"
+    },
+    {
+      "HookName": "OnRFBroadcasterCanChangeFrequency",
+      "TypeName": "RFBroadcaster",
+      "MethodName": "CanChangeFrequency",
+      "Parameters": [
+        "BasePlayer"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldfld",
+        "Brfalse_S",
+        "Ldarg_1",
+        "Ldnull"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Electrical"
+    },
+    {
+      "HookName": "OnRFBroadcasterGetFrequency",
+      "TypeName": "RFBroadcaster",
+      "MethodName": "GetFrequency",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldfld",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Electrical"
+    },
+    {
+      "HookName": "OnRFBroadcasterGetPosition",
+      "TypeName": "RFBroadcaster",
+      "MethodName": "GetPosition",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Call",
+        "Callvirt",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Electrical"
+    },
+    {
+      "HookName": "OnRFBroadcasterGetMaxRange",
+      "TypeName": "RFBroadcaster",
+      "MethodName": "GetMaxRange",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldc_R4",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Electrical"
+    },
+    {
+      "HookName": "OnRFBroadcasterRFSignalUpdate",
+      "TypeName": "RFBroadcaster",
+      "MethodName": "RFSignalUpdate",
+      "Parameters": [
+        "System.Boolean"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Electrical"
+    },
+    {
+      "HookName": "OnRFReceiverCanChangeFrequency",
+      "TypeName": "RFReceiver",
+      "MethodName": "CanChangeFrequency",
+      "Parameters": [
+        "BasePlayer"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_1",
+        "Ldnull",
+        "Call",
+        "Brfalse_S",
+        "Ldarg_1"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Electrical"
+    },
+    {
+      "HookName": "OnRFReceiverGetFrequency",
+      "TypeName": "RFReceiver",
+      "MethodName": "GetFrequency",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldfld",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Electrical"
+    },
+    {
+      "HookName": "OnRFReceiverGetPosition",
+      "TypeName": "RFReceiver",
+      "MethodName": "GetPosition",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Call",
+        "Callvirt",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Electrical"
+    },
+    {
+      "HookName": "OnRFReceiverGetMaxRange",
+      "TypeName": "RFReceiver",
+      "MethodName": "GetMaxRange",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldc_R4",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Electrical"
+    },
+    {
+      "HookName": "OnRFReceiverRFSignalUpdate",
+      "TypeName": "RFReceiver",
+      "MethodName": "RFSignalUpdate",
+      "Parameters": [
+        "System.Boolean"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Call",
+        "Brfalse_S",
+        "Ret",
+        "Ldarg_0"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Electrical"
+    },
+    {
+      "HookName": "OnRecyclerIPowergridEntity.Server_ShouldConnectToPowergrid",
+      "TypeName": "Recycler",
+      "MethodName": "IPowergridEntity.Server_ShouldConnectToPowergrid",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldc_I4_1",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Monument"
+    },
+    {
+      "HookName": "OnRecyclerIPowergridEntity.Server_OnPowergridStageChanged",
+      "TypeName": "Recycler",
+      "MethodName": "IPowergridEntity.Server_OnPowergridStageChanged",
+      "Parameters": [
+        "System.Int32"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Call",
+        "Brtrue_S",
+        "Ret",
+        "Ldarg_0"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Monument"
+    },
+    {
+      "HookName": "OnRecyclerServer_RefreshPowergridState",
+      "TypeName": "Recycler",
+      "MethodName": "Server_RefreshPowergridState",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Call",
+        "Brtrue_S",
+        "Ret",
+        "Ldc_I4_0"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Monument"
+    },
+    {
+      "HookName": "OnRecyclerOnItemAddedRemoved",
+      "TypeName": "Recycler",
+      "MethodName": "OnItemAddedRemoved",
+      "Parameters": [
+        "Item",
+        "System.Boolean",
+        "BasePlayer"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_2",
+        "Brfalse_S",
+        "Ldarg_0",
+        "Call",
+        "Brfalse_S"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Monument"
+    },
+    {
+      "HookName": "OnRecyclerRecyclerItemFilter",
+      "TypeName": "Recycler",
+      "MethodName": "RecyclerItemFilter",
+      "Parameters": [
+        "BasePlayer",
+        "Item",
+        "System.Int32"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Call",
+        "Ldfld",
+        "Conv_R4",
+        "Ldc_R4"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Monument"
+    },
+    {
+      "HookName": "OnExcavatorArmIsPowered",
+      "TypeName": "ExcavatorArm",
+      "MethodName": "IsPowered",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldc_I4",
+        "Call",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Monument"
+    },
+    {
+      "HookName": "OnExcavatorArmIsMining",
+      "TypeName": "ExcavatorArm",
+      "MethodName": "IsMining",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Call",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Monument"
+    },
+    {
+      "HookName": "OnExcavatorArmGetNetworkTime",
+      "TypeName": "ExcavatorArm",
+      "MethodName": "GetNetworkTime",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Call",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Monument"
+    },
+    {
+      "HookName": "OnExcavatorArmFixedUpdate",
+      "TypeName": "ExcavatorArm",
+      "MethodName": "FixedUpdate",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Call",
+        "Brfalse_S",
+        "Ret",
+        "Ldarg_0"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Monument"
+    },
+    {
+      "HookName": "OnExcavatorArmOnEntityMessage",
+      "TypeName": "ExcavatorArm",
+      "MethodName": "OnEntityMessage",
+      "Parameters": [
+        "BaseEntity",
+        "System.String"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldarg_1",
+        "Ldarg_2",
+        "Call",
+        "Ldarg_2"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Monument"
+    },
+    {
+      "HookName": "OnGrowableEntityQueueForQualityUpdate",
+      "TypeName": "GrowableEntity",
+      "MethodName": "QueueForQualityUpdate",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldsfld",
+        "Ldarg_0",
+        "Callvirt",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Farming"
+    },
+    {
+      "HookName": "OnGrowableEntitySetGodQuality",
+      "TypeName": "GrowableEntity",
+      "MethodName": "SetGodQuality",
+      "Parameters": [
+        "System.Boolean"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldc_I4_2",
+        "Call",
+        "Stloc_0",
+        "Ldloca_S"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Farming"
+    },
+    {
+      "HookName": "OnGrowableEntityCalculateQualities",
+      "TypeName": "GrowableEntity",
+      "MethodName": "CalculateQualities",
+      "Parameters": [
+        "System.Boolean",
+        "System.Boolean",
+        "System.Boolean"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Callvirt",
+        "Brfalse_S",
+        "Ret",
+        "Ldarg_0"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Farming"
+    },
+    {
+      "HookName": "OnGrowableEntityCalculateQualities_Water",
+      "TypeName": "GrowableEntity",
+      "MethodName": "CalculateQualities_Water",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Call",
+        "Ldarg_0",
+        "Call",
+        "Ldarg_0"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Farming"
+    },
+    {
+      "HookName": "OnGrowableEntityCalculateLightQuality",
+      "TypeName": "GrowableEntity",
+      "MethodName": "CalculateLightQuality",
+      "Parameters": [
+        "System.Boolean"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldc_R4",
+        "Stloc_0",
+        "Call",
+        "Ldfld",
+        "Ldfld"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Farming"
+    },
+    {
+      "HookName": "OnPlanterBoxOnParentChanging",
+      "TypeName": "PlanterBox",
+      "MethodName": "OnParentChanging",
+      "Parameters": [
+        "BaseEntity",
+        "BaseEntity"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldarg_1",
+        "Ldarg_2",
+        "Call",
+        "Ldsfld"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Farming"
+    },
+    {
+      "HookName": "OnPlanterBoxOnDeployed",
+      "TypeName": "PlanterBox",
+      "MethodName": "OnDeployed",
+      "Parameters": [
+        "BaseEntity",
+        "BasePlayer",
+        "Item"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldarg_1",
+        "Ldarg_2",
+        "Ldarg_3",
+        "Call"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Farming"
+    },
+    {
+      "HookName": "OnPlanterBoxDoServerDestroy",
+      "TypeName": "PlanterBox",
+      "MethodName": "DoServerDestroy",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Call",
+        "Ldsfld",
+        "Ldarg_0",
+        "Callvirt"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Farming"
+    },
+    {
+      "HookName": "OnPlanterBoxSetupTimeCaches",
+      "TypeName": "PlanterBox",
+      "MethodName": "SetupTimeCaches",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Newobj",
+        "Dup",
+        "Ldc_R4",
+        "Stfld"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Farming"
+    },
+    {
+      "HookName": "OnPlanterBoxOnItemAddedOrRemoved",
+      "TypeName": "PlanterBox",
+      "MethodName": "OnItemAddedOrRemoved",
+      "Parameters": [
+        "Item",
+        "System.Boolean",
+        "BasePlayer"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldarg_1",
+        "Ldarg_2",
+        "Ldarg_3",
+        "Call"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Farming"
+    },
+    {
+      "HookName": "OnWaterPurifierIsBoiling",
+      "TypeName": "WaterPurifier",
+      "MethodName": "IsBoiling",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldc_I4",
+        "Call",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Farming"
+    },
+    {
+      "HookName": "OnWaterPurifierIChildIOEntityProvider.get_ChildIOEntityPrefab",
+      "TypeName": "WaterPurifier",
+      "MethodName": "IChildIOEntityProvider.get_ChildIOEntityPrefab",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldfld",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Farming"
+    },
+    {
+      "HookName": "OnWaterPurifierIChildIOEntityProvider.get_ChildIOEntityAnchor",
+      "TypeName": "WaterPurifier",
+      "MethodName": "IChildIOEntityProvider.get_ChildIOEntityAnchor",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldfld",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Farming"
+    },
+    {
+      "HookName": "OnWaterPurifierDoServerDestroy",
+      "TypeName": "WaterPurifier",
+      "MethodName": "DoServerDestroy",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Call",
+        "Ldarg_0",
+        "Ldfld",
+        "Ldnull"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Farming"
+    },
+    {
+      "HookName": "OnWaterPurifierSpawnStorageEnt",
+      "TypeName": "WaterPurifier",
+      "MethodName": "SpawnStorageEnt",
+      "Parameters": [
+        "System.Boolean"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_1",
+        "Brfalse_S",
+        "Ldarg_0",
+        "Call",
+        "Stloc_0"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Farming"
+    },
+    {
+      "HookName": "OnSprinklerConsumptionAmount",
+      "TypeName": "Sprinkler",
+      "MethodName": "ConsumptionAmount",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldc_I4_2",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Farming"
+    },
+    {
+      "HookName": "OnSprinklerDesiredPower",
+      "TypeName": "Sprinkler",
+      "MethodName": "DesiredPower",
+      "Parameters": [
+        "System.Int32"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldfld",
+        "Ldarg_0",
+        "Callvirt",
+        "Bge_S"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Farming"
+    },
+    {
+      "HookName": "OnSprinklerUpdateHasPower",
+      "TypeName": "Sprinkler",
+      "MethodName": "UpdateHasPower",
+      "Parameters": [
+        "System.Int32",
+        "System.Int32"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldarg_1",
+        "Ldarg_2",
+        "Call",
+        "Ldarg_0"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Farming"
+    },
+    {
+      "HookName": "OnSprinklerIOStateChanged",
+      "TypeName": "Sprinkler",
+      "MethodName": "IOStateChanged",
+      "Parameters": [
+        "System.Int32",
+        "System.Int32"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldarg_1",
+        "Ldarg_2",
+        "Call",
+        "Ldarg_0"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Farming"
+    },
+    {
+      "HookName": "OnSprinklerCalculateCurrentEnergy",
+      "TypeName": "Sprinkler",
+      "MethodName": "CalculateCurrentEnergy",
+      "Parameters": [
+        "System.Int32",
+        "System.Int32"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_1",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Farming"
+    },
+    {
+      "HookName": "OnAutoTurretPeacekeeperMode",
+      "TypeName": "AutoTurret",
+      "MethodName": "PeacekeeperMode",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldc_I4",
+        "Call",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Combat"
+    },
+    {
+      "HookName": "OnAutoTurretShouldApplyInterference",
+      "TypeName": "AutoTurret",
+      "MethodName": "ShouldApplyInterference",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldc_I4_1",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Combat"
+    },
+    {
+      "HookName": "OnAutoTurretServerInit_Interference",
+      "TypeName": "AutoTurret",
+      "MethodName": "ServerInit_Interference",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldsfld",
+        "Brtrue_S",
+        "Ldarg_0",
+        "Call",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Combat"
+    },
+    {
+      "HookName": "OnAutoTurretServerDestroy_Interference",
+      "TypeName": "AutoTurret",
+      "MethodName": "ServerDestroy_Interference",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Call",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Combat"
+    },
+    {
+      "HookName": "OnAutoTurretPostServerLoad_Interference",
+      "TypeName": "AutoTurret",
+      "MethodName": "PostServerLoad_Interference",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Call",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Combat"
+    },
+    {
+      "HookName": "OnSamSiteIsPowered",
+      "TypeName": "SamSite",
+      "MethodName": "IsPowered",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldfld",
+        "Brtrue_S",
+        "Ldarg_0",
+        "Ldc_I4"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Combat"
+    },
+    {
+      "HookName": "OnSamSiteConsumptionAmount",
+      "TypeName": "SamSite",
+      "MethodName": "ConsumptionAmount",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldc_I4_S",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Combat"
+    },
+    {
+      "HookName": "OnSamSiteIsInDefenderMode",
+      "TypeName": "SamSite",
+      "MethodName": "IsInDefenderMode",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldarg_0",
+        "Ldfld",
+        "Call",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Combat"
+    },
+    {
+      "HookName": "OnSamSiteSetTarget",
+      "TypeName": "SamSite",
+      "MethodName": "SetTarget",
+      "Parameters": [
+        "SamSite/ISamSiteTarget"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldfld",
+        "Ldarg_1",
+        "Ceq",
+        "Ldc_I4_0"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Combat"
+    },
+    {
+      "HookName": "OnSamSiteMarkIODirty",
+      "TypeName": "SamSite",
+      "MethodName": "MarkIODirty",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldfld",
+        "Brfalse_S",
+        "Ret",
+        "Ldarg_0"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Combat"
+    },
+    {
+      "HookName": "OnBradleyAPCCheckForSplineStart",
+      "TypeName": "BradleyAPC",
+      "MethodName": "CheckForSplineStart",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldfld",
+        "Callvirt",
+        "Stloc_0",
+        "Ldarg_0"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Combat"
+    },
+    {
+      "HookName": "OnBradleyAPCShouldJoinSpline",
+      "TypeName": "BradleyAPC",
+      "MethodName": "ShouldJoinSpline",
+      "Parameters": [
+        "WorldSpline"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldfld",
+        "Callvirt",
+        "Ldc_I4_0",
+        "Ble_S"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Combat"
+    },
+    {
+      "HookName": "OnBradleyAPCOnSplinePathTrigger",
+      "TypeName": "BradleyAPC",
+      "MethodName": "OnSplinePathTrigger",
+      "Parameters": [
+        "System.Int32",
+        "WorldSpline",
+        "System.Int32"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldfld",
+        "Brtrue",
+        "Ldarg_0",
+        "Ldfld"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Combat"
+    },
+    {
+      "HookName": "OnBradleyAPCOnBasePathTrigger",
+      "TypeName": "BradleyAPC",
+      "MethodName": "OnBasePathTrigger",
+      "Parameters": [
+        "System.Int32",
+        "BasePath"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Combat"
+    },
+    {
+      "HookName": "OnBradleyAPCIsOnSpline",
+      "TypeName": "BradleyAPC",
+      "MethodName": "IsOnSpline",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldfld",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Combat"
+    },
+    {
+      "HookName": "OnPatrolHelicopterInitalizeWeakspots",
+      "TypeName": "PatrolHelicopter",
+      "MethodName": "InitalizeWeakspots",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldfld",
+        "Stloc_0",
+        "Ldc_I4_0",
+        "Stloc_1"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Combat"
+    },
+    {
+      "HookName": "OnPatrolHelicopterOnAttacked",
+      "TypeName": "PatrolHelicopter",
+      "MethodName": "OnAttacked",
+      "Parameters": [
+        "HitInfo"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldarg_1",
+        "Call",
+        "Ldarg_0",
+        "Call"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Combat"
+    },
+    {
+      "HookName": "OnPatrolHelicopterAntiHackVelocity",
+      "TypeName": "PatrolHelicopter",
+      "MethodName": "AntiHackVelocity",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldc_R4",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Combat"
+    },
+    {
+      "HookName": "OnPatrolHelicopterInitShared",
+      "TypeName": "PatrolHelicopter",
+      "MethodName": "InitShared",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Call",
+        "Ldarg_0",
+        "Call",
+        "Ldarg_0"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Combat"
+    },
+    {
+      "HookName": "OnPatrolHelicopterRadarLock",
+      "TypeName": "PatrolHelicopter",
+      "MethodName": "RadarLock",
+      "Parameters": [
+        "SeekingServerProjectile"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldarg_0",
+        "Ldftn",
+        "Newobj",
+        "Call"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Combat"
+    },
+    {
+      "HookName": "OnCargoShipegress",
+      "TypeName": "CargoShip",
+      "MethodName": "egress",
+      "Parameters": [
+        "ConsoleSystem/Arg"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldc_I4_0",
+        "Ldc_I4_0",
+        "Call",
+        "Stloc_0",
+        "Ldc_I4_0"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Event"
+    },
+    {
+      "HookName": "OnCargoShipGetCargoApproachPath",
+      "TypeName": "CargoShip",
+      "MethodName": "GetCargoApproachPath",
+      "Parameters": [
+        "System.Int32"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Call",
+        "Blt_S",
+        "Ldnull",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Event"
+    },
+    {
+      "HookName": "OnCargoShipGetNetworkTime",
+      "TypeName": "CargoShip",
+      "MethodName": "GetNetworkTime",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Call",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Event"
+    },
+    {
+      "HookName": "OnCargoShipdebug_info",
+      "TypeName": "CargoShip",
+      "MethodName": "debug_info",
+      "Parameters": [
+        "ConsoleSystem/Arg"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Newobj",
+        "Stloc_0",
+        "Ldloc_0",
+        "Ldstr",
+        "Callvirt"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Event"
+    },
+    {
+      "HookName": "OnCargoShipdebug_cargo_status",
+      "TypeName": "CargoShip",
+      "MethodName": "debug_cargo_status",
+      "Parameters": [
+        "ConsoleSystem/Arg"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Newobj",
+        "Stloc_0",
+        "Ldc_I4_0",
+        "Stloc_1",
+        "Ldsfld"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Event"
+    },
+    {
+      "HookName": "OnHackableLockedCrateIsBeingHacked",
+      "TypeName": "HackableLockedCrate",
+      "MethodName": "IsBeingHacked",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldc_I4",
+        "Call",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Event"
+    },
+    {
+      "HookName": "OnHackableLockedCrateIsFullyHacked",
+      "TypeName": "HackableLockedCrate",
+      "MethodName": "IsFullyHacked",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldc_I4",
+        "Call",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Event"
+    },
+    {
+      "HookName": "OnHackableLockedCrateHasBeenLooted",
+      "TypeName": "HackableLockedCrate",
+      "MethodName": "HasBeenLooted",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldc_I4",
+        "Call",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Event"
+    },
+    {
+      "HookName": "OnHackableLockedCrateCreateMapMarker",
+      "TypeName": "HackableLockedCrate",
+      "MethodName": "CreateMapMarker",
+      "Parameters": [
+        "System.Single"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldfld",
+        "Callvirt",
+        "Brtrue_S",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Event"
+    },
+    {
+      "HookName": "OnHackableLockedCrateRefreshDecay",
+      "TypeName": "HackableLockedCrate",
+      "MethodName": "RefreshDecay",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldarg_0",
+        "Ldftn",
+        "Newobj",
+        "Call"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Event"
+    },
+    {
+      "HookName": "OnVendingMachineClearAllVendingHistory",
+      "TypeName": "VendingMachine",
+      "MethodName": "ClearAllVendingHistory",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldc_I4_0",
+        "Call",
+        "Stloc_0",
+        "Ldc_I4_0",
+        "Stloc_1"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Economy"
+    },
+    {
+      "HookName": "OnVendingMachineClearAllVendingCustomerHistory",
+      "TypeName": "VendingMachine",
+      "MethodName": "ClearAllVendingCustomerHistory",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldc_I4_0",
+        "Call",
+        "Stloc_0",
+        "Ldc_I4_0",
+        "Stloc_1"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Economy"
+    },
+    {
+      "HookName": "OnVendingMachineSV_RequestLongTermData",
+      "TypeName": "VendingMachine",
+      "MethodName": "SV_RequestLongTermData",
+      "Parameters": [
+        "BaseEntity/RPCMessage"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldarg_1",
+        "Ldfld",
+        "Callvirt",
+        "Brtrue_S"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Economy"
+    },
+    {
+      "HookName": "OnVendingMachineSV_RequestPurchaseData",
+      "TypeName": "VendingMachine",
+      "MethodName": "SV_RequestPurchaseData",
+      "Parameters": [
+        "BaseEntity/RPCMessage"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldarg_1",
+        "Ldfld",
+        "Callvirt",
+        "Brtrue_S"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Economy"
+    },
+    {
+      "HookName": "OnVendingMachineAddPurchaseHistory",
+      "TypeName": "VendingMachine",
+      "MethodName": "AddPurchaseHistory",
+      "Parameters": [
+        "System.Int32",
+        "System.Int32",
+        "System.Int32",
+        "System.Int32",
+        "System.Boolean",
+        "System.Boolean"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldfld",
+        "Callvirt",
+        "Ldsfld",
+        "Ble_S"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Economy"
+    },
+    {
+      "HookName": "OnWorkbenchIsUpgradeSlot",
+      "TypeName": "Workbench",
+      "MethodName": "IsUpgradeSlot",
+      "Parameters": [
+        "System.Int32"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_1",
+        "Ldc_I4_0",
+        "Blt_S",
+        "Ldarg_1",
+        "Ldarg_0"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Crafting"
+    },
+    {
+      "HookName": "OnWorkbenchRefreshPreventBuildingZones",
+      "TypeName": "Workbench",
+      "MethodName": "RefreshPreventBuildingZones",
+      "Parameters": [
+        "System.Collections.Generic.HashSet\u00601\u003CItemDefinition\u003E"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldfld",
+        "Brtrue_S",
+        "Ret",
+        "Ldc_I4_0"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Crafting"
+    },
+    {
+      "HookName": "OnWorkbenchGetTechTreeCostMultiplier",
+      "TypeName": "Workbench",
+      "MethodName": "GetTechTreeCostMultiplier",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Call",
+        "Brfalse_S",
+        "Ldarg_0",
+        "Ldfld"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Crafting"
+    },
+    {
+      "HookName": "OnWorkbenchIsUpgradeBlockedByClearanceZone",
+      "TypeName": "Workbench",
+      "MethodName": "IsUpgradeBlockedByClearanceZone",
+      "Parameters": [
+        "ItemDefinition"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldsfld",
+        "Brfalse_S",
+        "Ldc_I4_0",
+        "Ret",
+        "Call"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Crafting"
+    },
+    {
+      "HookName": "OnWorkbenchIsUpgradeBlockedByClearanceZoneInternal",
+      "TypeName": "Workbench",
+      "MethodName": "IsUpgradeBlockedByClearanceZoneInternal",
+      "Parameters": [
+        "ItemDefinition"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldfld",
+        "Brtrue_S",
+        "Ldc_I4_0",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Crafting"
+    },
+    {
+      "HookName": "OnResearchTableGetIdealSlot",
+      "TypeName": "ResearchTable",
+      "MethodName": "GetIdealSlot",
+      "Parameters": [
+        "BasePlayer",
+        "ItemContainer",
+        "Item"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_3",
+        "Ldfld",
+        "Ldfld",
+        "Ldstr",
+        "Call"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Crafting"
+    },
+    {
+      "HookName": "OnResearchTableIsResearching",
+      "TypeName": "ResearchTable",
+      "MethodName": "IsResearching",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldc_I4_2",
+        "Call",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Crafting"
+    },
+    {
+      "HookName": "OnResearchTableRarityMultiplier",
+      "TypeName": "ResearchTable",
+      "MethodName": "RarityMultiplier",
+      "Parameters": [
+        "Rust.Rarity"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_1",
+        "Ldc_I4_1",
+        "Bne_Un_S",
+        "Ldc_I4_S",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Crafting"
+    },
+    {
+      "HookName": "OnResearchTableGetBlueprintStacksize",
+      "TypeName": "ResearchTable",
+      "MethodName": "GetBlueprintStacksize",
+      "Parameters": [
+        "Item"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldarg_1",
+        "Ldfld",
+        "Ldfld",
+        "Call"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Crafting"
+    },
+    {
+      "HookName": "OnResearchTableIsItemResearchable",
+      "TypeName": "ResearchTable",
+      "MethodName": "IsItemResearchable",
+      "Parameters": [
+        "Item"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_1",
+        "Ldfld",
+        "Ldfld",
+        "Ldnull",
+        "Call"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "Crafting"
+    },
+    {
+      "HookName": "OnZiplineMountableProcessBezierMovement",
+      "TypeName": "ZiplineMountable",
+      "MethodName": "ProcessBezierMovement",
+      "Parameters": [
+        "System.Single"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldfld",
+        "Brtrue_S",
+        "Call",
+        "Ret"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "World"
+    },
+    {
+      "HookName": "OnZiplineMountableGetLineEndPoint",
+      "TypeName": "ZiplineMountable",
+      "MethodName": "GetLineEndPoint",
+      "Parameters": [
+        "System.Boolean"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_1",
+        "Brfalse_S",
+        "Ldarg_0",
+        "Ldfld",
+        "Brfalse_S"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "World"
+    },
+    {
+      "HookName": "OnZiplineMountableGetNextLinePoint",
+      "TypeName": "ZiplineMountable",
+      "MethodName": "GetNextLinePoint",
+      "Parameters": [
+        "UnityEngine.Transform"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_1",
+        "Callvirt",
+        "Stloc_0",
+        "Ldarg_1",
+        "Callvirt"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "World"
+    },
+    {
+      "HookName": "OnZiplineMountableAntiHackVelocity",
+      "TypeName": "ZiplineMountable",
+      "MethodName": "AntiHackVelocity",
+      "Parameters": [],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldfld",
+        "Ldarg_0",
+        "Ldfld",
+        "Add"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "World"
+    },
+    {
+      "HookName": "OnZiplineMountableSetDestination",
+      "TypeName": "ZiplineMountable",
+      "MethodName": "SetDestination",
+      "Parameters": [
+        "System.Collections.Generic.List\u00601\u003CUnityEngine.Vector3\u003E",
+        "UnityEngine.Vector3",
+        "UnityEngine.Quaternion"
+      ],
+      "InjectionPoint": "Prefix",
+      "InjectionIndex": 0,
+      "ReturnBehavior": 0,
+      "ArgumentBehavior": 3,
+      "ArgumentString": null,
+      "ContextPattern": [
+        "Ldarg_0",
+        "Ldarg_1",
+        "Stfld",
+        "Ldarg_0",
+        "Ldc_R4"
+      ],
+      "RuntimeMethod": "CallHook",
+      "Category": "World"
     }
   ]
 }

@@ -1,8 +1,11 @@
-// Auto-generated from Oxide.Rust Rust.opj + open & closed PRs + Xenon core hooks
+// Auto-generated from Oxide.Rust + open/closed PRs + Xenon modern Rust hooks
 namespace Xenon.Runtime.Hooks;
 
 public static class UmodHooks
 {
+    public const string OnProfilerSpike = "OnProfilerSpike";
+    public const string OnCircuitBreakerTripped = "OnCircuitBreakerTripped";
+    public const string OnSecurityWarning = "OnSecurityWarning";
     public const string OnStartup = "OnStartup";
     public const string OnTick = "OnTick";
     public const string OnShutdown = "OnShutdown";
@@ -748,9 +751,192 @@ public static class UmodHooks
     public const string OnTryLootEntity = "OnTryLootEntity";
     public const string OnEntityGibsCreated = "OnEntityGibsCreated";
     public const string OnEntityCrateSpawned = "OnEntityCrateSpawned";
+    public const string OnHorseDungUpdate = "OnHorseDungUpdate";
+    public const string OnHorseStaminaUpdate = "OnHorseStaminaUpdate";
+    public const string OnIndustrialConveyorRun = "OnIndustrialConveyorRun";
+    public const string OnIndustrialConveyorFiltersSet = "OnIndustrialConveyorFiltersSet";
+    public const string OnIndustrialConveyorSwitch = "OnIndustrialConveyorSwitch";
+    public const string OnIndustrialCrafterOnFlagsChanged = "OnIndustrialCrafterOnFlagsChanged";
+    public const string OnIndustrialCrafterIItemContainerEntity_get_inventory = "OnIndustrialCrafterIItemContainerEntity.get_inventory";
+    public const string OnIndustrialCrafterIItemContainerEntity_get_Transform = "OnIndustrialCrafterIItemContainerEntity.get_Transform";
+    public const string OnIndustrialCrafterIItemContainerEntity_get_DropsLoot = "OnIndustrialCrafterIItemContainerEntity.get_DropsLoot";
+    public const string OnIndustrialCrafterIItemContainerEntity_get_DestroyLootPercent = "OnIndustrialCrafterIItemContainerEntity.get_DestroyLootPercent";
+    public const string OnClanManagerServer_CreateClan = "OnClanManagerServer_CreateClan";
+    public const string OnClanManagerServer_GetClan = "OnClanManagerServer_GetClan";
+    public const string OnClanManagerServer_GetLogs = "OnClanManagerServer_GetLogs";
+    public const string OnClanManagerServer_GetScoreEvents = "OnClanManagerServer_GetScoreEvents";
+    public const string OnClanManagerServer_GetInvitations = "OnClanManagerServer_GetInvitations";
+    public const string OnTugboatAntiHackVelocity = "OnTugboatAntiHackVelocity";
+    public const string OnTugboatVehicleFixedUpdate = "OnTugboatVehicleFixedUpdate";
+    public const string OnTugboatBoatDecay = "OnTugboatBoatDecay";
+    public const string OnTugboatStartingFuelUnits = "OnTugboatStartingFuelUnits";
+    public const string OnTugboatLightToggle = "OnTugboatLightToggle";
+    public const string OnModularCarDoServerDestroy = "OnModularCarDoServerDestroy";
+    public const string OnModularCarGetSteerInput = "OnModularCarGetSteerInput";
+    public const string OnModularCarGetSteerSpeedMod = "OnModularCarGetSteerSpeedMod";
+    public const string OnModularCarGetSteerMaxMult = "OnModularCarGetSteerMaxMult";
+    public const string OnModularCarGetHandbrakeInput = "OnModularCarGetHandbrakeInput";
+    public const string OnBaseSubmarineOnChildAdded = "OnBaseSubmarineOnChildAdded";
+    public const string OnBaseSubmarineServerFlagsChanged = "OnBaseSubmarineServerFlagsChanged";
+    public const string OnBaseSubmarineDoServerDestroy = "OnBaseSubmarineDoServerDestroy";
+    public const string OnBaseSubmarineOnCollisionEnter = "OnBaseSubmarineOnCollisionEnter";
+    public const string OnBaseSubmarineAntiHackVelocity = "OnBaseSubmarineAntiHackVelocity";
+    public const string OnTrainEngineOnAttacked = "OnTrainEngineOnAttacked";
+    public const string OnTrainEngineOnChildAdded = "OnTrainEngineOnChildAdded";
+    public const string OnTrainEngineVehicleFixedUpdate = "OnTrainEngineVehicleFixedUpdate";
+    public const string OnTrainEngineGetFuelSystem = "OnTrainEngineGetFuelSystem";
+    public const string OnTrainEngineLightToggle = "OnTrainEngineLightToggle";
+    public const string OnScrapTransportHelicopterOnHealthChanged = "OnScrapTransportHelicopterOnHealthChanged";
+    public const string OnScrapTransportHelicopterDelayedNetworking = "OnScrapTransportHelicopterDelayedNetworking";
+    public const string OnScrapTransportHelicopterOnFlagsChanged = "OnScrapTransportHelicopterOnFlagsChanged";
+    public const string OnScrapTransportHelicopterGetDamageMultiplier = "OnScrapTransportHelicopterGetDamageMultiplier";
+    public const string OnScrapTransportHelicopterOnHurtTriggerOccupant = "OnScrapTransportHelicopterOnHurtTriggerOccupant";
+    public const string OnHotAirBalloonInitShared = "OnHotAirBalloonInitShared";
+    public const string OnHotAirBalloonCanModifyEquipment = "OnHotAirBalloonCanModifyEquipment";
+    public const string OnHotAirBalloonDelayNextUpgrade = "OnHotAirBalloonDelayNextUpgrade";
+    public const string OnHotAirBalloonGetEquipmentCount = "OnHotAirBalloonGetEquipmentCount";
+    public const string OnHotAirBalloonRemoveItemsOfType = "OnHotAirBalloonRemoveItemsOfType";
+    public const string OnMotorRowboatInitShared = "OnMotorRowboatInitShared";
+    public const string OnMotorRowboatOnChildAdded = "OnMotorRowboatOnChildAdded";
+    public const string OnMotorRowboatDoServerDestroy = "OnMotorRowboatDoServerDestroy";
+    public const string OnMotorRowboatGetFuelSystem = "OnMotorRowboatGetFuelSystem";
+    public const string OnMotorRowboatStartingFuelUnits = "OnMotorRowboatStartingFuelUnits";
+    public const string OnRHIBServer_Release = "OnRHIBServer_Release";
+    public const string OnRHIBVehicleFixedUpdate = "OnRHIBVehicleFixedUpdate";
+    public const string OnRHIBEngineOn = "OnRHIBEngineOn";
+    public const string OnRHIBLightToggle = "OnRHIBLightToggle";
+    public const string OnRHIBDriverInput = "OnRHIBDriverInput";
+    public const string OnRidableHorseApplyBreed = "OnRidableHorseApplyBreed";
+    public const string OnRidableHorseApplyBreedInternal = "OnRidableHorseApplyBreedInternal";
+    public const string OnRidableHorseGetBreed = "OnRidableHorseGetBreed";
+    public const string OnRidableHorseSetBreed = "OnRidableHorseSetBreed";
+    public const string OnRidableHorseItemIsSaddle = "OnRidableHorseItemIsSaddle";
+    public const string OnMixingTableCanAcceptItem = "OnMixingTableCanAcceptItem";
+    public const string OnMixingTableOnInventoryDirty = "OnMixingTableOnInventoryDirty";
+    public const string OnMixingTableSV_FillInventoryForRecipe = "OnMixingTableSV_FillInventoryForRecipe";
+    public const string OnMixingTableTryFillInventoryForRecipe = "OnMixingTableTryFillInventoryForRecipe";
+    public const string OnMixingTableReturnInventory = "OnMixingTableReturnInventory";
+    public const string OnBoomBoxClearRadioByUser = "OnBoomBoxClearRadioByUser";
+    public const string OnBoomBoxLoadStations = "OnBoomBoxLoadStations";
+    public const string OnBoomBoxGetStationData = "OnBoomBoxGetStationData";
+    public const string OnBoomBoxParseServerUrlList = "OnBoomBoxParseServerUrlList";
+    public const string OnBoomBoxClearRadioByUserId = "OnBoomBoxClearRadioByUserId";
+    public const string OnTelephoneDoServerDestroy = "OnTelephoneDoServerDestroy";
+    public const string OnTelephoneClearCurrentUser = "OnTelephoneClearCurrentUser";
+    public const string OnTelephoneSetCurrentUser = "OnTelephoneSetCurrentUser";
+    public const string OnTelephoneInitiateCall = "OnTelephoneInitiateCall";
+    public const string OnTelephoneAnswerPhone = "OnTelephoneAnswerPhone";
+    public const string OnElevatorConsumptionAmount = "OnElevatorConsumptionAmount";
+    public const string OnElevatorOnDeployed = "OnElevatorOnDeployed";
+    public const string OnElevatorCallElevator = "OnElevatorCallElevator";
+    public const string OnElevatorServer_RaiseLowerElevator = "OnElevatorServer_RaiseLowerElevator";
+    public const string OnElevatorOpenLiftDoors = "OnElevatorOpenLiftDoors";
+    public const string OnNeonSignConsumptionAmount = "OnNeonSignConsumptionAmount";
+    public const string OnNeonSignUpdateHasPower = "OnNeonSignUpdateHasPower";
+    public const string OnNeonSignUpdateFromInput = "OnNeonSignUpdateFromInput";
+    public const string OnNeonSignDesiredPower = "OnNeonSignDesiredPower";
+    public const string OnNeonSignSwitchToFrame = "OnNeonSignSwitchToFrame";
+    public const string OnElectricSwitchWantsPower = "OnElectricSwitchWantsPower";
+    public const string OnElectricSwitchConsumptionAmount = "OnElectricSwitchConsumptionAmount";
+    public const string OnElectricSwitchResetIOState = "OnElectricSwitchResetIOState";
+    public const string OnElectricSwitchGetPassthroughAmount = "OnElectricSwitchGetPassthroughAmount";
+    public const string OnElectricSwitchCalculateCurrentEnergy = "OnElectricSwitchCalculateCurrentEnergy";
+    public const string OnRFBroadcasterCanChangeFrequency = "OnRFBroadcasterCanChangeFrequency";
+    public const string OnRFBroadcasterGetFrequency = "OnRFBroadcasterGetFrequency";
+    public const string OnRFBroadcasterGetPosition = "OnRFBroadcasterGetPosition";
+    public const string OnRFBroadcasterGetMaxRange = "OnRFBroadcasterGetMaxRange";
+    public const string OnRFBroadcasterRFSignalUpdate = "OnRFBroadcasterRFSignalUpdate";
+    public const string OnRFReceiverCanChangeFrequency = "OnRFReceiverCanChangeFrequency";
+    public const string OnRFReceiverGetFrequency = "OnRFReceiverGetFrequency";
+    public const string OnRFReceiverGetPosition = "OnRFReceiverGetPosition";
+    public const string OnRFReceiverGetMaxRange = "OnRFReceiverGetMaxRange";
+    public const string OnRFReceiverRFSignalUpdate = "OnRFReceiverRFSignalUpdate";
+    public const string OnRecyclerIPowergridEntity_Server_ShouldConnectToPowergrid = "OnRecyclerIPowergridEntity.Server_ShouldConnectToPowergrid";
+    public const string OnRecyclerIPowergridEntity_Server_OnPowergridStageChanged = "OnRecyclerIPowergridEntity.Server_OnPowergridStageChanged";
+    public const string OnRecyclerServer_RefreshPowergridState = "OnRecyclerServer_RefreshPowergridState";
+    public const string OnRecyclerOnItemAddedRemoved = "OnRecyclerOnItemAddedRemoved";
+    public const string OnRecyclerRecyclerItemFilter = "OnRecyclerRecyclerItemFilter";
+    public const string OnExcavatorArmIsPowered = "OnExcavatorArmIsPowered";
+    public const string OnExcavatorArmIsMining = "OnExcavatorArmIsMining";
+    public const string OnExcavatorArmGetNetworkTime = "OnExcavatorArmGetNetworkTime";
+    public const string OnExcavatorArmFixedUpdate = "OnExcavatorArmFixedUpdate";
+    public const string OnExcavatorArmOnEntityMessage = "OnExcavatorArmOnEntityMessage";
+    public const string OnGrowableEntityQueueForQualityUpdate = "OnGrowableEntityQueueForQualityUpdate";
+    public const string OnGrowableEntitySetGodQuality = "OnGrowableEntitySetGodQuality";
+    public const string OnGrowableEntityCalculateQualities = "OnGrowableEntityCalculateQualities";
+    public const string OnGrowableEntityCalculateQualities_Water = "OnGrowableEntityCalculateQualities_Water";
+    public const string OnGrowableEntityCalculateLightQuality = "OnGrowableEntityCalculateLightQuality";
+    public const string OnPlanterBoxOnParentChanging = "OnPlanterBoxOnParentChanging";
+    public const string OnPlanterBoxOnDeployed = "OnPlanterBoxOnDeployed";
+    public const string OnPlanterBoxDoServerDestroy = "OnPlanterBoxDoServerDestroy";
+    public const string OnPlanterBoxSetupTimeCaches = "OnPlanterBoxSetupTimeCaches";
+    public const string OnPlanterBoxOnItemAddedOrRemoved = "OnPlanterBoxOnItemAddedOrRemoved";
+    public const string OnWaterPurifierIsBoiling = "OnWaterPurifierIsBoiling";
+    public const string OnWaterPurifierIChildIOEntityProvider_get_ChildIOEntityPrefab = "OnWaterPurifierIChildIOEntityProvider.get_ChildIOEntityPrefab";
+    public const string OnWaterPurifierIChildIOEntityProvider_get_ChildIOEntityAnchor = "OnWaterPurifierIChildIOEntityProvider.get_ChildIOEntityAnchor";
+    public const string OnWaterPurifierDoServerDestroy = "OnWaterPurifierDoServerDestroy";
+    public const string OnWaterPurifierSpawnStorageEnt = "OnWaterPurifierSpawnStorageEnt";
+    public const string OnSprinklerConsumptionAmount = "OnSprinklerConsumptionAmount";
+    public const string OnSprinklerDesiredPower = "OnSprinklerDesiredPower";
+    public const string OnSprinklerUpdateHasPower = "OnSprinklerUpdateHasPower";
+    public const string OnSprinklerIOStateChanged = "OnSprinklerIOStateChanged";
+    public const string OnSprinklerCalculateCurrentEnergy = "OnSprinklerCalculateCurrentEnergy";
+    public const string OnAutoTurretPeacekeeperMode = "OnAutoTurretPeacekeeperMode";
+    public const string OnAutoTurretShouldApplyInterference = "OnAutoTurretShouldApplyInterference";
+    public const string OnAutoTurretServerInit_Interference = "OnAutoTurretServerInit_Interference";
+    public const string OnAutoTurretServerDestroy_Interference = "OnAutoTurretServerDestroy_Interference";
+    public const string OnAutoTurretPostServerLoad_Interference = "OnAutoTurretPostServerLoad_Interference";
+    public const string OnSamSiteIsPowered = "OnSamSiteIsPowered";
+    public const string OnSamSiteConsumptionAmount = "OnSamSiteConsumptionAmount";
+    public const string OnSamSiteIsInDefenderMode = "OnSamSiteIsInDefenderMode";
+    public const string OnSamSiteSetTarget = "OnSamSiteSetTarget";
+    public const string OnSamSiteMarkIODirty = "OnSamSiteMarkIODirty";
+    public const string OnBradleyAPCCheckForSplineStart = "OnBradleyAPCCheckForSplineStart";
+    public const string OnBradleyAPCShouldJoinSpline = "OnBradleyAPCShouldJoinSpline";
+    public const string OnBradleyAPCOnSplinePathTrigger = "OnBradleyAPCOnSplinePathTrigger";
+    public const string OnBradleyAPCOnBasePathTrigger = "OnBradleyAPCOnBasePathTrigger";
+    public const string OnBradleyAPCIsOnSpline = "OnBradleyAPCIsOnSpline";
+    public const string OnPatrolHelicopterInitalizeWeakspots = "OnPatrolHelicopterInitalizeWeakspots";
+    public const string OnPatrolHelicopterOnAttacked = "OnPatrolHelicopterOnAttacked";
+    public const string OnPatrolHelicopterAntiHackVelocity = "OnPatrolHelicopterAntiHackVelocity";
+    public const string OnPatrolHelicopterInitShared = "OnPatrolHelicopterInitShared";
+    public const string OnPatrolHelicopterRadarLock = "OnPatrolHelicopterRadarLock";
+    public const string OnCargoShipegress = "OnCargoShipegress";
+    public const string OnCargoShipGetCargoApproachPath = "OnCargoShipGetCargoApproachPath";
+    public const string OnCargoShipGetNetworkTime = "OnCargoShipGetNetworkTime";
+    public const string OnCargoShipdebug_info = "OnCargoShipdebug_info";
+    public const string OnCargoShipdebug_cargo_status = "OnCargoShipdebug_cargo_status";
+    public const string OnHackableLockedCrateIsBeingHacked = "OnHackableLockedCrateIsBeingHacked";
+    public const string OnHackableLockedCrateIsFullyHacked = "OnHackableLockedCrateIsFullyHacked";
+    public const string OnHackableLockedCrateHasBeenLooted = "OnHackableLockedCrateHasBeenLooted";
+    public const string OnHackableLockedCrateCreateMapMarker = "OnHackableLockedCrateCreateMapMarker";
+    public const string OnHackableLockedCrateRefreshDecay = "OnHackableLockedCrateRefreshDecay";
+    public const string OnVendingMachineClearAllVendingHistory = "OnVendingMachineClearAllVendingHistory";
+    public const string OnVendingMachineClearAllVendingCustomerHistory = "OnVendingMachineClearAllVendingCustomerHistory";
+    public const string OnVendingMachineSV_RequestLongTermData = "OnVendingMachineSV_RequestLongTermData";
+    public const string OnVendingMachineSV_RequestPurchaseData = "OnVendingMachineSV_RequestPurchaseData";
+    public const string OnVendingMachineAddPurchaseHistory = "OnVendingMachineAddPurchaseHistory";
+    public const string OnWorkbenchIsUpgradeSlot = "OnWorkbenchIsUpgradeSlot";
+    public const string OnWorkbenchRefreshPreventBuildingZones = "OnWorkbenchRefreshPreventBuildingZones";
+    public const string OnWorkbenchGetTechTreeCostMultiplier = "OnWorkbenchGetTechTreeCostMultiplier";
+    public const string OnWorkbenchIsUpgradeBlockedByClearanceZone = "OnWorkbenchIsUpgradeBlockedByClearanceZone";
+    public const string OnWorkbenchIsUpgradeBlockedByClearanceZoneInternal = "OnWorkbenchIsUpgradeBlockedByClearanceZoneInternal";
+    public const string OnResearchTableGetIdealSlot = "OnResearchTableGetIdealSlot";
+    public const string OnResearchTableIsResearching = "OnResearchTableIsResearching";
+    public const string OnResearchTableRarityMultiplier = "OnResearchTableRarityMultiplier";
+    public const string OnResearchTableGetBlueprintStacksize = "OnResearchTableGetBlueprintStacksize";
+    public const string OnResearchTableIsItemResearchable = "OnResearchTableIsItemResearchable";
+    public const string OnZiplineMountableProcessBezierMovement = "OnZiplineMountableProcessBezierMovement";
+    public const string OnZiplineMountableGetLineEndPoint = "OnZiplineMountableGetLineEndPoint";
+    public const string OnZiplineMountableGetNextLinePoint = "OnZiplineMountableGetNextLinePoint";
+    public const string OnZiplineMountableAntiHackVelocity = "OnZiplineMountableAntiHackVelocity";
+    public const string OnZiplineMountableSetDestination = "OnZiplineMountableSetDestination";
 
     public static readonly IReadOnlyList<string> All = new[]
     {
+        "OnProfilerSpike",
+        "OnCircuitBreakerTripped",
+        "OnSecurityWarning",
         "OnStartup",
         "OnTick",
         "OnShutdown",
@@ -1496,5 +1682,185 @@ public static class UmodHooks
         "OnTryLootEntity",
         "OnEntityGibsCreated",
         "OnEntityCrateSpawned",
+        "OnHorseDungUpdate",
+        "OnHorseStaminaUpdate",
+        "OnIndustrialConveyorRun",
+        "OnIndustrialConveyorFiltersSet",
+        "OnIndustrialConveyorSwitch",
+        "OnIndustrialCrafterOnFlagsChanged",
+        "OnIndustrialCrafterIItemContainerEntity.get_inventory",
+        "OnIndustrialCrafterIItemContainerEntity.get_Transform",
+        "OnIndustrialCrafterIItemContainerEntity.get_DropsLoot",
+        "OnIndustrialCrafterIItemContainerEntity.get_DestroyLootPercent",
+        "OnClanManagerServer_CreateClan",
+        "OnClanManagerServer_GetClan",
+        "OnClanManagerServer_GetLogs",
+        "OnClanManagerServer_GetScoreEvents",
+        "OnClanManagerServer_GetInvitations",
+        "OnTugboatAntiHackVelocity",
+        "OnTugboatVehicleFixedUpdate",
+        "OnTugboatBoatDecay",
+        "OnTugboatStartingFuelUnits",
+        "OnTugboatLightToggle",
+        "OnModularCarDoServerDestroy",
+        "OnModularCarGetSteerInput",
+        "OnModularCarGetSteerSpeedMod",
+        "OnModularCarGetSteerMaxMult",
+        "OnModularCarGetHandbrakeInput",
+        "OnBaseSubmarineOnChildAdded",
+        "OnBaseSubmarineServerFlagsChanged",
+        "OnBaseSubmarineDoServerDestroy",
+        "OnBaseSubmarineOnCollisionEnter",
+        "OnBaseSubmarineAntiHackVelocity",
+        "OnTrainEngineOnAttacked",
+        "OnTrainEngineOnChildAdded",
+        "OnTrainEngineVehicleFixedUpdate",
+        "OnTrainEngineGetFuelSystem",
+        "OnTrainEngineLightToggle",
+        "OnScrapTransportHelicopterOnHealthChanged",
+        "OnScrapTransportHelicopterDelayedNetworking",
+        "OnScrapTransportHelicopterOnFlagsChanged",
+        "OnScrapTransportHelicopterGetDamageMultiplier",
+        "OnScrapTransportHelicopterOnHurtTriggerOccupant",
+        "OnHotAirBalloonInitShared",
+        "OnHotAirBalloonCanModifyEquipment",
+        "OnHotAirBalloonDelayNextUpgrade",
+        "OnHotAirBalloonGetEquipmentCount",
+        "OnHotAirBalloonRemoveItemsOfType",
+        "OnMotorRowboatInitShared",
+        "OnMotorRowboatOnChildAdded",
+        "OnMotorRowboatDoServerDestroy",
+        "OnMotorRowboatGetFuelSystem",
+        "OnMotorRowboatStartingFuelUnits",
+        "OnRHIBServer_Release",
+        "OnRHIBVehicleFixedUpdate",
+        "OnRHIBEngineOn",
+        "OnRHIBLightToggle",
+        "OnRHIBDriverInput",
+        "OnRidableHorseApplyBreed",
+        "OnRidableHorseApplyBreedInternal",
+        "OnRidableHorseGetBreed",
+        "OnRidableHorseSetBreed",
+        "OnRidableHorseItemIsSaddle",
+        "OnMixingTableCanAcceptItem",
+        "OnMixingTableOnInventoryDirty",
+        "OnMixingTableSV_FillInventoryForRecipe",
+        "OnMixingTableTryFillInventoryForRecipe",
+        "OnMixingTableReturnInventory",
+        "OnBoomBoxClearRadioByUser",
+        "OnBoomBoxLoadStations",
+        "OnBoomBoxGetStationData",
+        "OnBoomBoxParseServerUrlList",
+        "OnBoomBoxClearRadioByUserId",
+        "OnTelephoneDoServerDestroy",
+        "OnTelephoneClearCurrentUser",
+        "OnTelephoneSetCurrentUser",
+        "OnTelephoneInitiateCall",
+        "OnTelephoneAnswerPhone",
+        "OnElevatorConsumptionAmount",
+        "OnElevatorOnDeployed",
+        "OnElevatorCallElevator",
+        "OnElevatorServer_RaiseLowerElevator",
+        "OnElevatorOpenLiftDoors",
+        "OnNeonSignConsumptionAmount",
+        "OnNeonSignUpdateHasPower",
+        "OnNeonSignUpdateFromInput",
+        "OnNeonSignDesiredPower",
+        "OnNeonSignSwitchToFrame",
+        "OnElectricSwitchWantsPower",
+        "OnElectricSwitchConsumptionAmount",
+        "OnElectricSwitchResetIOState",
+        "OnElectricSwitchGetPassthroughAmount",
+        "OnElectricSwitchCalculateCurrentEnergy",
+        "OnRFBroadcasterCanChangeFrequency",
+        "OnRFBroadcasterGetFrequency",
+        "OnRFBroadcasterGetPosition",
+        "OnRFBroadcasterGetMaxRange",
+        "OnRFBroadcasterRFSignalUpdate",
+        "OnRFReceiverCanChangeFrequency",
+        "OnRFReceiverGetFrequency",
+        "OnRFReceiverGetPosition",
+        "OnRFReceiverGetMaxRange",
+        "OnRFReceiverRFSignalUpdate",
+        "OnRecyclerIPowergridEntity.Server_ShouldConnectToPowergrid",
+        "OnRecyclerIPowergridEntity.Server_OnPowergridStageChanged",
+        "OnRecyclerServer_RefreshPowergridState",
+        "OnRecyclerOnItemAddedRemoved",
+        "OnRecyclerRecyclerItemFilter",
+        "OnExcavatorArmIsPowered",
+        "OnExcavatorArmIsMining",
+        "OnExcavatorArmGetNetworkTime",
+        "OnExcavatorArmFixedUpdate",
+        "OnExcavatorArmOnEntityMessage",
+        "OnGrowableEntityQueueForQualityUpdate",
+        "OnGrowableEntitySetGodQuality",
+        "OnGrowableEntityCalculateQualities",
+        "OnGrowableEntityCalculateQualities_Water",
+        "OnGrowableEntityCalculateLightQuality",
+        "OnPlanterBoxOnParentChanging",
+        "OnPlanterBoxOnDeployed",
+        "OnPlanterBoxDoServerDestroy",
+        "OnPlanterBoxSetupTimeCaches",
+        "OnPlanterBoxOnItemAddedOrRemoved",
+        "OnWaterPurifierIsBoiling",
+        "OnWaterPurifierIChildIOEntityProvider.get_ChildIOEntityPrefab",
+        "OnWaterPurifierIChildIOEntityProvider.get_ChildIOEntityAnchor",
+        "OnWaterPurifierDoServerDestroy",
+        "OnWaterPurifierSpawnStorageEnt",
+        "OnSprinklerConsumptionAmount",
+        "OnSprinklerDesiredPower",
+        "OnSprinklerUpdateHasPower",
+        "OnSprinklerIOStateChanged",
+        "OnSprinklerCalculateCurrentEnergy",
+        "OnAutoTurretPeacekeeperMode",
+        "OnAutoTurretShouldApplyInterference",
+        "OnAutoTurretServerInit_Interference",
+        "OnAutoTurretServerDestroy_Interference",
+        "OnAutoTurretPostServerLoad_Interference",
+        "OnSamSiteIsPowered",
+        "OnSamSiteConsumptionAmount",
+        "OnSamSiteIsInDefenderMode",
+        "OnSamSiteSetTarget",
+        "OnSamSiteMarkIODirty",
+        "OnBradleyAPCCheckForSplineStart",
+        "OnBradleyAPCShouldJoinSpline",
+        "OnBradleyAPCOnSplinePathTrigger",
+        "OnBradleyAPCOnBasePathTrigger",
+        "OnBradleyAPCIsOnSpline",
+        "OnPatrolHelicopterInitalizeWeakspots",
+        "OnPatrolHelicopterOnAttacked",
+        "OnPatrolHelicopterAntiHackVelocity",
+        "OnPatrolHelicopterInitShared",
+        "OnPatrolHelicopterRadarLock",
+        "OnCargoShipegress",
+        "OnCargoShipGetCargoApproachPath",
+        "OnCargoShipGetNetworkTime",
+        "OnCargoShipdebug_info",
+        "OnCargoShipdebug_cargo_status",
+        "OnHackableLockedCrateIsBeingHacked",
+        "OnHackableLockedCrateIsFullyHacked",
+        "OnHackableLockedCrateHasBeenLooted",
+        "OnHackableLockedCrateCreateMapMarker",
+        "OnHackableLockedCrateRefreshDecay",
+        "OnVendingMachineClearAllVendingHistory",
+        "OnVendingMachineClearAllVendingCustomerHistory",
+        "OnVendingMachineSV_RequestLongTermData",
+        "OnVendingMachineSV_RequestPurchaseData",
+        "OnVendingMachineAddPurchaseHistory",
+        "OnWorkbenchIsUpgradeSlot",
+        "OnWorkbenchRefreshPreventBuildingZones",
+        "OnWorkbenchGetTechTreeCostMultiplier",
+        "OnWorkbenchIsUpgradeBlockedByClearanceZone",
+        "OnWorkbenchIsUpgradeBlockedByClearanceZoneInternal",
+        "OnResearchTableGetIdealSlot",
+        "OnResearchTableIsResearching",
+        "OnResearchTableRarityMultiplier",
+        "OnResearchTableGetBlueprintStacksize",
+        "OnResearchTableIsItemResearchable",
+        "OnZiplineMountableProcessBezierMovement",
+        "OnZiplineMountableGetLineEndPoint",
+        "OnZiplineMountableGetNextLinePoint",
+        "OnZiplineMountableAntiHackVelocity",
+        "OnZiplineMountableSetDestination",
     };
 }
