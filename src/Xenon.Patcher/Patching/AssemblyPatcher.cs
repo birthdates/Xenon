@@ -434,7 +434,61 @@ public static class AssemblyPatcher
                 il.InsertBefore(anchor, il.Create(OpCodes.Castclass, method.ReturnType));
         }
 
-        il.InsertBefore(anchor, il.Create(OpCodes.Ret));
+        if (IsInsideExceptionHandler(method, anchor))
+        {
+            if (method.ReturnType.MetadataType == MetadataType.Void)
+            {
+                var lastRet = method.Body.Instructions.LastOrDefault(i => i.OpCode == OpCodes.Ret);
+                if (lastRet is null || IsInsideExceptionHandler(method, lastRet))
+                {
+                    lastRet = il.Create(OpCodes.Ret);
+                    il.Append(lastRet);
+                }
+                il.InsertBefore(anchor, il.Create(OpCodes.Leave, lastRet));
+            }
+            else
+            {
+                var exitVal = new VariableDefinition(method.ReturnType);
+                method.Body.Variables.Add(exitVal);
+                il.InsertBefore(anchor, il.Create(OpCodes.Stloc, exitVal));
+
+                var epilogueLoad = il.Create(OpCodes.Ldloc, exitVal);
+                var epilogueRet = il.Create(OpCodes.Ret);
+                il.Append(epilogueLoad);
+                il.Append(epilogueRet);
+                il.InsertBefore(anchor, il.Create(OpCodes.Leave, epilogueLoad));
+            }
+        }
+        else
+        {
+            il.InsertBefore(anchor, il.Create(OpCodes.Ret));
+        }
+    }
+
+    private static bool IsInsideExceptionHandler(MethodDefinition method, Instruction target)
+    {
+        if (!method.Body.HasExceptionHandlers)
+            return false;
+
+        var instrs = method.Body.Instructions;
+        var targetIdx = instrs.IndexOf(target);
+        if (targetIdx < 0)
+            return false;
+
+        foreach (var eh in method.Body.ExceptionHandlers)
+        {
+            var tryStart = eh.TryStart is not null ? instrs.IndexOf(eh.TryStart) : -1;
+            var tryEnd = eh.TryEnd is not null ? instrs.IndexOf(eh.TryEnd) : instrs.Count;
+            if (tryStart >= 0 && targetIdx >= tryStart && targetIdx < tryEnd)
+                return true;
+
+            var hStart = eh.HandlerStart is not null ? instrs.IndexOf(eh.HandlerStart) : -1;
+            var hEnd = eh.HandlerEnd is not null ? instrs.IndexOf(eh.HandlerEnd) : instrs.Count;
+            if (hStart >= 0 && targetIdx >= hStart && targetIdx < hEnd)
+                return true;
+        }
+
+        return false;
     }
 
     private static List<string> ResolveArgumentSpecs(MethodDefinition method, HookPatch hp)
