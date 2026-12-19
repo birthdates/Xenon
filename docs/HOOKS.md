@@ -7,164 +7,6 @@ Auto-generated from `xenon.patches.json` against `Assembly-CSharp.dll`.
 
 ## Hooks by Category
 
-### _Patches (26)
-
-#### `AllowNpcNonAdminHeliUse`
-Notifies when `CH47HelicopterAIController.AttemptMount` runs (`AllowNpcNonAdminHeliUse`).
-```csharp
-private void AllowNpcNonAdminHeliUse(BasePlayer player, Boolean doMountChecks) {  }
-```
-
-#### `ConsumptionAmountField`
-Notifies when `AutoTurret.ConsumptionAmount` runs (`ConsumptionAmountField`).
-```csharp
-private void ConsumptionAmountField() {  }
-```
-
-#### `ConsumptionAmountField`
-Notifies when `AutoTurret..ctor` runs (`ConsumptionAmountField`).
-```csharp
-private void ConsumptionAmountField() {  }
-```
-
-#### `ContinueTargetScan`
-Notifies when `AutoTurret.TargetScan` runs (`ContinueTargetScan`).
-```csharp
-private void ContinueTargetScan() {  }
-```
-
-#### `FixItemKeyId`
-Notifies when `ItemCrafter.CraftItem` runs (`FixItemKeyId`).
-```csharp
-private void FixItemKeyId(ItemBlueprint bp, BasePlayer owner, InstanceData instanceData, Int32 amount, Int32 skinID, Item fromTempBlueprint, Boolean free, Int32 attachmentID) {  }
-```
-
-#### `ItemGiveMsg`
-Notifies when `ConVar.Inventory.give` runs (`ItemGiveMsg`).
-```csharp
-private void ItemGiveMsg(Arg arg) {  }
-```
-
-#### `ItemGiveMsg`
-Notifies when `ConVar.Inventory.giveall` runs (`ItemGiveMsg`).
-```csharp
-private void ItemGiveMsg(Arg arg) {  }
-```
-
-#### `ItemGiveMsg`
-Notifies when `ConVar.Inventory.giveto` runs (`ItemGiveMsg`).
-```csharp
-private void ItemGiveMsg(Arg arg) {  }
-```
-
-#### `ItemGiveMsg`
-Notifies when `ConVar.Inventory.giveid` runs (`ItemGiveMsg`).
-```csharp
-private void ItemGiveMsg(Arg arg) {  }
-```
-
-#### `ItemGiveMsg`
-Notifies when `ConVar.Inventory.givearm` runs (`ItemGiveMsg`).
-```csharp
-private void ItemGiveMsg(Arg arg) {  }
-```
-
-#### `ItemGiveMsg`
-Notifies when `ConVar.Inventory.copyTo` runs (`ItemGiveMsg`).
-```csharp
-private void ItemGiveMsg(BasePlayer from, BasePlayer toply) {  }
-```
-
-#### `ItemGiveMsg`
-Notifies when `ConVar.Inventory.giveBp` runs (`ItemGiveMsg`).
-```csharp
-private void ItemGiveMsg(Arg arg) {  }
-```
-
-#### `LimitNetworkingSignalBroadcast`
-Notifies when `BaseEntity.SignalBroadcast` runs (`LimitNetworkingSignalBroadcast`).
-```csharp
-private void LimitNetworkingSignalBroadcast(Signal signal, String arg, Connection sourceConnection) {  }
-```
-
-#### `NoLimboGroupForPlayers`
-Notifies when `BaseEntity.UpdateNetworkGroup` runs (`NoLimboGroupForPlayers`).
-```csharp
-private void NoLimboGroupForPlayers() {  }
-```
-
-#### `OnCargoPlaneSignaled`
-Notifies when `SupplySignal.Explode` runs (`OnCargoPlaneSignaled`).
-```csharp
-private void OnCargoPlaneSignaled() {  }
-```
-
-#### `OnFeedbackReported`
-Notifies when `BasePlayer/<OnFeedbackReport>d__829.MoveNext` runs (`OnFeedbackReported`).
-```csharp
-private void OnFeedbackReported() {  }
-```
-
-#### `OnLootEntity`
-Notifies when `PlayerLoot.StartLootingEntity` runs (`OnLootEntity`).
-```csharp
-private void OnLootEntity(BaseEntity targetEntity, Boolean doPositionChecks) {  }
-```
-
-#### `OnLootItem`
-Notifies when `PlayerLoot.StartLootingItem` runs (`OnLootItem`).
-```csharp
-private void OnLootItem(Item item) {  }
-```
-
-#### `OnPlayerAttack`
-Notifies when `BaseMelee.DoAttackShared` runs (`OnPlayerAttack`).
-```csharp
-private void OnPlayerAttack(HitInfo info) {  }
-```
-
-#### `OnPlayerAttack`
-Notifies when `BasePlayer.OnProjectileAttack` runs (`OnPlayerAttack`).
-```csharp
-private void OnPlayerAttack(RPCMessage msg) {  }
-```
-
-#### `OnRconConnection`
-Notifies when `Facepunch.RCon/RConListener.ProcessConnections` runs (`OnRconConnection`).
-```csharp
-private void OnRconConnection() {  }
-```
-
-#### `OnSupplyDropDropped`
-Notifies when `CargoPlane.Update` runs (`OnSupplyDropDropped`).
-```csharp
-private void OnSupplyDropDropped() {  }
-```
-
-#### `OnSupplyDropDropped`
-Notifies when `CargoPlane.Update` runs (`OnSupplyDropDropped`).
-```csharp
-private void OnSupplyDropDropped() {  }
-```
-
-#### `OnSupplyDropDropped`
-Notifies when `CargoPlane.Update` runs (`OnSupplyDropDropped`).
-```csharp
-private void OnSupplyDropDropped() {  }
-```
-
-#### `OnWireClear`
-Notifies when `WireTool.AttemptClearSlot` runs (`OnWireClear`).
-```csharp
-private void OnWireClear(BaseNetworkable clearEnt, BasePlayer ply, Int32 clearIndex, Boolean isInput) {  }
-```
-
-#### `SplashThresholdField`
-Notifies when `SprayCanSpray.WantsSplash` runs (`SplashThresholdField`).
-```csharp
-private void SplashThresholdField(ItemDefinition splashType, Int32 amount) {  }
-```
-
 ### AI (2)
 
 #### `OnAICaresAbout`
@@ -3365,6 +3207,164 @@ private void OnScientistInitialized(ScientistNPC scientist, Vector3 spawnPos, Ba
 Notifies when `BradleyAPC.OnScientistMounted` runs (`OnScientistRecalled`).
 ```csharp
 private void OnScientistRecalled(ScientistNPC scientist) {  }
+```
+
+### Patches (26)
+
+#### `AllowNpcNonAdminHeliUse`
+Notifies when `CH47HelicopterAIController.AttemptMount` runs (`AllowNpcNonAdminHeliUse`).
+```csharp
+private void AllowNpcNonAdminHeliUse(BasePlayer player, Boolean doMountChecks) {  }
+```
+
+#### `ConsumptionAmountField`
+Notifies when `AutoTurret.ConsumptionAmount` runs (`ConsumptionAmountField`).
+```csharp
+private void ConsumptionAmountField() {  }
+```
+
+#### `ConsumptionAmountField`
+Notifies when `AutoTurret..ctor` runs (`ConsumptionAmountField`).
+```csharp
+private void ConsumptionAmountField() {  }
+```
+
+#### `ContinueTargetScan`
+Notifies when `AutoTurret.TargetScan` runs (`ContinueTargetScan`).
+```csharp
+private void ContinueTargetScan() {  }
+```
+
+#### `FixItemKeyId`
+Notifies when `ItemCrafter.CraftItem` runs (`FixItemKeyId`).
+```csharp
+private void FixItemKeyId(ItemBlueprint bp, BasePlayer owner, InstanceData instanceData, Int32 amount, Int32 skinID, Item fromTempBlueprint, Boolean free, Int32 attachmentID) {  }
+```
+
+#### `ItemGiveMsg`
+Notifies when `ConVar.Inventory.give` runs (`ItemGiveMsg`).
+```csharp
+private void ItemGiveMsg(Arg arg) {  }
+```
+
+#### `ItemGiveMsg`
+Notifies when `ConVar.Inventory.giveall` runs (`ItemGiveMsg`).
+```csharp
+private void ItemGiveMsg(Arg arg) {  }
+```
+
+#### `ItemGiveMsg`
+Notifies when `ConVar.Inventory.giveto` runs (`ItemGiveMsg`).
+```csharp
+private void ItemGiveMsg(Arg arg) {  }
+```
+
+#### `ItemGiveMsg`
+Notifies when `ConVar.Inventory.giveid` runs (`ItemGiveMsg`).
+```csharp
+private void ItemGiveMsg(Arg arg) {  }
+```
+
+#### `ItemGiveMsg`
+Notifies when `ConVar.Inventory.givearm` runs (`ItemGiveMsg`).
+```csharp
+private void ItemGiveMsg(Arg arg) {  }
+```
+
+#### `ItemGiveMsg`
+Notifies when `ConVar.Inventory.copyTo` runs (`ItemGiveMsg`).
+```csharp
+private void ItemGiveMsg(BasePlayer from, BasePlayer toply) {  }
+```
+
+#### `ItemGiveMsg`
+Notifies when `ConVar.Inventory.giveBp` runs (`ItemGiveMsg`).
+```csharp
+private void ItemGiveMsg(Arg arg) {  }
+```
+
+#### `LimitNetworkingSignalBroadcast`
+Notifies when `BaseEntity.SignalBroadcast` runs (`LimitNetworkingSignalBroadcast`).
+```csharp
+private void LimitNetworkingSignalBroadcast(Signal signal, String arg, Connection sourceConnection) {  }
+```
+
+#### `NoLimboGroupForPlayers`
+Notifies when `BaseEntity.UpdateNetworkGroup` runs (`NoLimboGroupForPlayers`).
+```csharp
+private void NoLimboGroupForPlayers() {  }
+```
+
+#### `OnCargoPlaneSignaled`
+Notifies when `SupplySignal.Explode` runs (`OnCargoPlaneSignaled`).
+```csharp
+private void OnCargoPlaneSignaled() {  }
+```
+
+#### `OnFeedbackReported`
+Notifies when `BasePlayer/<OnFeedbackReport>d__829.MoveNext` runs (`OnFeedbackReported`).
+```csharp
+private void OnFeedbackReported() {  }
+```
+
+#### `OnLootEntity`
+Notifies when `PlayerLoot.StartLootingEntity` runs (`OnLootEntity`).
+```csharp
+private void OnLootEntity(BaseEntity targetEntity, Boolean doPositionChecks) {  }
+```
+
+#### `OnLootItem`
+Notifies when `PlayerLoot.StartLootingItem` runs (`OnLootItem`).
+```csharp
+private void OnLootItem(Item item) {  }
+```
+
+#### `OnPlayerAttack`
+Notifies when `BaseMelee.DoAttackShared` runs (`OnPlayerAttack`).
+```csharp
+private void OnPlayerAttack(HitInfo info) {  }
+```
+
+#### `OnPlayerAttack`
+Notifies when `BasePlayer.OnProjectileAttack` runs (`OnPlayerAttack`).
+```csharp
+private void OnPlayerAttack(RPCMessage msg) {  }
+```
+
+#### `OnRconConnection`
+Notifies when `Facepunch.RCon/RConListener.ProcessConnections` runs (`OnRconConnection`).
+```csharp
+private void OnRconConnection() {  }
+```
+
+#### `OnSupplyDropDropped`
+Notifies when `CargoPlane.Update` runs (`OnSupplyDropDropped`).
+```csharp
+private void OnSupplyDropDropped() {  }
+```
+
+#### `OnSupplyDropDropped`
+Notifies when `CargoPlane.Update` runs (`OnSupplyDropDropped`).
+```csharp
+private void OnSupplyDropDropped() {  }
+```
+
+#### `OnSupplyDropDropped`
+Notifies when `CargoPlane.Update` runs (`OnSupplyDropDropped`).
+```csharp
+private void OnSupplyDropDropped() {  }
+```
+
+#### `OnWireClear`
+Notifies when `WireTool.AttemptClearSlot` runs (`OnWireClear`).
+```csharp
+private void OnWireClear(BaseNetworkable clearEnt, BasePlayer ply, Int32 clearIndex, Boolean isInput) {  }
+```
+
+#### `SplashThresholdField`
+Notifies when `SprayCanSpray.WantsSplash` runs (`SplashThresholdField`).
+```csharp
+private void SplashThresholdField(ItemDefinition splashType, Int32 amount) {  }
 ```
 
 ### Pet (4)

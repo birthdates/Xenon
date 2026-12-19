@@ -119,7 +119,9 @@ public static class AssemblyInspector
         sb.AppendLine("## Hooks by Category");
         sb.AppendLine();
 
-        foreach (var group in manifest.HookPatches.GroupBy(h => string.IsNullOrWhiteSpace(h.Category) ? "General" : h.Category).OrderBy(g => g.Key))
+        foreach (var group in manifest.HookPatches
+            .GroupBy(h => string.IsNullOrWhiteSpace(h.Category) ? "General" : h.Category.TrimStart('_'))
+            .OrderBy(g => g.Key))
         {
             sb.AppendLine($"### {group.Key} ({group.Count()})");
             sb.AppendLine();
