@@ -78,29 +78,42 @@ chmod +x "$SERVER_DIR/RustDedicated"
 touch "$LOG_FILE"
 tail -n 0 -F "$LOG_FILE" &
 TAIL_PID=$!
-trap 'kill $TAIL_PID 2>/dev/null || true' EXIT
 
 cd "$SERVER_DIR"
 export LD_LIBRARY_PATH="$SERVER_DIR:$SERVER_DIR/RustDedicated_Data/Plugins/x86_64:${LD_LIBRARY_PATH:-}"
 
-set +e
-timeout 300s "$SERVER_DIR/RustDedicated" \
+"$SERVER_DIR/RustDedicated" \
   -batchmode -nographics \
   +server.worldsize 1000 \
   +server.seed 1 \
   +server.nav_disable 1 \
   +server.hostname "Xenon CI" \
-  -logfile "$LOG_FILE"
-EXIT_CODE=$?
-set -e
+  -logfile "$LOG_FILE" &
+RUST_PID=$!
 
+trap 'kill $TAIL_PID $RUST_PID 2>/dev/null || true' EXIT
+
+DEADLINE=$((SECONDS + 300))
+FOUND=0
+while [ $SECONDS -lt $DEADLINE ]; do
+  if grep -q "\[XENON_CI_OK\] OnTick fired!" "$LOG_FILE" 2>/dev/null; then
+    FOUND=1
+    break
+  fi
+  if ! kill -0 "$RUST_PID" 2>/dev/null; then
+    break
+  fi
+  sleep 1
+done
+
+kill -TERM "$RUST_PID" 2>/dev/null || true
+sleep 2
+kill -KILL "$RUST_PID" 2>/dev/null || true
 kill "$TAIL_PID" 2>/dev/null || true
-echo "=== RustDedicated exit code: $EXIT_CODE ==="
 
-if [ "$EXIT_CODE" -ne 0 ]; then
-  echo "[Xenon] ERROR: RustDedicated exited with $EXIT_CODE"
+if [ "$FOUND" -ne 1 ]; then
+  echo "[Xenon] ERROR: Did not see [XENON_CI_OK] OnTick fired! within 300s"
   exit 1
 fi
 
-grep -q "\[XENON_CI_OK\] OnTick fired!" "$LOG_FILE"
 echo "[Xenon] Verified patched Linux RustDedicated booted and executed Xenon hooks!"
