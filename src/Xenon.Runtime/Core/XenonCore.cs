@@ -56,6 +56,7 @@ public sealed class XenonCore : IDisposable
         MainThread = new MainThreadDispatcher { ProfilingEnabled = Config.ProfilerEnabled };
         Security = new ScriptSecurityScanner(dataDir);
         Rust = new RustAdapter();
+        Logger.UnityLogSink = (msg, lvl) => Rust.UnityLog(msg, lvl);
         Permissions.OnAdminStatusChanged = (userId, isAdmin) =>
         {
             if (Rust.SetPlayerAdminFlag(userId, isAdmin))

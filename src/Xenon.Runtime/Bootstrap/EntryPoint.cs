@@ -13,7 +13,16 @@ public static class EntryPoint
 
     public static void OnStartup()
     {
-        Core.Startup();
+        try
+        {
+            Core.Logger.Info("Xenon", $"Starting up (root: {Core.RootDirectory}, hot-reload: {Core.Config.HotReloadEnabled})");
+            Core.Startup();
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"[Xenon] OnStartup fatal error: {ex}");
+            try { Core.Rust.UnityLog($"[Xenon] OnStartup fatal error: {ex}", 2); } catch { }
+        }
     }
 
     public static void OnTick()

@@ -345,7 +345,8 @@ public static class AssemblyPatcher
     public static bool TryRelocateByPattern(Mono.Collections.Generic.Collection<Instruction> instructions, string[] pattern, out int index)
     {
         index = -1;
-        if (pattern.Length == 0 || instructions.Count < pattern.Length)
+        // Require at least 3 opcodes so generic 1-opcode patterns like ["Ret"] never match an early return
+        if (pattern.Length < 3 || instructions.Count < pattern.Length)
             return false;
 
         for (var i = 0; i <= instructions.Count - pattern.Length; i++)

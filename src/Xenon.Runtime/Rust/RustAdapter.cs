@@ -12,12 +12,25 @@ public sealed class RustAdapter
     private MethodInfo? _findByIdMethod;
     private MethodInfo? _setPlayerFlagMethod;
     private object? _isAdminFlagValue;
+    private MethodInfo? _unityDebugLog;
+    private MethodInfo? _unityDebugLogWarning;
+    private MethodInfo? _unityDebugLogError;
     private bool _resolved;
 
     public void EnsureResolved()
     {
         if (_resolved) return;
         _resolved = true;
+
+        var unityCore = AppDomain.CurrentDomain.GetAssemblies()
+            .FirstOrDefault(a => string.Equals(a.GetName().Name, "UnityEngine.CoreModule", StringComparison.OrdinalIgnoreCase));
+        var debugType = unityCore?.GetType("UnityEngine.Debug");
+        if (debugType is not null)
+        {
+            _unityDebugLog = debugType.GetMethod("Log", BindingFlags.Public | BindingFlags.Static, null, new[] { typeof(object) }, null);
+            _unityDebugLogWarning = debugType.GetMethod("LogWarning", BindingFlags.Public | BindingFlags.Static, null, new[] { typeof(object) }, null);
+            _unityDebugLogError = debugType.GetMethod("LogError", BindingFlags.Public | BindingFlags.Static, null, new[] { typeof(object) }, null);
+        }
 
         var gameAsm = AppDomain.CurrentDomain.GetAssemblies()
             .FirstOrDefault(a => string.Equals(a.GetName().Name, "Assembly-CSharp", StringComparison.OrdinalIgnoreCase));
@@ -50,5 +63,17 @@ public sealed class RustAdapter
 
         _setPlayerFlagMethod.Invoke(player, new[] { _isAdminFlagValue, isAdmin });
         return true;
+    }
+
+    public void UnityLog(string message, int level = 0)
+    {
+        EnsureResolved();
+        var method = level switch
+        {
+            1 => _unityDebugLogWarning ?? _unityDebugLog,
+            2 => _unityDebugLogError ?? _unityDebugLog,
+            _ => _unityDebugLog
+        };
+        method?.Invoke(null, new object[] { message });
     }
 }
