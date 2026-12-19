@@ -17,8 +17,8 @@ if [ ! -x "$DD_DIR/DepotDownloader" ]; then
   chmod +x "$DD_DIR/DepotDownloader"
 fi
 
-echo "[Xenon] Downloading full Linux Rust Dedicated Server (App 258550 / Depot 258552)..."
-"$DD_DIR/DepotDownloader" -app 258550 -depot 258552 -dir "$SERVER_DIR"
+echo "[Xenon] Downloading full Linux Rust Dedicated Server (App 258550, -os linux)..."
+"$DD_DIR/DepotDownloader" -app 258550 -os linux -dir "$SERVER_DIR"
 
 cd "$ROOT_DIR"
 dotnet publish src/Xenon.Runtime/Xenon.Runtime.csproj -f netstandard2.1 -c Release -o "$WORK_DIR/runtime-pub"
