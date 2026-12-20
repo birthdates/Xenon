@@ -36,7 +36,7 @@ Drop existing Oxide `.cs` plugins right into `xenon/plugins/`:
 - **Base Classes &amp; Interfaces**: `RustPlugin`, `CovalencePlugin`, `CSharpPlugin`, `IPlugin`, `IPlayer`, `IPlayerManager`, `IServer`, `GenericPosition`, `CommandType`
 - **Attributes**: `[Info]`, `[Description]`, `[HookMethod]`, `[PluginReference]`, `[ChatCommand]`, `[ConsoleCommand]`, `[Command]`
 - **Services &amp; Helpers**: `permission`, `lang`, `timer` (`Once`, `Every`, `Repeat`), `webrequest` (`Enqueue`), `cmd`, `rust`, `Player`, `Server`, `DynamicConfigFile`, `Hash<K,V>`, `Interface.Oxide.DataFileSystem` (`ReadObject<T>`, `WriteObject<T>`), `Interface.CallHook`, `SendReply`, `PrintToChat`, `PrintToConsole`, `Puts`, `PrintWarning`, `PrintError`, `NextTick`, `Subscribe`, `Unsubscribe`
-- **Complete Hook &amp; Visibility Catalog**: Includes `1,089` `Assembly-CSharp.dll` hooks and `1,518` visibility modifiers (from `Oxide.Rust` + modern Rust systems like `IndustrialCrafter`, `ClanManager`, `RidableHorse`, `Tugboat`, etc.). See **[docs/HOOKS.md](./docs/HOOKS.md)** for the full reference and **[docs/PLUGIN_DEV.md](./docs/PLUGIN_DEV.md)** for the full Plugin Developer Guide.
+- **Complete Hook &amp; Visibility Catalog**: Includes `1,000+` `Assembly-CSharp.dll` hooks and `1,500+` visibility modifiers (from `Oxide.Rust` + modern Rust systems like `IndustrialCrafter`, `ClanManager`, `RidableHorse`, `Tugboat`, etc.). See **[docs/HOOKS.md](./docs/HOOKS.md)** for the full reference and **[docs/PLUGIN_DEV.md](./docs/PLUGIN_DEV.md)** for the full Plugin Developer Guide.
 
 ### 2. Zero-Boilerplate Configs, Data &amp; Logs
 - Every plugin has a built-in `Config` (`Dictionary<string, object?>`) with `IncludeFields = true`, `GetConfig<T>(key, defaultValue)`, and automatic `configs/*.json` hot-reload (`OnConfigReloaded()`).
@@ -90,7 +90,7 @@ Click **Decompile** on any method to inspect its syntax-highlighted C# alongside
 - `src/Xenon.Patcher/` — `Mono.Cecil` CLI patcher, IL pattern relocator, and assembly inspector
 - `src/Xenon.ExamplePlugin/` — Sample plugin
 - `xenon-gui/` — Tauri v2 desktop GUI
-- `xenon.patches.json` — Full patch manifest (`909` hooks, `1,517` visibility modifiers)
+- `xenon.patches.json` — Full patch manifest (`1,000+` hooks, `1,500+` visibility modifiers)
 
 ---
 
