@@ -150,6 +150,7 @@ public sealed class XenonCore : IDisposable
         if (!IsInitialized) return;
         Hooks.CallHookFast("OnShutdown");
         Plugins.UnloadAll();
+        BackgroundFileWriter.Flush();
         IsInitialized = false;
         Console.WriteLine("[Xenon] Shutdown complete.");
     }

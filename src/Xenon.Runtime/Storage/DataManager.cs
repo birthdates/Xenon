@@ -35,11 +35,8 @@ public sealed class DataManager
     public void SaveData<T>(string pluginName, string fileName, T data)
     {
         var path = GetPath(pluginName, fileName);
-        var dir = Path.GetDirectoryName(path);
-        if (!string.IsNullOrEmpty(dir))
-            Directory.CreateDirectory(dir);
-
-        File.WriteAllText(path, JsonSerializer.Serialize(data, JsonOptions));
+        var json = JsonSerializer.Serialize(data, JsonOptions);
+        BackgroundFileWriter.EnqueueWrite(path, json);
     }
 
     private string GetPath(string pluginName, string fileName)

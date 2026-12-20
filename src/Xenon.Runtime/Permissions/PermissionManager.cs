@@ -1,5 +1,6 @@
 using System.Collections.Concurrent;
 using System.Text.Json;
+using Xenon.Runtime.Storage;
 
 namespace Xenon.Runtime.Permissions;
 
@@ -258,7 +259,7 @@ public sealed class PermissionManager
     {
         _permCache.Clear();
         var json = JsonSerializer.Serialize(_data, JsonOptions);
-        File.WriteAllText(_filePath, json);
+        BackgroundFileWriter.EnqueueWrite(_filePath, json);
     }
 
     private static readonly JsonSerializerOptions JsonOptions = new()

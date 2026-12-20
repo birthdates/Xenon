@@ -30,9 +30,6 @@ public sealed class XenonLogger
         UnityLogSink?.Invoke($"[Xenon] [{source}] {message}", levelInt);
 
         var file = Path.Combine(_logsDirectory, $"xenon-{now:yyyy-MM-dd}.log");
-        lock (_lock)
-        {
-            File.AppendAllText(file, line + Environment.NewLine);
-        }
+        BackgroundFileWriter.EnqueueAppend(file, line + Environment.NewLine);
     }
 }

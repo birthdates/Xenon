@@ -25,6 +25,7 @@ public sealed class PermissionManagerTests
         }
         finally
         {
+            Xenon.Runtime.Storage.BackgroundFileWriter.Flush();
             if (Directory.Exists(tempDir))
                 Directory.Delete(tempDir, recursive: true);
         }

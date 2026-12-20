@@ -41,7 +41,7 @@ public sealed class ConfigManager : IDisposable
     {
         var path = GetConfigPath(pluginName);
         var json = JsonSerializer.Serialize(config, JsonOptions);
-        File.WriteAllText(path, json);
+        BackgroundFileWriter.EnqueueWrite(path, json);
     }
 
     public static T DeserializeValue<T>(object? value, T defaultValue)
