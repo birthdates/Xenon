@@ -38,8 +38,11 @@ public static class EntryPoint
     public static bool HasHook(string hookName)
     {
         if (_core is null) return false;
-        if (hookName == "OnPlayerChat" || hookName == "OnServerCommand")
+        if (hookName.Length is 12 or 15 &&
+            (hookName == "OnPlayerChat" || hookName == "OnServerCommand"))
+        {
             return true;
+        }
         return _core.Hooks.HasHook(hookName);
     }
 
@@ -47,13 +50,29 @@ public static class EntryPoint
     {
         if (_core is null) return null;
 
-        if (hookName == "OnPlayerChat" && args.Length >= 2 && args[1] is string msg && msg.StartsWith('/'))
+        if (hookName.Length == 12 && hookName == "OnPlayerChat" &&
+            args.Length >= 2 && args[1] is string msg && msg.Length > 1 && msg[0] == '/')
         {
-            var parts = msg[1..].Split(' ', StringSplitOptions.RemoveEmptyEntries);
-            if (parts.Length > 0 && _core.CommandRouter.DispatchChatCommand(args[0], parts[0], parts.Skip(1).ToArray()))
-                return true;
+            var parts = msg.Substring(1).Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            if (parts.Length > 0)
+            {
+                string[] cmdArgs;
+                if (parts.Length == 1)
+                {
+                    cmdArgs = Array.Empty<string>();
+                }
+                else
+                {
+                    cmdArgs = new string[parts.Length - 1];
+                    Array.Copy(parts, 1, cmdArgs, 0, cmdArgs.Length);
+                }
+
+                if (_core.CommandRouter.DispatchChatCommand(args[0], parts[0], cmdArgs))
+                    return true;
+            }
         }
-        else if (hookName == "OnServerCommand" && args.Length >= 1 && args[0] is string cmdLine)
+        else if (hookName.Length == 15 && hookName == "OnServerCommand" &&
+                 args.Length >= 1 && args[0] is string cmdLine)
         {
             if (cmdLine.StartsWith("xen ", StringComparison.OrdinalIgnoreCase) ||
                 cmdLine.Equals("xen", StringComparison.OrdinalIgnoreCase))
