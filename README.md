@@ -17,7 +17,8 @@ Xenon keeps full **Oxide/uMod plugin compatibility** while fixing the biggest pa
 
 | Feature | Oxide / uMod | Xenon (`xen`) |
 | :--- | :--- | :--- |
-| **Hook Dispatch** | Reflection + `object[]` boxing on every call | **Lock-free copy-on-write arrays + compiled Expression delegates** (`CallHookFast` zero-alloc path) |
+| **Hook Dispatch** | Reflection + `object[]` boxing on every call | **Lock-free copy-on-write arrays, flat `int` hook IDs, `HasHook` IL guard, &amp; compiled delegates** + `Subscribe`/`Unsubscribe` |
+| **Disk I/O** | Synchronous writes on main thread | **Dedicated `BackgroundFileWriter` thread** with batched log appends &amp; shutdown flush |
 | **Rust Game Updates** | Fixed `InjectionIndex` + `MSILHash` breaks on update | **IL `ContextPattern` auto-relocation** automatically finds shifted hook offsets after updates |
 | **Plugin Compilation** | External compiler process | **In-process Roslyn (.NET 10)** with collectible `AssemblyLoadContext`s |
 | **Hot-Reloading** | `.cs` scripts only | **`.cs` scripts, `configs/*.json`, AND `plugins/dependencies/*.dll`** (memory-stream loaded, never file-locked) |
@@ -34,7 +35,7 @@ Xenon keeps full **Oxide/uMod plugin compatibility** while fixing the biggest pa
 Drop existing Oxide `.cs` plugins right into `xenon/plugins/`:
 - **Base Classes &amp; Interfaces**: `RustPlugin`, `CovalencePlugin`, `CSharpPlugin`, `IPlugin`, `IPlayer`, `IPlayerManager`, `IServer`, `GenericPosition`, `CommandType`
 - **Attributes**: `[Info]`, `[Description]`, `[HookMethod]`, `[PluginReference]`, `[ChatCommand]`, `[ConsoleCommand]`, `[Command]`
-- **Services &amp; Helpers**: `permission`, `lang`, `timer` (`Once`, `Every`, `Repeat`), `webrequest` (`Enqueue`), `Interface.Oxide.DataFileSystem` (`ReadObject<T>`, `WriteObject<T>`), `SendReply`, `PrintToChat`, `Puts`, `PrintWarning`, `PrintError`, `NextTick`
+- **Services &amp; Helpers**: `permission`, `lang`, `timer` (`Once`, `Every`, `Repeat`), `webrequest` (`Enqueue`), `cmd`, `rust`, `Player`, `Server`, `DynamicConfigFile`, `Hash<K,V>`, `Interface.Oxide.DataFileSystem` (`ReadObject<T>`, `WriteObject<T>`), `Interface.CallHook`, `SendReply`, `PrintToChat`, `PrintToConsole`, `Puts`, `PrintWarning`, `PrintError`, `NextTick`, `Subscribe`, `Unsubscribe`
 - **Complete Hook &amp; Visibility Catalog**: Includes `1,089` `Assembly-CSharp.dll` hooks and `1,518` visibility modifiers (from `Oxide.Rust` + modern Rust systems like `IndustrialCrafter`, `ClanManager`, `RidableHorse`, `Tugboat`, etc.). See **[docs/HOOKS.md](./docs/HOOKS.md)** for the full reference and **[docs/PLUGIN_DEV.md](./docs/PLUGIN_DEV.md)** for the full Plugin Developer Guide.
 
 ### 2. Zero-Boilerplate Configs, Data &amp; Logs
