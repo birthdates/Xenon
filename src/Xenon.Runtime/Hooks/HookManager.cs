@@ -56,6 +56,7 @@ public sealed class HookManager
 
     // Copy-on-write immutable arrays per hook name for lock-free, zero-allocation hot-path reads
     private readonly ConcurrentDictionary<string, HookSubscriber[]> _hooks = new(StringComparer.Ordinal);
+    private readonly Dictionary<(Plugin Plugin, string HookName), List<HookSubscriber>> _unsubscribed = new();
     private readonly object _writeLock = new();
 
     public void RegisterPlugin(Plugin plugin)
@@ -133,6 +134,65 @@ public sealed class HookManager
                 else if (remaining.Length != arr.Length)
                     _hooks[key] = remaining;
             }
+
+            var toRemove = _unsubscribed.Keys.Where(k => ReferenceEquals(k.Plugin, plugin)).ToArray();
+            foreach (var k in toRemove)
+                _unsubscribed.Remove(k);
+        }
+    }
+
+    public bool Unsubscribe(Plugin plugin, string hookName)
+    {
+        lock (_writeLock)
+        {
+            if (!_hooks.TryGetValue(hookName, out var arr) || arr.Length == 0)
+                return false;
+
+            var matched = new List<HookSubscriber>();
+            var remaining = new List<HookSubscriber>(arr.Length);
+            for (var i = 0; i < arr.Length; i++)
+            {
+                if (ReferenceEquals(arr[i].Plugin, plugin))
+                    matched.Add(arr[i]);
+                else
+                    remaining.Add(arr[i]);
+            }
+
+            if (matched.Count == 0)
+                return false;
+
+            if (remaining.Count == 0)
+                _hooks.TryRemove(hookName, out _);
+            else
+                _hooks[hookName] = remaining.ToArray();
+
+            var key = (plugin, hookName);
+            if (!_unsubscribed.TryGetValue(key, out var parked))
+            {
+                parked = new List<HookSubscriber>(matched.Count);
+                _unsubscribed[key] = parked;
+            }
+            parked.AddRange(matched);
+            return true;
+        }
+    }
+
+    public bool Subscribe(Plugin plugin, string hookName)
+    {
+        lock (_writeLock)
+        {
+            var key = (plugin, hookName);
+            if (!_unsubscribed.TryGetValue(key, out var parked) || parked.Count == 0)
+                return false;
+
+            _unsubscribed.Remove(key);
+            var existing = _hooks.TryGetValue(hookName, out var arr) ? arr : Array.Empty<HookSubscriber>();
+            var next = new HookSubscriber[existing.Length + parked.Count];
+            Array.Copy(existing, next, existing.Length);
+            for (var i = 0; i < parked.Count; i++)
+                next[existing.Length + i] = parked[i];
+            _hooks[hookName] = next;
+            return true;
         }
     }
 
@@ -144,17 +204,35 @@ public sealed class HookManager
         if (!_hooks.TryGetValue(hookName, out var subscribers) || subscribers.Length == 0)
             return;
 
+        var profile = ProfilingEnabled;
         for (var i = 0; i < subscribers.Length; i++)
         {
             var sub = subscribers[i];
             if (!sub.Plugin.IsLoaded || sub.Metrics.CircuitTripped)
                 continue;
 
-            var profile = ProfilingEnabled;
+            if (!profile)
+            {
+                try
+                {
+                    if (sub.ZeroArgVoidInvoker is not null)
+                        sub.ZeroArgVoidInvoker(sub.Plugin);
+                    else
+                        sub.GeneralInvoker?.Invoke(sub.Plugin, Array.Empty<object?>());
+
+                    sub.Metrics.ConsecutiveErrors = 0;
+                }
+                catch (Exception ex)
+                {
+                    RecordError(sub, hookName, ex);
+                }
+                continue;
+            }
+
 #if NETCOREAPP
-            var startAlloc = profile ? GC.GetAllocatedBytesForCurrentThread() : 0;
+            var startAlloc = GC.GetAllocatedBytesForCurrentThread();
 #endif
-            var start = profile ? Stopwatch.GetTimestamp() : 0;
+            var start = Stopwatch.GetTimestamp();
             try
             {
                 if (sub.ZeroArgVoidInvoker is not null)
@@ -170,15 +248,12 @@ public sealed class HookManager
             }
             finally
             {
-                if (profile)
-                {
 #if NETCOREAPP
-                    var allocDelta = Math.Max(0, GC.GetAllocatedBytesForCurrentThread() - startAlloc);
+                var allocDelta = Math.Max(0, GC.GetAllocatedBytesForCurrentThread() - startAlloc);
 #else
-                    var allocDelta = 0L;
+                var allocDelta = 0L;
 #endif
-                    RecordTiming(sub.Metrics, Stopwatch.GetTimestamp() - start, allocDelta);
-                }
+                RecordTiming(sub.Metrics, Stopwatch.GetTimestamp() - start, allocDelta);
             }
         }
     }
@@ -192,6 +267,7 @@ public sealed class HookManager
             return null;
 
         object? returnValue = null;
+        var profile = ProfilingEnabled;
 
         for (var i = 0; i < subscribers.Length; i++)
         {
@@ -199,28 +275,38 @@ public sealed class HookManager
             if (!sub.Plugin.IsLoaded || sub.Metrics.CircuitTripped)
                 continue;
 
-            var profile = ProfilingEnabled;
+            if (!profile)
+            {
+                try
+                {
+                    var result = sub.ZeroArgVoidInvoker is not null
+                        ? InvokeZeroArg(sub)
+                        : sub.GeneralInvoker?.Invoke(sub.Plugin, args);
+
+                    sub.Metrics.ConsecutiveErrors = 0;
+                    if (result is not null && returnValue is null)
+                        returnValue = result;
+                }
+                catch (Exception ex)
+                {
+                    RecordError(sub, hookName, ex);
+                }
+                continue;
+            }
+
 #if NETCOREAPP
-            var startAlloc = profile ? GC.GetAllocatedBytesForCurrentThread() : 0;
+            var startAlloc = GC.GetAllocatedBytesForCurrentThread();
 #endif
-            var start = profile ? Stopwatch.GetTimestamp() : 0;
+            var start = Stopwatch.GetTimestamp();
             try
             {
-                object? result = null;
-                if (sub.ZeroArgVoidInvoker is not null)
-                {
-                    sub.ZeroArgVoidInvoker(sub.Plugin);
-                }
-                else if (sub.GeneralInvoker is not null)
-                {
-                    result = sub.GeneralInvoker(sub.Plugin, args);
-                }
+                var result = sub.ZeroArgVoidInvoker is not null
+                    ? InvokeZeroArg(sub)
+                    : sub.GeneralInvoker?.Invoke(sub.Plugin, args);
 
                 sub.Metrics.ConsecutiveErrors = 0;
                 if (result is not null && returnValue is null)
-                {
                     returnValue = result;
-                }
             }
             catch (Exception ex)
             {
@@ -228,19 +314,23 @@ public sealed class HookManager
             }
             finally
             {
-                if (profile)
-                {
 #if NETCOREAPP
-                    var allocDelta = Math.Max(0, GC.GetAllocatedBytesForCurrentThread() - startAlloc);
+                var allocDelta = Math.Max(0, GC.GetAllocatedBytesForCurrentThread() - startAlloc);
 #else
-                    var allocDelta = 0L;
+                var allocDelta = 0L;
 #endif
-                    RecordTiming(sub.Metrics, Stopwatch.GetTimestamp() - start, allocDelta);
-                }
+                RecordTiming(sub.Metrics, Stopwatch.GetTimestamp() - start, allocDelta);
             }
         }
 
         return returnValue;
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private static object? InvokeZeroArg(HookSubscriber sub)
+    {
+        sub.ZeroArgVoidInvoker!(sub.Plugin);
+        return null;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

@@ -1,6 +1,7 @@
 using Oxide.Core.Libraries;
 using Xenon.Runtime.Commands;
 using Xenon.Runtime.Core;
+using Xenon.Runtime.Hooks;
 using Xenon.Runtime.Permissions;
 using Xenon.Runtime.Storage;
 
@@ -49,6 +50,7 @@ public abstract class Plugin : Oxide.Core.Plugins.IPlugin
     protected DataManager Data { get; private set; } = null!;
     protected XenonLogger? Logger { get; private set; }
     protected MainThreadDispatcher MainThread { get; private set; } = null!;
+    protected HookManager? Hooks { get; private set; }
     protected Timers timer => _timers ??= new Timers(MainThread);
     protected WebRequests webrequest => _webrequest ??= new WebRequests(MainThread);
     protected Dictionary<string, object?> Config => _config ??= LoadConfig<Dictionary<string, object?>>();
@@ -59,7 +61,8 @@ public abstract class Plugin : Oxide.Core.Plugins.IPlugin
         LangManager lang,
         MainThreadDispatcher? mainThread = null,
         DataManager? data = null,
-        XenonLogger? logger = null)
+        XenonLogger? logger = null,
+        HookManager? hooks = null)
     {
         Permissions = permissions;
         Configs = configs;
@@ -67,7 +70,11 @@ public abstract class Plugin : Oxide.Core.Plugins.IPlugin
         MainThread = mainThread ?? new MainThreadDispatcher();
         Data = data ?? new DataManager(Path.Combine(AppContext.BaseDirectory, "xenon", "data"));
         Logger = logger;
+        Hooks = hooks;
     }
+
+    protected bool Subscribe(string hookName) => Hooks?.Subscribe(this, hookName) ?? false;
+    protected bool Unsubscribe(string hookName) => Hooks?.Unsubscribe(this, hookName) ?? false;
 
     protected void RunOnMainThread(Action action) => MainThread.Enqueue(action);
     protected Task RunOnMainThreadAsync(Action action) => MainThread.RunAsync(action);

@@ -51,4 +51,23 @@ public sealed class HookManagerTests
         Assert.True(metric.CircuitTripped);
         Assert.Equal(3, metric.ErrorCount);
     }
+
+    [Fact]
+    public void Unsubscribe_And_Subscribe_Toggle_Hook_Execution()
+    {
+        var hooks = new HookManager();
+        var plugin = new TestPlugin { IsLoaded = true };
+        hooks.RegisterPlugin(plugin);
+
+        hooks.CallHookFast("OnTick");
+        Assert.Equal(1, plugin.FastCalls);
+
+        Assert.True(hooks.Unsubscribe(plugin, "OnTick"));
+        hooks.CallHookFast("OnTick");
+        Assert.Equal(1, plugin.FastCalls);
+
+        Assert.True(hooks.Subscribe(plugin, "OnTick"));
+        hooks.CallHookFast("OnTick");
+        Assert.Equal(2, plugin.FastCalls);
+    }
 }

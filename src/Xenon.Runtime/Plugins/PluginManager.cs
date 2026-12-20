@@ -221,7 +221,7 @@ public sealed class PluginManager : IDisposable
                 return false;
             }
 
-            plugin.AttachServices(_permissions, _configs, _lang, _mainThread, _data, _logger);
+            plugin.AttachServices(_permissions, _configs, _lang, _mainThread, _data, _logger, _hooks);
             plugin.InitializeConfig();
             ResolvePluginReferences(plugin);
             plugin.Init();
