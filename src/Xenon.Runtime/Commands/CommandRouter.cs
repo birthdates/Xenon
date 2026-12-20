@@ -65,6 +65,30 @@ public sealed class CommandRouter
         }
     }
 
+    public void RegisterChatCommand(string command, Plugin plugin, string methodName)
+    {
+        var method = plugin.GetType().GetMethod(methodName, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+        if (method is null) return;
+        _chatCommands[command] = new RegisteredCommand
+        {
+            Plugin = plugin,
+            Method = method,
+            ParamCount = method.GetParameters().Length
+        };
+    }
+
+    public void RegisterConsoleCommand(string command, Plugin plugin, string methodName)
+    {
+        var method = plugin.GetType().GetMethod(methodName, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+        if (method is null) return;
+        _consoleCommands[command] = new RegisteredCommand
+        {
+            Plugin = plugin,
+            Method = method,
+            ParamCount = method.GetParameters().Length
+        };
+    }
+
     public bool DispatchChatCommand(object? player, string command, string[] args) =>
         _chatCommands.TryGetValue(command, out var entry) && Invoke(entry, player, command, args);
 

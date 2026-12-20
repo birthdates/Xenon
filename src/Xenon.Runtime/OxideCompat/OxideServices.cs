@@ -197,21 +197,32 @@ namespace Oxide.Core
 
     public sealed class OxideMod
     {
+        internal Xenon.Runtime.Hooks.HookManager? Hooks { get; set; }
+
         public string RootDirectory { get; internal set; } = string.Empty;
+        public string InstanceDirectory => RootDirectory;
         public string PluginDirectory => Path.Combine(RootDirectory, "plugins");
         public string ConfigDirectory => Path.Combine(RootDirectory, "configs");
         public string LangDirectory => Path.Combine(RootDirectory, "lang");
         public string DataDirectory => Path.Combine(RootDirectory, "data");
+        public string LogDirectory => Path.Combine(RootDirectory, "logs");
         public DataFileSystem DataFileSystem { get; }
 
         public OxideMod()
         {
             DataFileSystem = new DataFileSystem(() => DataDirectory);
         }
+
+        public object? CallHook(string hookName, params object?[] args) => Hooks?.CallHook(hookName, args);
     }
 
     public static class Interface
     {
         public static OxideMod Oxide { get; } = new();
+
+        public static object? CallHook(string hookName, params object?[] args) => Oxide.CallHook(hookName, args);
+        public static object? Call(string hookName, params object?[] args) => Oxide.CallHook(hookName, args);
+        public static T? Call<T>(string hookName, params object?[] args) =>
+            Oxide.CallHook(hookName, args) is T typed ? typed : default;
     }
 }

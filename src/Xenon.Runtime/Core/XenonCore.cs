@@ -43,6 +43,7 @@ public sealed class XenonCore : IDisposable
         Config = XenonConfig.LoadOrCreate(ConfigPath);
 
         Hooks = new HookManager { ProfilingEnabled = Config.ProfilerEnabled };
+        Oxide.Core.Interface.Oxide.Hooks = Hooks;
         Permissions = new PermissionManager(Path.Combine(RootDirectory, Config.DataFolder));
         Configs = new ConfigManager(Path.Combine(RootDirectory, Config.ConfigsFolder));
         var dataDir = Path.Combine(RootDirectory, Config.DataFolder);
@@ -53,6 +54,7 @@ public sealed class XenonCore : IDisposable
         Data = new DataManager(dataDir);
         Logger = new XenonLogger(Path.Combine(RootDirectory, "logs"));
         CommandRouter = new CommandRouter();
+        Oxide.Game.Rust.Libraries.Command.Router = CommandRouter;
         MainThread = new MainThreadDispatcher { ProfilingEnabled = Config.ProfilerEnabled };
         Security = new ScriptSecurityScanner(dataDir);
         Rust = new RustAdapter();

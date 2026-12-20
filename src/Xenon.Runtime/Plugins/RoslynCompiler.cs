@@ -73,9 +73,11 @@ public static class RoslynCompiler
         global using Xenon.Runtime.Hooks;
         global using Xenon.Runtime.Permissions;
         global using Oxide.Core;
+        global using Oxide.Core.Configuration;
         global using Oxide.Core.Plugins;
         global using Oxide.Core.Libraries;
         global using Oxide.Core.Libraries.Covalence;
+        global using Oxide.Game.Rust.Libraries;
         global using Oxide.Plugins;
         """;
 
@@ -87,9 +89,11 @@ public static class RoslynCompiler
         global using Xenon.Runtime.Hooks;
         global using Xenon.Runtime.Permissions;
         global using Oxide.Core;
+        global using Oxide.Core.Configuration;
         global using Oxide.Core.Plugins;
         global using Oxide.Core.Libraries;
         global using Oxide.Core.Libraries.Covalence;
+        global using Oxide.Game.Rust.Libraries;
         global using Oxide.Plugins;
         """;
 
