@@ -293,6 +293,9 @@ public sealed class PluginManager : IDisposable
         return LoadPlugin(name);
     }
 
+    public void SubscribeToHook(string hook, Plugin plugin) => _hooks.Subscribe(plugin, hook);
+    public void UnsubscribeToHook(string hook, Plugin plugin) => _hooks.Unsubscribe(plugin, hook);
+
     public void UnloadAll()
     {
         string[] names;
