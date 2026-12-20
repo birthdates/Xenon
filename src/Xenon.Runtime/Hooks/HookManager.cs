@@ -56,8 +56,57 @@ public sealed class HookManager
 
     // Copy-on-write immutable arrays per hook name for lock-free, zero-allocation hot-path reads
     private readonly ConcurrentDictionary<string, HookSubscriber[]> _hooks = new(StringComparer.Ordinal);
+    private readonly ConcurrentDictionary<string, int> _hookIds = new(StringComparer.Ordinal);
+    private HookSubscriber[][] _hooksById = new HookSubscriber[1024][];
+    private int _nextHookId;
     private readonly Dictionary<(Plugin Plugin, string HookName), List<HookSubscriber>> _unsubscribed = new();
     private readonly object _writeLock = new();
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public bool HasHook(string hookName) =>
+        _hooks.TryGetValue(hookName, out var arr) && arr.Length > 0;
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public bool HasHookId(int hookId)
+    {
+        var table = Volatile.Read(ref _hooksById);
+        return (uint)hookId < (uint)table.Length && table[hookId] is { Length: > 0 };
+    }
+
+    public int GetOrAssignHookId(string hookName)
+    {
+        if (_hookIds.TryGetValue(hookName, out var id))
+            return id;
+
+        lock (_writeLock)
+        {
+            if (_hookIds.TryGetValue(hookName, out id))
+                return id;
+
+            id = _nextHookId++;
+            if (id >= _hooksById.Length)
+            {
+                var grown = new HookSubscriber[_hooksById.Length * 2][];
+                Array.Copy(_hooksById, grown, _hooksById.Length);
+                Volatile.Write(ref _hooksById, grown);
+            }
+            _hookIds[hookName] = id;
+            if (_hooks.TryGetValue(hookName, out var existing))
+                _hooksById[id] = existing;
+            return id;
+        }
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private void SyncHookIdSlot(string hookName, HookSubscriber[]? subscribers)
+    {
+        if (_hookIds.TryGetValue(hookName, out var id))
+        {
+            var table = Volatile.Read(ref _hooksById);
+            if ((uint)id < (uint)table.Length)
+                table[id] = subscribers ?? Array.Empty<HookSubscriber>();
+        }
+    }
 
     public void RegisterPlugin(Plugin plugin)
     {
@@ -115,6 +164,7 @@ public sealed class HookManager
                 Array.Copy(existing, next, existing.Length);
                 next[^1] = sub;
                 _hooks[hookName] = next;
+                SyncHookIdSlot(hookName, next);
             }
         }
     }
@@ -130,9 +180,15 @@ public sealed class HookManager
 
                 var remaining = arr.Where(s => !ReferenceEquals(s.Plugin, plugin)).ToArray();
                 if (remaining.Length == 0)
+                {
                     _hooks.TryRemove(key, out _);
+                    SyncHookIdSlot(key, null);
+                }
                 else if (remaining.Length != arr.Length)
+                {
                     _hooks[key] = remaining;
+                    SyncHookIdSlot(key, remaining);
+                }
             }
 
             var toRemove = _unsubscribed.Keys.Where(k => ReferenceEquals(k.Plugin, plugin)).ToArray();
@@ -162,9 +218,16 @@ public sealed class HookManager
                 return false;
 
             if (remaining.Count == 0)
+            {
                 _hooks.TryRemove(hookName, out _);
+                SyncHookIdSlot(hookName, null);
+            }
             else
-                _hooks[hookName] = remaining.ToArray();
+            {
+                var next = remaining.ToArray();
+                _hooks[hookName] = next;
+                SyncHookIdSlot(hookName, next);
+            }
 
             var key = (plugin, hookName);
             if (!_unsubscribed.TryGetValue(key, out var parked))
@@ -192,6 +255,7 @@ public sealed class HookManager
             for (var i = 0; i < parked.Count; i++)
                 next[existing.Length + i] = parked[i];
             _hooks[hookName] = next;
+            SyncHookIdSlot(hookName, next);
             return true;
         }
     }
@@ -331,6 +395,109 @@ public sealed class HookManager
     {
         sub.ZeroArgVoidInvoker!(sub.Plugin);
         return null;
+    }
+
+#if NETCOREAPP
+    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
+#endif
+    public object? CallHookById(int hookId, params object?[] args)
+    {
+        var table = Volatile.Read(ref _hooksById);
+        if ((uint)hookId >= (uint)table.Length)
+            return null;
+
+        var subscribers = table[hookId];
+        if (subscribers is null || subscribers.Length == 0)
+            return null;
+
+        return DispatchSubscribers(subscribers, subscribers[0].HookName, args);
+    }
+
+#if NETCOREAPP
+    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
+#endif
+    public object? CallHookFast<T1>(string hookName, T1 arg1)
+    {
+        if (!_hooks.TryGetValue(hookName, out var subscribers) || subscribers.Length == 0)
+            return null;
+
+        return DispatchSubscribers(subscribers, hookName, new object?[] { arg1 });
+    }
+
+#if NETCOREAPP
+    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
+#endif
+    public object? CallHookFast<T1, T2>(string hookName, T1 arg1, T2 arg2)
+    {
+        if (!_hooks.TryGetValue(hookName, out var subscribers) || subscribers.Length == 0)
+            return null;
+
+        return DispatchSubscribers(subscribers, hookName, new object?[] { arg1, arg2 });
+    }
+
+#if NETCOREAPP
+    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
+#endif
+    private object? DispatchSubscribers(HookSubscriber[] subscribers, string hookName, object?[] args)
+    {
+        object? returnValue = null;
+        var profile = ProfilingEnabled;
+
+        for (var i = 0; i < subscribers.Length; i++)
+        {
+            var sub = subscribers[i];
+            if (!sub.Plugin.IsLoaded || sub.Metrics.CircuitTripped)
+                continue;
+
+            if (!profile)
+            {
+                try
+                {
+                    var result = sub.ZeroArgVoidInvoker is not null
+                        ? InvokeZeroArg(sub)
+                        : sub.GeneralInvoker?.Invoke(sub.Plugin, args);
+
+                    sub.Metrics.ConsecutiveErrors = 0;
+                    if (result is not null && returnValue is null)
+                        returnValue = result;
+                }
+                catch (Exception ex)
+                {
+                    RecordError(sub, hookName, ex);
+                }
+                continue;
+            }
+
+#if NETCOREAPP
+            var startAlloc = GC.GetAllocatedBytesForCurrentThread();
+#endif
+            var start = Stopwatch.GetTimestamp();
+            try
+            {
+                var result = sub.ZeroArgVoidInvoker is not null
+                    ? InvokeZeroArg(sub)
+                    : sub.GeneralInvoker?.Invoke(sub.Plugin, args);
+
+                sub.Metrics.ConsecutiveErrors = 0;
+                if (result is not null && returnValue is null)
+                    returnValue = result;
+            }
+            catch (Exception ex)
+            {
+                RecordError(sub, hookName, ex);
+            }
+            finally
+            {
+#if NETCOREAPP
+                var allocDelta = Math.Max(0, GC.GetAllocatedBytesForCurrentThread() - startAlloc);
+#else
+                var allocDelta = 0L;
+#endif
+                RecordTiming(sub.Metrics, Stopwatch.GetTimestamp() - start, allocDelta);
+            }
+        }
+
+        return returnValue;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

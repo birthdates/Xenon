@@ -70,4 +70,25 @@ public sealed class HookManagerTests
         hooks.CallHookFast("OnTick");
         Assert.Equal(2, plugin.FastCalls);
     }
+
+    [Fact]
+    public void HasHook_And_CallHookById_Work()
+    {
+        var hooks = new HookManager();
+        var plugin = new TestPlugin { IsLoaded = true };
+        var id = hooks.GetOrAssignHookId("OnDamage");
+
+        Assert.False(hooks.HasHook("OnDamage"));
+        Assert.False(hooks.HasHookId(id));
+
+        hooks.RegisterPlugin(plugin);
+        Assert.True(hooks.HasHook("OnDamage"));
+        Assert.True(hooks.HasHookId(id));
+        Assert.Equal(true, hooks.CallHookById(id, 100));
+        Assert.Equal(true, hooks.CallHookFast("OnDamage", 100));
+
+        hooks.Unsubscribe(plugin, "OnDamage");
+        Assert.False(hooks.HasHook("OnDamage"));
+        Assert.False(hooks.HasHookId(id));
+    }
 }

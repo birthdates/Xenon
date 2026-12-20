@@ -37,6 +37,8 @@ public static class AssemblyPatcher
 
         var entryPointType = runtimeAsm.MainModule.GetType(EntryPointTypeName)
                              ?? throw new InvalidOperationException($"Could not find {EntryPointTypeName} in {manifest.RuntimeAssembly}");
+        var hasHookDef = entryPointType.Methods.FirstOrDefault(m => m.Name == "HasHook" && m.IsStatic);
+        var hasHookRef = hasHookDef is not null ? targetAsm.MainModule.ImportReference(hasHookDef) : null;
 
         // 1. Apply visibility patches
         foreach (var vp in manifest.VisibilityPatches)
@@ -193,7 +195,7 @@ public static class AssemblyPatcher
             {
                 if (hp.RuntimeMethod == "CallHook")
                 {
-                    EmitHookCall(targetAsm.MainModule, method, il, anchor, importedRef, hp);
+                    EmitHookCall(targetAsm.MainModule, method, il, anchor, importedRef, hasHookRef, hp);
                 }
                 else
                 {
@@ -394,9 +396,17 @@ public static class AssemblyPatcher
         ILProcessor il,
         Instruction anchor,
         MethodReference callHookRef,
+        MethodReference? hasHookRef,
         HookPatch hp)
     {
         var argSpecs = ResolveArgumentSpecs(method, hp);
+
+        if (hasHookRef is not null)
+        {
+            il.InsertBefore(anchor, il.Create(OpCodes.Ldstr, hp.HookName));
+            il.InsertBefore(anchor, il.Create(OpCodes.Call, hasHookRef));
+            il.InsertBefore(anchor, il.Create(OpCodes.Brfalse, anchor));
+        }
 
         il.InsertBefore(anchor, il.Create(OpCodes.Ldstr, hp.HookName));
         il.InsertBefore(anchor, il.Create(OpCodes.Ldc_I4, argSpecs.Count));

@@ -35,6 +35,14 @@ public static class EntryPoint
         _core?.Shutdown();
     }
 
+    public static bool HasHook(string hookName)
+    {
+        if (_core is null) return false;
+        if (hookName == "OnPlayerChat" || hookName == "OnServerCommand")
+            return true;
+        return _core.Hooks.HasHook(hookName);
+    }
+
     public static object? CallHook(string hookName, params object?[] args)
     {
         if (_core is null) return null;

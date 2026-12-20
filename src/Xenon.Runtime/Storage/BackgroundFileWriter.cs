@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Text;
 
 namespace Xenon.Runtime.Storage;
 
@@ -58,29 +59,77 @@ public static class BackgroundFileWriter
 
     private static void ProcessQueue()
     {
-        foreach (var op in Queue.GetConsumingEnumerable())
+        foreach (var first in Queue.GetConsumingEnumerable())
         {
-            if (op.DoneSignal is not null)
+            if (first.DoneSignal is not null)
             {
-                op.DoneSignal.Set();
+                first.DoneSignal.Set();
                 continue;
             }
 
             try
             {
-                var dir = Path.GetDirectoryName(op.Path);
+                var dir = Path.GetDirectoryName(first.Path);
                 if (!string.IsNullOrEmpty(dir))
                     Directory.CreateDirectory(dir);
 
-                if (op.Append)
-                    File.AppendAllText(op.Path, op.Content);
+                if (first.Append)
+                {
+                    // Coalesce consecutive log appends for the same file into a single syscall
+                    var sb = new StringBuilder(first.Content);
+                    WriteOp? deferred = null;
+                    while (Queue.TryTake(out var next))
+                    {
+                        if (next.Append && string.Equals(next.Path, first.Path, StringComparison.OrdinalIgnoreCase))
+                        {
+                            sb.Append(next.Content);
+                            continue;
+                        }
+                        deferred = next;
+                        break;
+                    }
+
+                    File.AppendAllText(first.Path, sb.ToString());
+
+                    if (deferred is WriteOp d)
+                    {
+                        ExecuteSingle(d);
+                    }
+                }
                 else
-                    File.WriteAllText(op.Path, op.Content);
+                {
+                    File.WriteAllText(first.Path, first.Content);
+                }
             }
             catch (Exception ex)
             {
-                Console.Error.WriteLine($"[Xenon] Background I/O error ({op.Path}): {ex.Message}");
+                Console.Error.WriteLine($"[Xenon] Background I/O error ({first.Path}): {ex.Message}");
             }
+        }
+    }
+
+    private static void ExecuteSingle(WriteOp op)
+    {
+        if (op.DoneSignal is not null)
+        {
+            op.DoneSignal.Set();
+            return;
+        }
+
+        try
+        {
+            var dir = Path.GetDirectoryName(op.Path);
+            if (!string.IsNullOrEmpty(dir))
+                Directory.CreateDirectory(dir);
+
+            if (op.Append)
+                File.AppendAllText(op.Path, op.Content);
+            else
+                File.WriteAllText(op.Path, op.Content);
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"[Xenon] Background I/O error ({op.Path}): {ex.Message}");
         }
     }
 }
