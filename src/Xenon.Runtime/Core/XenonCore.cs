@@ -28,6 +28,7 @@ public sealed class XenonCore : IDisposable
 
     public bool IsInitialized { get; private set; }
 
+    private readonly int _onTickHookId;
     private readonly Queue<(long SecondBucket, int Ticks)> _tpsHistory = new();
     private readonly object _tpsLock = new();
     private long _currentSecond = -1;
@@ -43,6 +44,7 @@ public sealed class XenonCore : IDisposable
         Config = XenonConfig.LoadOrCreate(ConfigPath);
 
         Hooks = new HookManager { ProfilingEnabled = Config.ProfilerEnabled };
+        _onTickHookId = Hooks.GetOrAssignHookId("OnTick");
         Oxide.Core.Interface.Oxide.Hooks = Hooks;
         Permissions = new PermissionManager(Path.Combine(RootDirectory, Config.DataFolder));
         Configs = new ConfigManager(Path.Combine(RootDirectory, Config.ConfigsFolder));
@@ -96,7 +98,7 @@ public sealed class XenonCore : IDisposable
         if (Config.ProfilerEnabled)
             RecordServerTick();
         MainThread.Drain();
-        Hooks.CallHookFast("OnTick");
+        Hooks.CallHookFastById(_onTickHookId);
     }
 
     public void SetProfiler(bool enabled)
@@ -109,7 +111,7 @@ public sealed class XenonCore : IDisposable
 
     public (double AvgTps, int LowTps, int HighTps, int SampleSeconds) GetTpsSummary(int minutes)
     {
-        var nowSec = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+        var nowSec = System.Diagnostics.Stopwatch.GetTimestamp() / System.Diagnostics.Stopwatch.Frequency;
         var cutoff = nowSec - Math.Max(1, minutes) * 60L;
 
         lock (_tpsLock)
@@ -124,7 +126,7 @@ public sealed class XenonCore : IDisposable
 
     private void RecordServerTick()
     {
-        var sec = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+        var sec = System.Diagnostics.Stopwatch.GetTimestamp() / System.Diagnostics.Stopwatch.Frequency;
         lock (_tpsLock)
         {
             if (_currentSecond == -1)

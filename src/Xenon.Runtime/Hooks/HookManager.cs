@@ -263,6 +263,73 @@ public sealed class HookManager
 #if NETCOREAPP
     [MethodImpl(MethodImplOptions.AggressiveOptimization)]
 #endif
+    public void CallHookFastById(int hookId)
+    {
+        var table = Volatile.Read(ref _hooksById);
+        if ((uint)hookId >= (uint)table.Length)
+            return;
+
+        var subscribers = table[hookId];
+        if (subscribers is null || subscribers.Length == 0)
+            return;
+
+        var profile = ProfilingEnabled;
+        for (var i = 0; i < subscribers.Length; i++)
+        {
+            var sub = subscribers[i];
+            if (!sub.Plugin.IsLoaded || sub.Metrics.CircuitTripped)
+                continue;
+
+            if (!profile)
+            {
+                try
+                {
+                    if (sub.ZeroArgVoidInvoker is not null)
+                        sub.ZeroArgVoidInvoker(sub.Plugin);
+                    else
+                        sub.GeneralInvoker?.Invoke(sub.Plugin, Array.Empty<object?>());
+
+                    sub.Metrics.ConsecutiveErrors = 0;
+                }
+                catch (Exception ex)
+                {
+                    RecordError(sub, sub.HookName, ex);
+                }
+                continue;
+            }
+
+#if NETCOREAPP
+            var startAlloc = GC.GetAllocatedBytesForCurrentThread();
+#endif
+            var start = Stopwatch.GetTimestamp();
+            try
+            {
+                if (sub.ZeroArgVoidInvoker is not null)
+                    sub.ZeroArgVoidInvoker(sub.Plugin);
+                else
+                    sub.GeneralInvoker?.Invoke(sub.Plugin, Array.Empty<object?>());
+
+                sub.Metrics.ConsecutiveErrors = 0;
+            }
+            catch (Exception ex)
+            {
+                RecordError(sub, sub.HookName, ex);
+            }
+            finally
+            {
+#if NETCOREAPP
+                var allocDelta = Math.Max(0, GC.GetAllocatedBytesForCurrentThread() - startAlloc);
+#else
+                var allocDelta = 0L;
+#endif
+                RecordTiming(sub.Metrics, Stopwatch.GetTimestamp() - start, allocDelta);
+            }
+        }
+    }
+
+#if NETCOREAPP
+    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
+#endif
     public void CallHookFast(string hookName)
     {
         if (!_hooks.TryGetValue(hookName, out var subscribers) || subscribers.Length == 0)
