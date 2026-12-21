@@ -222,6 +222,7 @@ public sealed class PluginManager : IDisposable
             }
 
             plugin.AttachServices(_permissions, _configs, _lang, _mainThread, _data, _logger, _hooks);
+            SetPluginInstanceMembers(plugin, plugin);
             plugin.InitializeConfig();
             ResolvePluginReferences(plugin);
             plugin.Init();
@@ -276,6 +277,10 @@ public sealed class PluginManager : IDisposable
             catch (Exception ex)
             {
                 Console.Error.WriteLine($"[Xenon] Error unloading plugin '{name}': {ex.Message}");
+            }
+            finally
+            {
+                SetPluginInstanceMembers(entry.Instance, null);
             }
 
             entry.Instance = null;
@@ -346,6 +351,31 @@ public sealed class PluginManager : IDisposable
             {
                 field.SetValue(plugin, target);
             }
+        }
+    }
+
+    internal static void SetPluginInstanceMembers(Plugin plugin, Plugin? value)
+    {
+        var type = plugin.GetType();
+        const System.Reflection.BindingFlags flags =
+            System.Reflection.BindingFlags.Static |
+            System.Reflection.BindingFlags.Public |
+            System.Reflection.BindingFlags.NonPublic;
+
+        foreach (var field in type.GetFields(flags))
+        {
+            if (!field.IsDefined(typeof(PluginInstanceAttribute), inherit: false))
+                continue;
+            if (field.FieldType.IsAssignableFrom(type))
+                field.SetValue(null, value);
+        }
+
+        foreach (var prop in type.GetProperties(flags))
+        {
+            if (!prop.IsDefined(typeof(PluginInstanceAttribute), inherit: false) || !prop.CanWrite)
+                continue;
+            if (prop.PropertyType.IsAssignableFrom(type))
+                prop.SetValue(null, value);
         }
     }
 

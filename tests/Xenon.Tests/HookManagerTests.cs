@@ -91,4 +91,25 @@ public sealed class HookManagerTests
         Assert.False(hooks.HasHook("OnDamage"));
         Assert.False(hooks.HasHookId(id));
     }
+
+    private sealed class InstancePlugin : Plugin
+    {
+        [PluginInstance]
+        private static InstancePlugin? _instance = null;
+
+        public static InstancePlugin? Current => _instance;
+    }
+
+    [Fact]
+    public void PluginInstanceAttribute_Sets_And_Clears_Static_Field()
+    {
+        var p = new InstancePlugin();
+        Assert.Null(InstancePlugin.Current);
+
+        PluginManager.SetPluginInstanceMembers(p, p);
+        Assert.Same(p, InstancePlugin.Current);
+
+        PluginManager.SetPluginInstanceMembers(p, null);
+        Assert.Null(InstancePlugin.Current);
+    }
 }

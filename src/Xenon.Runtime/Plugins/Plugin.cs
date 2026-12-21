@@ -7,6 +7,9 @@ using Xenon.Runtime.Storage;
 
 namespace Xenon.Runtime.Plugins;
 
+[AttributeUsage(AttributeTargets.Field | AttributeTargets.Property)]
+public sealed class PluginInstanceAttribute : Attribute { }
+
 public enum PluginStatus
 {
     Unloaded,

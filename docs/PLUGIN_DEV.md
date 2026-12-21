@@ -32,6 +32,15 @@ public class MyPlugin : Plugin
 }
 ```
 
+Use `[PluginInstance]` on a static field or property to auto-populate (and clear on unload) your plugin's singleton instance:
+```csharp
+public class SomePlugin : Plugin
+{
+    [PluginInstance]
+    private static SomePlugin? _instance;
+}
+```
+
 ### Option B: Oxide / uMod Compatible (`RustPlugin` / `CovalencePlugin`)
 ```csharp
 [Info("My Plugin", "YourName", "1.0.0")]
