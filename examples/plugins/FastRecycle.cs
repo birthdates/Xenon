@@ -1,7 +1,11 @@
 // Drop into <server_root>/xenon/plugins/FastRecycle.cs
-// Speeds up Rust recyclers by adjusting their RecycleThink interval when toggled on.
 
-public class FastRecycle : Plugin
+public class FastRecycleConfig
+{
+    public float RecycleIntervalSeconds = 1.0f;
+}
+
+public class FastRecycle : Plugin<FastRecycleConfig>
 {
     public override string Title => "Fast Recycle";
     public override string Author => "Xenon";
@@ -11,26 +15,12 @@ public class FastRecycle : Plugin
     [PluginInstance]
     private static FastRecycle? _instance = null;
 
-    private float _recycleSeconds = 1.0f;
-
-    public override void Init()
-    {
-        Config["RecycleIntervalSeconds"] ??= 1.0f;
-        SaveConfig();
-        _recycleSeconds = Math.Max(0.1f, GetConfig("RecycleIntervalSeconds", 1.0f));
-    }
-
-    public override void OnConfigReloaded()
-    {
-        _recycleSeconds = Math.Max(0.1f, GetConfig("RecycleIntervalSeconds", 1.0f));
-    }
-
     public object? OnRecyclerToggle(Recycler recycler, BasePlayer player)
     {
         if (recycler == null || recycler.IsOn())
             return null;
 
-        var interval = _recycleSeconds;
+        var interval = Math.Max(0.1f, Config.RecycleIntervalSeconds);
         timer.Once(0.1f, () =>
         {
             if (recycler == null || recycler.IsDestroyed || !recycler.IsOn())

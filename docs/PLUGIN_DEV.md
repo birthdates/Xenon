@@ -69,33 +69,33 @@ public class MyPlugin : RustPlugin
 
 ---
 
-## 4. Configs (`Config` & Live Reload)
-Every `Plugin` has a built-in `Config` (`Dictionary<string, object?>`) stored at `xenon/configs/<PluginName>.json` with `IncludeFields = true`:
+## 4. Configs (`Plugin<TConfig>` & Live Reload)
+Define a plain config class (public fields or properties) and inherit from `Plugin<TConfig>`. Xenon automatically creates `xenon/configs/<PluginName>.json` with your defaults, loads `Config` before `Init()`, and hot-reloads it on disk changes (calling `OnConfigReloaded()`):
 
 ```csharp
-public class Clan
+public class PluginConfig
 {
-    public string Tag = "XEN";
-    public List<string> Members = new();
+    public float Multiplier = 3.0f;
+    public string WelcomeMessage = "Welcome!";
 }
 
-public override void Init()
+public class MyPlugin : Plugin<PluginConfig>
 {
-    Config["WelcomeMessage"] ??= "Welcome!";
-    Config["MainClan"] ??= new Clan();
-    SaveConfig();
-}
+    public override void Init()
+    {
+        // Config is already loaded and typed
+        Log($"Multiplier: {Config.Multiplier}");
+    }
 
-public override void OnConfigReloaded()
-{
-    var msg = GetConfig("WelcomeMessage", "Welcome!");
-    var clan = GetConfig("MainClan", new Clan());
-    Log($"Config reloaded: {msg}, Clan={clan.Tag}");
+    public override void OnConfigReloaded()
+    {
+        // Called automatically when xenon/configs/MyPlugin.json is edited on disk
+        Log($"Reloaded: {Config.WelcomeMessage}");
+    }
 }
 ```
-Editing `xenon/configs/<PluginName>.json` on disk automatically reloads `Config` on the main thread and calls `OnConfigReloaded()`.
 
-*(Prefer a typed config class? Inherit from `Plugin<MyConfig>` to get `Config` as `MyConfig` automatically.)*
+*(Prefer a dynamic dictionary? Inherit from non-generic `Plugin` to use `Config["Key"]`, `GetConfig<T>(key, defaultValue)`, and `SaveConfig()`.)*
 
 ---
 

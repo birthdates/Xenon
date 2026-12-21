@@ -1,7 +1,11 @@
 // Drop into <server_root>/xenon/plugins/FastCraft.cs
-// Multiplies crafting times globally and supports instant crafting via permission.
 
-public class FastCraft : Plugin
+public class FastCraftConfig
+{
+    public float CraftTimeMultiplier = 0.25f; // 0.25 = 4x faster, 0.0 = instant
+}
+
+public class FastCraft : Plugin<FastCraftConfig>
 {
     public override string Title => "Fast Craft";
     public override string Author => "Xenon";
@@ -12,25 +16,16 @@ public class FastCraft : Plugin
     private static FastCraft? _instance = null;
 
     private readonly Dictionary<int, float> _originalTimes = new();
-    private float _craftTimeMultiplier = 0.25f;
 
     public override void Init()
     {
-        Config["CraftTimeMultiplier"] ??= 0.25f; // 0.25 = 4x faster, 0.0 = instant
-        SaveConfig();
-        _craftTimeMultiplier = Math.Max(0f, GetConfig("CraftTimeMultiplier", 0.25f));
-
         Permissions.CreateGroup("vip");
         Permissions.GrantGroupPermission("vip", "fastcraft.instant");
     }
 
     public void OnStartup() => ApplyBlueprintTimes();
 
-    public override void OnConfigReloaded()
-    {
-        _craftTimeMultiplier = Math.Max(0f, GetConfig("CraftTimeMultiplier", 0.25f));
-        ApplyBlueprintTimes();
-    }
+    public override void OnConfigReloaded() => ApplyBlueprintTimes();
 
     public override void Unload()
     {
@@ -55,14 +50,15 @@ public class FastCraft : Plugin
 
     private void ApplyBlueprintTimes()
     {
+        var mult = Math.Max(0f, Config.CraftTimeMultiplier);
         foreach (var bp in ItemManager.bpList)
         {
             var id = bp.targetItem.itemid;
             if (!_originalTimes.ContainsKey(id))
                 _originalTimes[id] = bp.time;
 
-            bp.time = _originalTimes[id] * _craftTimeMultiplier;
+            bp.time = _originalTimes[id] * mult;
         }
-        Log($"Applied craft time multiplier {_craftTimeMultiplier}x to {ItemManager.bpList.Count} blueprints.");
+        Log($"Applied craft time multiplier {mult}x to {ItemManager.bpList.Count} blueprints.");
     }
 }
