@@ -75,7 +75,12 @@ Define a plain config class (public fields or properties) and inherit from `Plug
 ```csharp
 public class PluginConfig
 {
+    [ConfigRange(0)] // min = 0, max = +Infinity
     public float Multiplier = 3.0f;
+
+    [ConfigRange(1, 100)]
+    public int MaxWarns = 3;
+
     public string WelcomeMessage = "Welcome!";
 }
 
@@ -95,7 +100,9 @@ public class MyPlugin : Plugin<PluginConfig>
 }
 ```
 
-*(Prefer a dynamic dictionary? Inherit from non-generic `Plugin` to use `Config["Key"]`, `GetConfig<T>(key, defaultValue)`, and `SaveConfig()`.)*
+Editing `xenon/configs/<PluginName>.json` on disk automatically reloads `Config` on the main thread and calls `OnConfigReloaded()`.
+
+Use **`[ConfigRange(min, max)]`** on any `int`, `long`, `float`, `double`, or `decimal` field/property to automatically clamp out-of-range values on load (with a console warning). Both `min` and `max` are optional (`-Infinity` / `+Infinity`).
 
 ---
 
