@@ -2,8 +2,12 @@
 
 public class GatherRatesConfig
 {
+    [ConfigRange(0)]
     public float DefaultMultiplier = 2.0f;
+
+    [ConfigRange(0)]
     public float VipMultiplier = 3.0f;
+
     public Dictionary<string, float> ResourceOverrides = new(StringComparer.OrdinalIgnoreCase)
     {
         ["wood"] = 2.5f,

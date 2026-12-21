@@ -2,6 +2,7 @@
 
 public class FastRecycleConfig
 {
+    [ConfigRange(0.1)]
     public float RecycleIntervalSeconds = 1.0f;
 }
 
@@ -20,7 +21,7 @@ public class FastRecycle : Plugin<FastRecycleConfig>
         if (recycler == null || recycler.IsOn())
             return null;
 
-        var interval = Math.Max(0.1f, Config.RecycleIntervalSeconds);
+        var interval = Config.RecycleIntervalSeconds;
         timer.Once(0.1f, () =>
         {
             if (recycler == null || recycler.IsDestroyed || !recycler.IsOn())

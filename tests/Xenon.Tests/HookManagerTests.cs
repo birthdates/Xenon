@@ -112,4 +112,26 @@ public sealed class HookManagerTests
         PluginManager.SetPluginInstanceMembers(p, null);
         Assert.Null(InstancePlugin.Current);
     }
+
+    private sealed class ClampedConfig
+    {
+        [Xenon.Runtime.Storage.ConfigRange(0, 10)]
+        public float Multiplier = 3.0f;
+
+        [Xenon.Runtime.Storage.ConfigRange(1)]
+        public int Count { get; set; } = 5;
+    }
+
+    [Fact]
+    public void ConfigRangeAttribute_Clamps_OutOfRange_Values()
+    {
+        var cfg = new ClampedConfig { Multiplier = -2.5f, Count = 0 };
+        Xenon.Runtime.Storage.ConfigManager.ApplyConfigRanges(cfg, "RangeTest");
+        Assert.Equal(0f, cfg.Multiplier);
+        Assert.Equal(1, cfg.Count);
+
+        cfg.Multiplier = 25f;
+        Xenon.Runtime.Storage.ConfigManager.ApplyConfigRanges(cfg, "RangeTest");
+        Assert.Equal(10f, cfg.Multiplier);
+    }
 }

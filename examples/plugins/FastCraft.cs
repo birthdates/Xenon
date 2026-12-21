@@ -2,6 +2,7 @@
 
 public class FastCraftConfig
 {
+    [ConfigRange(0)]
     public float CraftTimeMultiplier = 0.25f; // 0.25 = 4x faster, 0.0 = instant
 }
 
@@ -50,7 +51,7 @@ public class FastCraft : Plugin<FastCraftConfig>
 
     private void ApplyBlueprintTimes()
     {
-        var mult = Math.Max(0f, Config.CraftTimeMultiplier);
+        var mult = Config.CraftTimeMultiplier;
         foreach (var bp in ItemManager.bpList)
         {
             var id = bp.targetItem.itemid;

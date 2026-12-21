@@ -72,6 +72,7 @@ public static class RoslynCompiler
         global using Xenon.Runtime.Plugins;
         global using Xenon.Runtime.Hooks;
         global using Xenon.Runtime.Permissions;
+        global using Xenon.Runtime.Storage;
         global using Oxide.Core;
         global using Oxide.Core.Configuration;
         global using Oxide.Core.Plugins;
@@ -88,6 +89,7 @@ public static class RoslynCompiler
         global using Xenon.Runtime.Plugins;
         global using Xenon.Runtime.Hooks;
         global using Xenon.Runtime.Permissions;
+        global using Xenon.Runtime.Storage;
         global using Oxide.Core;
         global using Oxide.Core.Configuration;
         global using Oxide.Core.Plugins;

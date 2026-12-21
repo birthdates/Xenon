@@ -1,6 +1,23 @@
+using System.Reflection;
 using System.Text.Json;
 
 namespace Xenon.Runtime.Storage;
+
+/// <summary>
+/// Clamps a numeric config field or property to [Min, Max] when loaded from JSON.
+/// </summary>
+[AttributeUsage(AttributeTargets.Field | AttributeTargets.Property)]
+public sealed class ConfigRangeAttribute : Attribute
+{
+    public double Min { get; }
+    public double Max { get; }
+
+    public ConfigRangeAttribute(double min = double.NegativeInfinity, double max = double.PositiveInfinity)
+    {
+        Min = min;
+        Max = max;
+    }
+}
 
 public sealed class ConfigManager : IDisposable
 {
@@ -34,7 +51,68 @@ public sealed class ConfigManager : IDisposable
         }
 
         var json = File.ReadAllText(path);
-        return JsonSerializer.Deserialize<T>(json, JsonOptions) ?? new T();
+        var loaded = JsonSerializer.Deserialize<T>(json, JsonOptions) ?? new T();
+        ApplyConfigRanges(loaded, pluginName);
+        return loaded;
+    }
+
+    internal static void ApplyConfigRanges<T>(T config, string pluginName) where T : class
+    {
+        var type = config.GetType();
+        const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+
+        foreach (var field in type.GetFields(flags))
+        {
+            var range = field.GetCustomAttribute<ConfigRangeAttribute>();
+            if (range is null) continue;
+            if (TryClamp(field.GetValue(config), field.FieldType, range, out var clamped))
+            {
+                Console.WriteLine($"[Xenon] [{pluginName}] Config '{field.Name}' clamped to [{range.Min}, {range.Max}] -> {clamped}");
+                field.SetValue(config, clamped);
+            }
+        }
+
+        foreach (var prop in type.GetProperties(flags))
+        {
+            if (!prop.CanRead || !prop.CanWrite) continue;
+            var range = prop.GetCustomAttribute<ConfigRangeAttribute>();
+            if (range is null) continue;
+            if (TryClamp(prop.GetValue(config), prop.PropertyType, range, out var clamped))
+            {
+                Console.WriteLine($"[Xenon] [{pluginName}] Config '{prop.Name}' clamped to [{range.Min}, {range.Max}] -> {clamped}");
+                prop.SetValue(config, clamped);
+            }
+        }
+    }
+
+    private static bool TryClamp(object? raw, Type targetType, ConfigRangeAttribute range, out object? result)
+    {
+        result = null;
+        if (raw is null) return false;
+
+        double val;
+        switch (raw)
+        {
+            case float f: val = f; break;
+            case double d: val = d; break;
+            case int i: val = i; break;
+            case long l: val = l; break;
+            case decimal m: val = (double)m; break;
+            default: return false;
+        }
+
+        var clamped = val;
+        if (clamped < range.Min) clamped = range.Min;
+        if (clamped > range.Max) clamped = range.Max;
+        if (clamped.Equals(val)) return false;
+
+        result = targetType == typeof(float) ? (object)(float)clamped :
+                 targetType == typeof(double) ? clamped :
+                 targetType == typeof(int) ? (int)Math.Round(clamped) :
+                 targetType == typeof(long) ? (long)Math.Round(clamped) :
+                 targetType == typeof(decimal) ? (decimal)clamped :
+                 raw;
+        return true;
     }
 
     public void SaveConfig<T>(string pluginName, T config) where T : class
