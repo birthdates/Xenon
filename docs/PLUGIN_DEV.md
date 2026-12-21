@@ -55,7 +55,7 @@ public class MyPlugin : RustPlugin
 
 ## 3. Hooks & Return Overrides
 - Public methods (or methods marked with `[HookMethod("HookName")]`) matching a hook name are automatically subscribed.
-- See **[HOOKS.md](./HOOKS.md)** for all **1,000+ hooks** and **1,500+ visibility modifiers** (or use `UmodHooks.*` constants).
+- See **[HOOKS.md](./HOOKS.md)** for all **1,000+ hooks** and **1,500+ visibility modifiers**.
 - **Core Lifecycle Hooks**: `OnStartup()`, `OnTick()`, `OnShutdown()`.
 - **Canceling / Overriding**: For hooks with `ReturnBehavior != 0` (e.g., `OnEntityTakeDamage`), return a non-null value (such as `true`) to cancel/override default game behavior, or `null` to let it continue:
   ```csharp
