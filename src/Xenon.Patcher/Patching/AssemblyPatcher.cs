@@ -10,6 +10,7 @@ public sealed class PatchResult
 {
     public int VisibilityApplied { get; set; }
     public int HooksApplied { get; set; }
+    public List<ChangedFunctionEntry> ChangedFunctions { get; } = new();
     public List<string> Warnings { get; } = new();
 }
 
@@ -186,6 +187,35 @@ public static class AssemblyPatcher
                 resolvedHooksByMethod[method] = list;
             }
             list.Add((hp, anchor, importedRef));
+        }
+
+        // Verify method hashes against original IL before any hook instructions are inserted
+        if (manifest.MethodHashes.Count > 0)
+        {
+            foreach (var (method, entries) in resolvedHooksByMethod)
+            {
+                var firstHook = entries[0].Hook;
+                var key = GetMethodKey(firstHook);
+                if (!manifest.MethodHashes.TryGetValue(key, out var oldHash))
+                    continue;
+
+                var currentHash = ComputeMsilHash(method);
+                if (!string.Equals(oldHash, currentHash, StringComparison.Ordinal))
+                {
+                    var hookNames = entries.Select(e => e.Hook.HookName).Distinct(StringComparer.Ordinal).ToArray();
+                    result.ChangedFunctions.Add(new ChangedFunctionEntry
+                    {
+                        Signature = key,
+                        TypeName = firstHook.TypeName,
+                        MethodName = firstHook.MethodName,
+                        Hooks = hookNames,
+                        OldHash = oldHash,
+                        NewHash = currentHash
+                    });
+                    result.Warnings.Add(
+                        $"[HASH-CHANGED] '{key}' was updated since baseline hash (hooks: {string.Join(", ", hookNames)}).");
+                }
+            }
         }
 
         foreach (var (method, entries) in resolvedHooksByMethod)
@@ -373,6 +403,56 @@ public static class AssemblyPatcher
         return false;
     }
 
+    public static string GetMethodKey(HookPatch hp)
+    {
+        var paramsStr = hp.Parameters is { Length: > 0 } ? string.Join(",", hp.Parameters) : string.Empty;
+        return $"{hp.TypeName}.{hp.MethodName}({paramsStr})";
+    }
+
+    public static (int Populated, int Missing) PopulateMethodHashes(string manifestPath, string? targetAssemblyOverride = null)
+    {
+        var manifest = PatchManifest.Load(manifestPath);
+        var targetPath = targetAssemblyOverride ?? manifest.TargetAssembly;
+        var targetDir = Path.GetDirectoryName(targetPath);
+        var resolver = new DefaultAssemblyResolver();
+        if (!string.IsNullOrEmpty(targetDir))
+            resolver.AddSearchDirectory(targetDir);
+
+        using var targetAsm = AssemblyDefinition.ReadAssembly(targetPath, new ReaderParameters
+        {
+            AssemblyResolver = resolver,
+            InMemory = true
+        });
+
+        var hashes = new Dictionary<string, string>(StringComparer.Ordinal);
+        var missing = 0;
+
+        foreach (var hp in manifest.HookPatches)
+        {
+            var key = GetMethodKey(hp);
+            if (hashes.ContainsKey(key))
+                continue;
+
+            var type = FindType(targetAsm.MainModule, hp.TypeName);
+            var method = type?.Methods.FirstOrDefault(m =>
+                m.Name == hp.MethodName &&
+                m.HasBody &&
+                (hp.Parameters is null || m.Parameters.Count == hp.Parameters.Length));
+
+            if (method is null || method.Body.Instructions.Count == 0)
+            {
+                missing++;
+                continue;
+            }
+
+            hashes[key] = ComputeMsilHash(method);
+        }
+
+        manifest.MethodHashes = hashes;
+        manifest.Save(manifestPath);
+        return (hashes.Count, missing);
+    }
+
     public static string ComputeMsilHash(MethodDefinition method)
     {
         var sb = new StringBuilder();
@@ -520,13 +600,32 @@ public static class AssemblyPatcher
             case 4 when !string.IsNullOrWhiteSpace(hp.ArgumentString):
                 foreach (var raw in hp.ArgumentString.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
                 {
-                    var tok = raw.Split('.')[0].Trim();
-                    if (tok == "this" || tok.StartsWith('a') || tok.StartsWith('l'))
-                        list.Add(tok);
+                    var expr = raw.Trim();
+                    var arrowIdx = expr.IndexOf("=>", StringComparison.Ordinal);
+                    if (arrowIdx >= 0)
+                        expr = expr[..arrowIdx].Trim();
+
+                    if (expr == "this"
+                        || expr.StartsWith("this.", StringComparison.Ordinal)
+                        || IsIndexedRoot(expr, 'a')
+                        || IsIndexedRoot(expr, 'l')
+                        || string.Equals(expr, "true", StringComparison.OrdinalIgnoreCase)
+                        || string.Equals(expr, "false", StringComparison.OrdinalIgnoreCase)
+                        || string.Equals(expr, "null", StringComparison.OrdinalIgnoreCase))
+                    {
+                        list.Add(expr);
+                    }
                 }
                 break;
         }
         return list;
+    }
+
+    private static bool IsIndexedRoot(string expr, char prefix)
+    {
+        var dotIdx = expr.IndexOf('.');
+        var root = dotIdx >= 0 ? expr.AsSpan(0, dotIdx) : expr.AsSpan();
+        return root.Length > 1 && root[0] == prefix && int.TryParse(root[1..], out _);
     }
 
     private static void EmitLoadArgument(
@@ -536,43 +635,253 @@ public static class AssemblyPatcher
         Instruction anchor,
         string spec)
     {
-        if (spec == "this")
+        if (string.Equals(spec, "null", StringComparison.OrdinalIgnoreCase))
         {
-            if (!method.IsStatic)
-                il.InsertBefore(anchor, il.Create(OpCodes.Ldarg_0));
-            else
-                il.InsertBefore(anchor, il.Create(OpCodes.Ldnull));
+            il.InsertBefore(anchor, il.Create(OpCodes.Ldnull));
             return;
         }
 
-        if (spec.StartsWith('a') && int.TryParse(spec.AsSpan(1), out var pIdx) && pIdx >= 0 && pIdx < method.Parameters.Count)
+        if (string.Equals(spec, "true", StringComparison.OrdinalIgnoreCase))
+        {
+            il.InsertBefore(anchor, il.Create(OpCodes.Ldc_I4_1));
+            il.InsertBefore(anchor, il.Create(OpCodes.Box, module.TypeSystem.Boolean));
+            return;
+        }
+
+        if (string.Equals(spec, "false", StringComparison.OrdinalIgnoreCase))
+        {
+            il.InsertBefore(anchor, il.Create(OpCodes.Ldc_I4_0));
+            il.InsertBefore(anchor, il.Create(OpCodes.Box, module.TypeSystem.Boolean));
+            return;
+        }
+
+        var parts = spec.Split('.');
+        var root = parts[0];
+        var hasMembers = parts.Length > 1;
+
+        var pending = new List<Instruction>();
+        TypeReference currentType;
+        var currentIsAddress = false;
+
+        if (root == "this")
+        {
+            if (method.IsStatic)
+            {
+                il.InsertBefore(anchor, il.Create(OpCodes.Ldnull));
+                return;
+            }
+            pending.Add(il.Create(OpCodes.Ldarg_0));
+            currentType = method.DeclaringType;
+            currentIsAddress = currentType.IsValueType;
+        }
+        else if (root.StartsWith('a') && int.TryParse(root.AsSpan(1), out var pIdx) && pIdx >= 0 && pIdx < method.Parameters.Count)
         {
             var ilArgIndex = method.IsStatic ? pIdx : pIdx + 1;
-            il.InsertBefore(anchor, il.Create(OpCodes.Ldarg, ilArgIndex));
             var pType = method.Parameters[pIdx].ParameterType;
-            if (pType.IsByReference && pType is ByReferenceType byRef)
+            if (pType is ByReferenceType byRef)
             {
-                il.InsertBefore(anchor, il.Create(OpCodes.Ldobj, byRef.ElementType));
-                if (byRef.ElementType.IsValueType)
-                    il.InsertBefore(anchor, il.Create(OpCodes.Box, byRef.ElementType));
+                pending.Add(il.Create(OpCodes.Ldarg, ilArgIndex));
+                currentType = byRef.ElementType;
+                currentIsAddress = true;
             }
-            else if (pType.IsValueType)
+            else if (hasMembers && pType.IsValueType)
             {
-                il.InsertBefore(anchor, il.Create(OpCodes.Box, pType));
+                pending.Add(il.Create(OpCodes.Ldarga, ilArgIndex));
+                currentType = pType;
+                currentIsAddress = true;
             }
-            return;
+            else
+            {
+                pending.Add(il.Create(OpCodes.Ldarg, ilArgIndex));
+                currentType = pType;
+                currentIsAddress = false;
+            }
         }
-
-        if (spec.StartsWith('l') && int.TryParse(spec.AsSpan(1), out var lIdx) && lIdx >= 0 && lIdx < method.Body.Variables.Count)
+        else if (root.StartsWith('l') && int.TryParse(root.AsSpan(1), out var lIdx) && lIdx >= 0 && lIdx < method.Body.Variables.Count)
         {
             var v = method.Body.Variables[lIdx];
-            il.InsertBefore(anchor, il.Create(OpCodes.Ldloc, v));
-            if (v.VariableType.IsValueType)
-                il.InsertBefore(anchor, il.Create(OpCodes.Box, v.VariableType));
+            if (hasMembers && v.VariableType.IsValueType)
+            {
+                pending.Add(il.Create(OpCodes.Ldloca, v));
+                currentType = v.VariableType;
+                currentIsAddress = true;
+            }
+            else
+            {
+                pending.Add(il.Create(OpCodes.Ldloc, v));
+                currentType = v.VariableType;
+                currentIsAddress = false;
+            }
+        }
+        else
+        {
+            il.InsertBefore(anchor, il.Create(OpCodes.Ldnull));
             return;
         }
 
-        il.InsertBefore(anchor, il.Create(OpCodes.Ldnull));
+        // Resolve and emit each dotted member segment before mutating the method body
+        for (var i = 1; i < parts.Length; i++)
+        {
+            var segment = parts[i].Trim();
+            var isLast = i == parts.Length - 1;
+            var isMethodCall = segment.EndsWith("()", StringComparison.Ordinal);
+            var memberName = isMethodCall ? segment[..^2] : segment;
+
+            var typeDef = SafeResolve(currentType);
+            if (typeDef is null)
+            {
+                il.InsertBefore(anchor, il.Create(OpCodes.Ldnull));
+                return;
+            }
+
+            if (isMethodCall)
+            {
+                var targetMethod = FindMethodInHierarchy(typeDef, memberName, 0);
+                if (targetMethod is null)
+                {
+                    il.InsertBefore(anchor, il.Create(OpCodes.Ldnull));
+                    return;
+                }
+
+                var methodRef = module.ImportReference(targetMethod);
+                if (targetMethod.IsStatic)
+                {
+                    pending.Clear();
+                    pending.Add(il.Create(OpCodes.Call, methodRef));
+                }
+                else if (currentType.IsValueType && targetMethod.IsVirtual)
+                {
+                    if (!currentIsAddress)
+                    {
+                        il.InsertBefore(anchor, il.Create(OpCodes.Ldnull));
+                        return;
+                    }
+                    pending.Add(il.Create(OpCodes.Constrained, module.ImportReference(currentType)));
+                    pending.Add(il.Create(OpCodes.Callvirt, methodRef));
+                }
+                else
+                {
+                    pending.Add(il.Create(targetMethod.IsVirtual ? OpCodes.Callvirt : OpCodes.Call, methodRef));
+                }
+
+                currentType = targetMethod.ReturnType;
+                currentIsAddress = false;
+                continue;
+            }
+
+            var fieldDef = FindFieldInHierarchy(typeDef, memberName);
+            if (fieldDef is not null)
+            {
+                var fieldRef = module.ImportReference(fieldDef);
+                var needAddr = !isLast && fieldDef.FieldType.IsValueType;
+                if (fieldDef.IsStatic)
+                {
+                    pending.Clear();
+                    pending.Add(il.Create(needAddr ? OpCodes.Ldsflda : OpCodes.Ldsfld, fieldRef));
+                }
+                else
+                {
+                    pending.Add(il.Create(needAddr ? OpCodes.Ldflda : OpCodes.Ldfld, fieldRef));
+                }
+
+                currentType = fieldDef.FieldType;
+                currentIsAddress = needAddr;
+                continue;
+            }
+
+            var propDef = FindPropertyInHierarchy(typeDef, memberName);
+            if (propDef?.GetMethod is not null)
+            {
+                var getter = propDef.GetMethod;
+                var getterRef = module.ImportReference(getter);
+                if (getter.IsStatic)
+                {
+                    pending.Clear();
+                    pending.Add(il.Create(OpCodes.Call, getterRef));
+                }
+                else if (currentType.IsValueType && getter.IsVirtual)
+                {
+                    if (!currentIsAddress)
+                    {
+                        il.InsertBefore(anchor, il.Create(OpCodes.Ldnull));
+                        return;
+                    }
+                    pending.Add(il.Create(OpCodes.Constrained, module.ImportReference(currentType)));
+                    pending.Add(il.Create(OpCodes.Callvirt, getterRef));
+                }
+                else
+                {
+                    pending.Add(il.Create(getter.IsVirtual ? OpCodes.Callvirt : OpCodes.Call, getterRef));
+                }
+
+                currentType = propDef.PropertyType;
+                currentIsAddress = false;
+                continue;
+            }
+
+            il.InsertBefore(anchor, il.Create(OpCodes.Ldnull));
+            return;
+        }
+
+        if (currentIsAddress)
+        {
+            pending.Add(il.Create(OpCodes.Ldobj, module.ImportReference(currentType)));
+        }
+
+        if (currentType.IsValueType)
+        {
+            pending.Add(il.Create(OpCodes.Box, module.ImportReference(currentType)));
+        }
+
+        foreach (var instr in pending)
+        {
+            il.InsertBefore(anchor, instr);
+        }
+    }
+
+    private static TypeDefinition? SafeResolve(TypeReference typeRef)
+    {
+        try
+        {
+            return typeRef.Resolve();
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    private static FieldDefinition? FindFieldInHierarchy(TypeDefinition type, string name)
+    {
+        for (var current = type; current is not null; current = current.BaseType is null ? null : SafeResolve(current.BaseType))
+        {
+            var field = current.Fields.FirstOrDefault(f => f.Name == name);
+            if (field is not null)
+                return field;
+        }
+        return null;
+    }
+
+    private static PropertyDefinition? FindPropertyInHierarchy(TypeDefinition type, string name)
+    {
+        for (var current = type; current is not null; current = current.BaseType is null ? null : SafeResolve(current.BaseType))
+        {
+            var prop = current.Properties.FirstOrDefault(p => p.Name == name && p.GetMethod is not null);
+            if (prop is not null)
+                return prop;
+        }
+        return null;
+    }
+
+    private static MethodDefinition? FindMethodInHierarchy(TypeDefinition type, string name, int paramCount)
+    {
+        for (var current = type; current is not null; current = current.BaseType is null ? null : SafeResolve(current.BaseType))
+        {
+            var method = current.Methods.FirstOrDefault(m => m.Name == name && m.Parameters.Count == paramCount && m.ReturnType.MetadataType != MetadataType.Void);
+            if (method is not null)
+                return method;
+        }
+        return null;
     }
 
     private static TypeDefinition? FindType(ModuleDefinition module, string typeName)

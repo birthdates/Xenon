@@ -11119,26 +11119,6 @@
       "Category": "Server"
     },
     {
-      "HookName": "OnRconConnection",
-      "TypeName": "Facepunch.RCon/RConListener",
-      "MethodName": "ProcessConnections",
-      "Parameters": [],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 22,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 0,
-      "ArgumentString": "",
-      "ContextPattern": [
-        "Callvirt",
-        "Callvirt",
-        "Call",
-        "Call",
-        "Ldloc_0"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "_Patches"
-    },
-    {
       "HookName": "OnClientAuth",
       "TypeName": "ServerMgr",
       "MethodName": "OnGiveUserInformation",
@@ -12217,26 +12197,6 @@
       "Category": "Item"
     },
     {
-      "HookName": "OnItemRecycle",
-      "TypeName": "Recycler",
-      "MethodName": "RecycleThink",
-      "Parameters": [],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 23,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 0,
-      "ArgumentString": "",
-      "ContextPattern": [
-        "Ldloc_3",
-        "Callvirt",
-        "Mul",
-        "Ldc_R4",
-        "Ldc_R4"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "Item"
-    },
-    {
       "HookName": "OnContainerDropItems",
       "TypeName": "DropUtil",
       "MethodName": "DropItems",
@@ -12882,29 +12842,6 @@
       "Category": "Entity"
     },
     {
-      "HookName": "OnEntityDismounted",
-      "TypeName": "BaseMountable",
-      "MethodName": "DismountPlayer",
-      "Parameters": [
-        "BasePlayer",
-        "System.Boolean"
-      ],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 60,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 4,
-      "ArgumentString": "this, a0",
-      "ContextPattern": [
-        "Ldarg_0",
-        "Ldloc_1",
-        "Call",
-        "Ldc_R4",
-        "Ble_Un"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "Entity"
-    },
-    {
       "HookName": "CanMountEntity",
       "TypeName": "BaseMountable",
       "MethodName": "MountPlayer",
@@ -13167,46 +13104,6 @@
       "Category": "Weapon"
     },
     {
-      "HookName": "CanBeTargeted",
-      "TypeName": "FlameTurret",
-      "MethodName": "CheckTrigger",
-      "Parameters": [],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 71,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 0,
-      "ArgumentString": "",
-      "ContextPattern": [
-        "Ldloc_S",
-        "Ldloc_S",
-        "Callvirt",
-        "Brtrue",
-        "Ldloc_0"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "Player"
-    },
-    {
-      "HookName": "CanBeTargeted",
-      "TypeName": "GunTrap",
-      "MethodName": "CheckTrigger",
-      "Parameters": [],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 52,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 0,
-      "ArgumentString": "",
-      "ContextPattern": [
-        "Brfalse_S",
-        "Ldloc_S",
-        "Ldloc_S",
-        "Callvirt",
-        "Brtrue"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "Player"
-    },
-    {
       "HookName": "OnLiftUse",
       "TypeName": "ProceduralLift",
       "MethodName": "RPC_UseLift",
@@ -13334,69 +13231,6 @@
       ],
       "RuntimeMethod": "CallHook",
       "Category": "Structure"
-    },
-    {
-      "HookName": "OnLootEntity",
-      "TypeName": "PlayerLoot",
-      "MethodName": "StartLootingEntity",
-      "Parameters": [
-        "BaseEntity",
-        "System.Boolean"
-      ],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 29,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 0,
-      "ArgumentString": "",
-      "ContextPattern": [
-        "Ldarg_1",
-        "Isinst",
-        "Stloc_0",
-        "Ldloc_0",
-        "Brfalse_S"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "_Patches"
-    },
-    {
-      "HookName": "OnLootItem",
-      "TypeName": "PlayerLoot",
-      "MethodName": "StartLootingItem",
-      "Parameters": [
-        "Item"
-      ],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 39,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 0,
-      "ArgumentString": "",
-      "ContextPattern": [
-        "Ret"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "_Patches"
-    },
-    {
-      "HookName": "OnPlayerAttack",
-      "TypeName": "BaseMelee",
-      "MethodName": "DoAttackShared",
-      "Parameters": [
-        "HitInfo"
-      ],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 2,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 0,
-      "ArgumentString": "",
-      "ContextPattern": [
-        "Callvirt",
-        "Ldarg_1",
-        "Ldfld",
-        "Ldnull",
-        "Call"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "_Patches"
     },
     {
       "HookName": "OnPlayerInput",
@@ -15485,31 +15319,6 @@
       "Category": "Player"
     },
     {
-      "HookName": "OnWireClear",
-      "TypeName": "WireTool",
-      "MethodName": "AttemptClearSlot",
-      "Parameters": [
-        "BaseNetworkable",
-        "BasePlayer",
-        "System.Int32",
-        "System.Boolean"
-      ],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 9,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 0,
-      "ArgumentString": "",
-      "ContextPattern": [
-        "Ldloc_0",
-        "Ldnull",
-        "Call",
-        "Brfalse_S",
-        "Ldc_I4_0"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "_Patches"
-    },
-    {
       "HookName": "CanUseWires",
       "TypeName": "WireTool",
       "MethodName": "CanPlayerUseWires",
@@ -16337,28 +16146,6 @@
       ],
       "RuntimeMethod": "CallHook",
       "Category": "_Patches"
-    },
-    {
-      "HookName": "OnMapMarkerAdd",
-      "TypeName": "BasePlayer",
-      "MethodName": "Server_AddMarker",
-      "Parameters": [
-        "BaseEntity/RPCMessage"
-      ],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 43,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 0,
-      "ArgumentString": "",
-      "ContextPattern": [
-        "Ldc_I4_S",
-        "Call",
-        "Stloc_1",
-        "Ldloc_1",
-        "Ldc_I4_M1"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "Player"
     },
     {
       "HookName": "OnMapMarkerAdd",
@@ -17971,46 +17758,6 @@
       "Category": "Electronic"
     },
     {
-      "HookName": "OnCounterTargetChange",
-      "TypeName": "PowerCounter",
-      "MethodName": "SERVER_SetTarget",
-      "Parameters": [
-        "BaseEntity/RPCMessage"
-      ],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 20,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 0,
-      "ArgumentString": "",
-      "ContextPattern": [
-        "Ldc_I4",
-        "Call",
-        "Stfld",
-        "Ldarg_0",
-        "Ldarg_0"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "Electronic"
-    },
-    {
-      "HookName": "OnCounterModeToggle",
-      "TypeName": "PowerCounter",
-      "MethodName": "ToggleDisplayMode",
-      "Parameters": [
-        "BaseEntity/RPCMessage"
-      ],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 20,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 0,
-      "ArgumentString": "",
-      "ContextPattern": [
-        "Ret"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "Electronic"
-    },
-    {
       "HookName": "OnCounterModeToggle",
       "TypeName": "PowerCounter",
       "MethodName": "ToggleDisplayMode",
@@ -18376,24 +18123,6 @@
         "Stloc_0",
         "Ldloc_0",
         "Ldnull"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "Entity"
-    },
-    {
-      "HookName": "OnHotAirBalloonToggled",
-      "TypeName": "HotAirBalloon",
-      "MethodName": "EngineSwitch",
-      "Parameters": [
-        "BaseEntity/RPCMessage"
-      ],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 64,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 4,
-      "ArgumentString": "this, a0.player",
-      "ContextPattern": [
-        "Ret"
       ],
       "RuntimeMethod": "CallHook",
       "Category": "Entity"
@@ -18942,22 +18671,6 @@
       "Category": "Electronic"
     },
     {
-      "HookName": "OnIORefCleared",
-      "TypeName": "IOEntity/IORef",
-      "MethodName": "Clear",
-      "Parameters": [],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 10,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 4,
-      "ArgumentString": "this, l0",
-      "ContextPattern": [
-        "Ret"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "Electronic"
-    },
-    {
       "HookName": "OnTechTreeNodeUnlock",
       "TypeName": "Workbench",
       "MethodName": "RPC_TechTreeUnlock",
@@ -19433,26 +19146,6 @@
       "Category": "Entity"
     },
     {
-      "HookName": "OnCargoPlaneSignaled",
-      "TypeName": "SupplySignal",
-      "MethodName": "Explode",
-      "Parameters": [],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 15,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 0,
-      "ArgumentString": "",
-      "ContextPattern": [
-        "Brfalse_S",
-        "Ldloca_S",
-        "Ldc_R4",
-        "Ldc_R4",
-        "Call"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "_Patches"
-    },
-    {
       "HookName": "OnSupplyDropDropped",
       "TypeName": "CargoPlane",
       "MethodName": "Update",
@@ -19471,88 +19164,6 @@
       ],
       "RuntimeMethod": "CallHook",
       "Category": "Entity"
-    },
-    {
-      "HookName": "OnSupplyDropDropped",
-      "TypeName": "CargoPlane",
-      "MethodName": "Update",
-      "Parameters": [],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 41,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 0,
-      "ArgumentString": "",
-      "ContextPattern": [
-        "Brfalse_S",
-        "Ldloc_1",
-        "Ldc_I4_1",
-        "Stfld",
-        "Ldloc_1"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "_Patches"
-    },
-    {
-      "HookName": "OnSupplyDropDropped",
-      "TypeName": "CargoPlane",
-      "MethodName": "Update",
-      "Parameters": [],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 41,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 0,
-      "ArgumentString": "",
-      "ContextPattern": [
-        "Brfalse_S",
-        "Ldloc_1",
-        "Ldc_I4_1",
-        "Stfld",
-        "Ldloc_1"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "_Patches"
-    },
-    {
-      "HookName": "OnSupplyDropDropped",
-      "TypeName": "CargoPlane",
-      "MethodName": "Update",
-      "Parameters": [],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 41,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 0,
-      "ArgumentString": "",
-      "ContextPattern": [
-        "Brfalse_S",
-        "Ldloc_1",
-        "Ldc_I4_1",
-        "Stfld",
-        "Ldloc_1"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "_Patches"
-    },
-    {
-      "HookName": "OnBookmarkControlEnded",
-      "TypeName": "ComputerStation",
-      "MethodName": "BeginControllingBookmark",
-      "Parameters": [
-        "BaseEntity/RPCMessage"
-      ],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 76,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 0,
-      "ArgumentString": "",
-      "ContextPattern": [
-        "Ldc_I4_0",
-        "Conv_I8",
-        "Newobj",
-        "Callvirt",
-        "Ldloc_0"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "Bookmark"
     },
     {
       "HookName": "OnBookmarkControlEnded",
@@ -21705,33 +21316,6 @@
       "Category": "Crafting"
     },
     {
-      "HookName": "OnItemStacked",
-      "TypeName": "Item",
-      "MethodName": "MoveToContainer",
-      "Parameters": [
-        "ItemContainer",
-        "System.Int32",
-        "System.Boolean",
-        "System.Boolean",
-        "BasePlayer",
-        "System.Boolean"
-      ],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 621,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 4,
-      "ArgumentString": "l23, this, a0",
-      "ContextPattern": [
-        "Stloc_S",
-        "Leave_S",
-        "Ldarg_0",
-        "Call",
-        "Stloc_S"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "Item"
-    },
-    {
       "HookName": "OnConnectionDequeue",
       "TypeName": "ConnectionQueue",
       "MethodName": "RemoveConnection",
@@ -23056,121 +22640,6 @@
       "Category": "Item"
     },
     {
-      "HookName": "OnBonusItemDropped",
-      "TypeName": "LootContainer",
-      "MethodName": "DropBonusItems",
-      "Parameters": [
-        "BaseEntity",
-        "ItemContainer"
-      ],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 100,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 0,
-      "ArgumentString": "",
-      "ContextPattern": [
-        "Brfalse_S",
-        "Ldloc_S",
-        "Ldarg_0",
-        "Callvirt",
-        "Ldc_R4"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "Item"
-    },
-    {
-      "HookName": "OnBonusItemDropped",
-      "TypeName": "LootContainer",
-      "MethodName": "DropBonusItems",
-      "Parameters": [
-        "BaseEntity",
-        "ItemContainer"
-      ],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 100,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 0,
-      "ArgumentString": "",
-      "ContextPattern": [
-        "Brfalse_S",
-        "Ldloc_S",
-        "Ldarg_0",
-        "Callvirt",
-        "Ldc_R4"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "Item"
-    },
-    {
-      "HookName": "OnBonusItemDropped",
-      "TypeName": "LootContainer",
-      "MethodName": "DropBonusItems",
-      "Parameters": [
-        "BaseEntity",
-        "ItemContainer"
-      ],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 100,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 0,
-      "ArgumentString": "",
-      "ContextPattern": [
-        "Brfalse_S",
-        "Ldloc_S",
-        "Ldarg_0",
-        "Callvirt",
-        "Ldc_R4"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "Item"
-    },
-    {
-      "HookName": "OnBonusItemDropped",
-      "TypeName": "LootContainer",
-      "MethodName": "DropBonusItems",
-      "Parameters": [
-        "BaseEntity",
-        "ItemContainer"
-      ],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 100,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 0,
-      "ArgumentString": "",
-      "ContextPattern": [
-        "Brfalse_S",
-        "Ldloc_S",
-        "Ldarg_0",
-        "Callvirt",
-        "Ldc_R4"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "Item"
-    },
-    {
-      "HookName": "OnBonusItemDropped",
-      "TypeName": "LootContainer",
-      "MethodName": "DropBonusItems",
-      "Parameters": [
-        "BaseEntity",
-        "ItemContainer"
-      ],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 100,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 0,
-      "ArgumentString": "",
-      "ContextPattern": [
-        "Brfalse_S",
-        "Ldloc_S",
-        "Ldarg_0",
-        "Callvirt",
-        "Ldc_R4"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "Item"
-    },
-    {
       "HookName": "OnStashOcclude",
       "TypeName": "StashContainer",
       "MethodName": "DoOccludedCheck",
@@ -23273,46 +22742,6 @@
       ],
       "RuntimeMethod": "CallHook",
       "Category": "Entity"
-    },
-    {
-      "HookName": "IOnPlayerChat",
-      "TypeName": "ConVar.Chat/\u003CsayAs\u003Ed__22",
-      "MethodName": "MoveNext",
-      "Parameters": [],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 109,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 0,
-      "ArgumentString": "",
-      "ContextPattern": [
-        "Stfld",
-        "Ldsfld",
-        "Brfalse",
-        "Ldarg_0",
-        "Ldfld"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "Player"
-    },
-    {
-      "HookName": "IOnPlayerChat",
-      "TypeName": "ConVar.Chat/\u003CsayAs\u003Ed__22",
-      "MethodName": "MoveNext",
-      "Parameters": [],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 109,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 0,
-      "ArgumentString": "",
-      "ContextPattern": [
-        "Stfld",
-        "Ldsfld",
-        "Brfalse",
-        "Ldarg_0",
-        "Ldfld"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "Player"
     },
     {
       "HookName": "IOnPlayerChat",
@@ -24127,46 +23556,6 @@
       "ArgumentBehavior": 4,
       "ArgumentString": "l0, a0.player",
       "ContextPattern": [
-        "Ret"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "Resource"
-    },
-    {
-      "HookName": "OnQuarryToggled",
-      "TypeName": "EngineSwitch",
-      "MethodName": "StopEngine",
-      "Parameters": [
-        "BaseEntity/RPCMessage"
-      ],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 18,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 4,
-      "ArgumentString": "l0, a0.player",
-      "ContextPattern": [
-        "Ret"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "Resource"
-    },
-    {
-      "HookName": "OnQuarryToggled",
-      "TypeName": "EngineSwitch",
-      "MethodName": "StartEngine",
-      "Parameters": [
-        "BaseEntity/RPCMessage"
-      ],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 6,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 0,
-      "ArgumentString": "",
-      "ContextPattern": [
-        "Brfalse_S",
-        "Ldloc_0",
-        "Ldc_I4_1",
-        "Callvirt",
         "Ret"
       ],
       "RuntimeMethod": "CallHook",
@@ -25195,47 +24584,6 @@
       "Category": "Player"
     },
     {
-      "HookName": "OnRfListenerRemoved",
-      "TypeName": "RFManager",
-      "MethodName": "RemoveListener",
-      "Parameters": [
-        "System.Int32",
-        "IRFObject"
-      ],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 15,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 0,
-      "ArgumentString": "",
-      "ContextPattern": [
-        "Ret"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "Radio"
-    },
-    {
-      "HookName": "OnItemSubmit",
-      "TypeName": "Mailbox",
-      "MethodName": "SubmitInputItems",
-      "Parameters": [
-        "BasePlayer"
-      ],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 16,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 0,
-      "ArgumentString": "",
-      "ContextPattern": [
-        "Ldnull",
-        "Ldc_I4_1",
-        "Callvirt",
-        "Brfalse_S",
-        "Ldarg_0"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "Item"
-    },
-    {
       "HookName": "IOnNpcTarget",
       "TypeName": "Rust.Ai.Gen2.SenseComponent",
       "MethodName": "CanTarget",
@@ -25551,22 +24899,6 @@
       "Category": "Animal"
     },
     {
-      "HookName": "OnAnimalDungProduced",
-      "TypeName": "RidableHorse",
-      "MethodName": "DoDung",
-      "Parameters": [],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 64,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 4,
-      "ArgumentString": "this,l2",
-      "ContextPattern": [
-        "Ret"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "Animal"
-    },
-    {
       "HookName": "OnActiveTelephoneUpdated",
       "TypeName": "BasePlayer",
       "MethodName": "SetActiveTelephone",
@@ -25754,26 +25086,6 @@
       ],
       "RuntimeMethod": "CallHook",
       "Category": "Player"
-    },
-    {
-      "HookName": "OnFeedbackReported",
-      "TypeName": "BasePlayer/\u003COnFeedbackReport\u003Ed__829",
-      "MethodName": "MoveNext",
-      "Parameters": [],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 11,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 0,
-      "ArgumentString": "",
-      "ContextPattern": [
-        "Ldsfld",
-        "Brtrue_S",
-        "Ldsfld",
-        "Call",
-        "Brfalse_S"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "_Patches"
     },
     {
       "HookName": "OnPlayerReported",
@@ -26061,28 +25373,6 @@
       "Category": "Player"
     },
     {
-      "HookName": "OnPlayerUnvanished",
-      "TypeName": "ConVar.Debugging",
-      "MethodName": "invis",
-      "Parameters": [
-        "ConsoleSystem/Arg"
-      ],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 85,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 0,
-      "ArgumentString": "",
-      "ContextPattern": [
-        "Ldloc_0",
-        "Callvirt",
-        "Pop",
-        "Ldloc_0",
-        "Callvirt"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "Player"
-    },
-    {
       "HookName": "OnEntitySnapshot",
       "TypeName": "BaseNetworkable",
       "MethodName": "SendAsSnapshot",
@@ -26202,30 +25492,6 @@
       "Category": "Naval"
     },
     {
-      "HookName": "OnBoatGroupSpawned",
-      "TypeName": "BoatGroupSpawner",
-      "MethodName": "SpawnBoatGroup",
-      "Parameters": [
-        "System.Collections.Generic.HashSet\u00601\u003CRHIB\u003E",
-        "BoatAI/AILoadMode",
-        "System.Boolean"
-      ],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 15,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 0,
-      "ArgumentString": "",
-      "ContextPattern": [
-        "Brfalse",
-        "Ldloc_0",
-        "Ldloc_1",
-        "Call",
-        "Stloc_S"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "Naval"
-    },
-    {
       "HookName": "OnPlayerBoatEditStarted",
       "TypeName": "BoatBuildingStation",
       "MethodName": "ConvertPlayerBoatToConstruction",
@@ -26307,46 +25573,6 @@
       ],
       "RuntimeMethod": "CallHook",
       "Category": "Naval"
-    },
-    {
-      "HookName": "CanBeTargeted",
-      "TypeName": "GunTrap",
-      "MethodName": "CheckTrigger",
-      "Parameters": [],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 52,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 0,
-      "ArgumentString": "",
-      "ContextPattern": [
-        "Brfalse_S",
-        "Ldloc_S",
-        "Ldloc_S",
-        "Callvirt",
-        "Brtrue"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "Player"
-    },
-    {
-      "HookName": "OnCorpsePopulate",
-      "TypeName": "Rust.Ai.Gen2.State_Dead",
-      "MethodName": "StartRagdoll",
-      "Parameters": [],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 57,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 0,
-      "ArgumentString": "",
-      "ContextPattern": [
-        "Stloc_3",
-        "Ldc_I4_0",
-        "Stloc_S",
-        "Br_S",
-        "Ldloc_3"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "NPC"
     },
     {
       "HookName": "OnCorpsePopulate",
@@ -26466,28 +25692,6 @@
       ],
       "RuntimeMethod": "CallHook",
       "Category": "Electronic"
-    },
-    {
-      "HookName": "OnPlayerAttack",
-      "TypeName": "BasePlayer",
-      "MethodName": "OnProjectileAttack",
-      "Parameters": [
-        "BaseEntity/RPCMessage"
-      ],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 1874,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 0,
-      "ArgumentString": "",
-      "ContextPattern": [
-        "Ldfld",
-        "Ldfld",
-        "Callvirt",
-        "Ldstr",
-        "Callvirt"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "_Patches"
     },
     {
       "HookName": "OnPlayerActionBroadcast",
@@ -26907,29 +26111,6 @@
       "Category": "Apartments"
     },
     {
-      "HookName": "OnApartmentMasterKeyPurchased",
-      "TypeName": "NPCApartmentSecurity",
-      "MethodName": "OnPurchaseKey",
-      "Parameters": [
-        "BasePlayer",
-        "UnityEngine.Vector3"
-      ],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 39,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 0,
-      "ArgumentString": "",
-      "ContextPattern": [
-        "Ldloc_3",
-        "Ldc_I4_2",
-        "Ldc_I4_0",
-        "Callvirt",
-        "Ret"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "Apartments"
-    },
-    {
       "HookName": "OnPowergridStageChange",
       "TypeName": "PowergridManager",
       "MethodName": "ServerTick",
@@ -26968,48 +26149,6 @@
       ],
       "RuntimeMethod": "CallHook",
       "Category": "Electronic"
-    },
-    {
-      "HookName": "OnPowergridStageChange",
-      "TypeName": "PowergridManager",
-      "MethodName": "ServerTick",
-      "Parameters": [],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 39,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 0,
-      "ArgumentString": "",
-      "ContextPattern": [
-        "Call",
-        "Ldloc_2",
-        "Ldc_I4_0",
-        "Cgt",
-        "Stloc_3"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "Electronic"
-    },
-    {
-      "HookName": "OnCuttingTake",
-      "TypeName": "GrowableEntity",
-      "MethodName": "TakeClones",
-      "Parameters": [
-        "BasePlayer"
-      ],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 58,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 0,
-      "ArgumentString": "",
-      "ContextPattern": [
-        "Ldarg_0",
-        "Ldfld",
-        "Ldfld",
-        "Callvirt",
-        "Brfalse_S"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "Player"
     },
     {
       "HookName": "OnCuttingTaken",
@@ -27094,44 +26233,6 @@
       "Category": "Animal"
     },
     {
-      "HookName": "OnLivestockAnimalFamiliarityAdded",
-      "TypeName": "Rust.Ai.Gen2.LivestockAnimal",
-      "MethodName": "AddFamiliarity",
-      "Parameters": [
-        "System.UInt64",
-        "System.Single"
-      ],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 189,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 3,
-      "ArgumentString": "",
-      "ContextPattern": [
-        "Ret"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "Animal"
-    },
-    {
-      "HookName": "OnLivestockAnimalFamiliarityAdded",
-      "TypeName": "Rust.Ai.Gen2.LivestockAnimal",
-      "MethodName": "AddFamiliarity",
-      "Parameters": [
-        "System.UInt64",
-        "System.Single"
-      ],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 189,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 3,
-      "ArgumentString": "",
-      "ContextPattern": [
-        "Ret"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "Animal"
-    },
-    {
       "HookName": "CanLivestockAnimalRefuseTarget",
       "TypeName": "Rust.Ai.Gen2.LivestockAnimal",
       "MethodName": "RefusesToTarget",
@@ -27171,50 +26272,6 @@
         "Callvirt",
         "Ldc_I4_1",
         "Ldnull"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "Animal"
-    },
-    {
-      "HookName": "OnCowMilk",
-      "TypeName": "Rust.Ai.Gen2.Cow",
-      "MethodName": "TryMilk",
-      "Parameters": [
-        "BasePlayer"
-      ],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 73,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 0,
-      "ArgumentString": "",
-      "ContextPattern": [
-        "Ldarg_0",
-        "Ldfld",
-        "Callvirt",
-        "Ldarg_0",
-        "Ldc_I4_0"
-      ],
-      "RuntimeMethod": "CallHook",
-      "Category": "Animal"
-    },
-    {
-      "HookName": "OnCowMilk",
-      "TypeName": "Rust.Ai.Gen2.Cow",
-      "MethodName": "TryMilk",
-      "Parameters": [
-        "BasePlayer"
-      ],
-      "InjectionPoint": "Index",
-      "InjectionIndex": 73,
-      "ReturnBehavior": 0,
-      "ArgumentBehavior": 0,
-      "ArgumentString": "",
-      "ContextPattern": [
-        "Ldarg_0",
-        "Ldfld",
-        "Callvirt",
-        "Ldarg_0",
-        "Ldc_I4_0"
       ],
       "RuntimeMethod": "CallHook",
       "Category": "Animal"

@@ -26,11 +26,22 @@ public sealed class HookPatch
     public string Category { get; set; } = "General";
 }
 
+public sealed class ChangedFunctionEntry
+{
+    public required string Signature { get; set; }
+    public required string TypeName { get; set; }
+    public required string MethodName { get; set; }
+    public string[] Hooks { get; set; } = Array.Empty<string>();
+    public required string OldHash { get; set; }
+    public required string NewHash { get; set; }
+}
+
 public sealed class PatchManifest
 {
     public string TargetAssembly { get; set; } = "RustDedicated_Data/Managed/Assembly-CSharp.dll";
     public string OutputAssembly { get; set; } = "RustDedicated_Data/Managed/Assembly-CSharp.patched.dll";
     public string RuntimeAssembly { get; set; } = "Xenon.Runtime.dll";
+    public Dictionary<string, string> MethodHashes { get; set; } = new();
     public List<VisibilityPatch> VisibilityPatches { get; set; } = new();
     public List<HookPatch> HookPatches { get; set; } = new();
 
