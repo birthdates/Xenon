@@ -102,13 +102,13 @@ jobs:
           name: xenon-patched-dlls
           path: ${{ runner.temp }}/release-files
 
-      - name: Publish GitHub Release v1.0.5
+      - name: Publish GitHub Release v1.0.6
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.5
-          name: Xenon v1.0.5
+          tag_name: v1.0.6
+          name: Xenon v1.0.6
           body: |
-            Automated Xenon v1.0.5 release (verified on live Linux `RustDedicated` boot).
+            Automated Xenon v1.0.6 release (verified on live Linux `RustDedicated` boot).
 
             ### Installation
             Extract the zip for your OS directly into your Rust Dedicated Server root directory (overwriting `RustDedicated_Data/Managed/Assembly-CSharp.dll`).
